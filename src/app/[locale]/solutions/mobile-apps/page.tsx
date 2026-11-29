@@ -1,940 +1,923 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "@/i18n/navigation";
 import {
-    ArrowLeft,
+    ArrowRight,
     ArrowUpRight,
-    Smartphone,
-    Layers,
-    Cpu,
+    BarChart3,
+    BellRing,
+    Building2,
+    CalendarCheck,
     Check,
-    Info,
-    Flame,
-    Loader2,
-    ShieldCheck,
-    Zap,
-    Bell,
-    WifiOff,
-    Store,
-    Code2,
+    Clock,
+    CreditCard,
+    GraduationCap,
+    Home,
+    KeyRound,
+    LayoutDashboard,
+    MapPin,
+    Plug,
+    Search,
+    ShoppingBag,
+    Sparkles,
+    UserRound,
+    Wallet,
+    type LucideIcon,
 } from "lucide-react";
 import { useTr } from "@/i18n/tr";
+import { LeadForm } from "../seo-opt/shared";
+import {
+    EASE,
+    FOCUS,
+    gridLines,
+    DOT_PATTERN,
+    useInView,
+    Reveal,
+    appear,
+    SectionHeader,
+    PlatformLogo,
+    Phone,
+    StatusBar,
+    TabBar,
+    IosScreen,
+    AndroidScreen,
+    FeatureGridDark,
+    ProcessGrid,
+    FaqList,
+    IOS_ACCENT,
+    ANDROID_ACCENT,
+    CROSS_ACCENT,
+    type Platform,
+    type FaqItem,
+    type Feature,
+    type Step,
+} from "./mobile-shared";
 
-// --- КОМПОНЕНТ ДЛЯ 2-ГО ЭКРАНА (МОКАПЫ УСТРОЙСТВ ДЛЯ МОБИЛЬНЫХ ПРИЛОЖЕНИЙ) ---
-function MobileDevicePairMockup({ type }: { type: "mvp" | "ecom" | "enterprise" }) {
+// ============================================================
+// ЭКРАНЫ ПРИЛОЖЕНИЙ
+// ============================================================
+const PRODUCTS = [
+    { tone: "from-amber-200 to-orange-300", price: "2 490" },
+    { tone: "from-sky-200 to-indigo-300", price: "3 900" },
+    { tone: "from-rose-200 to-pink-300", price: "1 790" },
+    { tone: "from-lime-200 to-emerald-300", price: "4 200" },
+];
+
+// Магазин (hero, передний телефон)
+function ShopScreen({ active }: { active: boolean }) {
     const tr = useTr();
-    if (type === "mvp") {
-        return (
-            <div className="relative w-full h-[220px] sm:h-[240px] flex items-end justify-center  pt-2">
-                <div className="relative w-[78%] sm:w-[74%] aspect-[16/10] mr-[14%] flex flex-col items-center">
-                    <div className="w-full h-full bg-[#1A1A1A] rounded-t-[14px] p-1.5 sm:p-2 border-[2px] border-[#2A2A2A] shadow-xl flex flex-col overflow-hidden">
-                        <div className="w-1.5 h-1.5 rounded-full bg-neutral-800 mx-auto mb-1 shrink-0" />
-                        <div className="flex-1 rounded-md bg-ink-strong p-3 text-white overflow-hidden flex flex-col justify-between border border-neutral-800">
-                            <div className="flex items-center justify-between border-b border-neutral-800 pb-1.5 text-[8px] sm:text-[9px] font-mono text-content-subtle">
-                                <span className="font-bold text-blue-400">{tr("REACT NATIVE / EXPO")}</span>
-                                <span className="text-accent-bright">IOS & ANDROID</span>
-                            </div>
-                            <div className="grid grid-cols-12 gap-2 items-center my-auto">
-                                <div className="col-span-7 space-y-1">
-                                    <span className="text-[7px] font-mono text-blue-400 uppercase tracking-wider">
-                                        {tr("FAST MARKET ENTRY")}
-                                    </span>
-                                    <h4 className="font-bold text-[10px] sm:text-xs text-white leading-tight">
-                                        {tr("MVP за считанные недели")}
-                                    </h4>
-                                    <p className="text-[7px] sm:text-[8px] text-content-subtle line-clamp-2">
-                                        {tr("Единая кодовая база для App Store и Google Play без двойных расходов.")}
-                                    </p>
-                                </div>
-                                <div className="col-span-5 h-14 sm:h-16 rounded bg-neutral-900 border border-neutral-800 flex flex-col items-center justify-center">
-                                    <span className="text-blue-400 font-mono font-black text-sm sm:text-base">{tr("14 DAYS")}</span>
-                                    <span className="text-[6px] font-mono text-content-subtle">{tr("TIME TO MARKET")}</span>
-                                </div>
-                            </div>
-                            <div className="text-[6px] text-content-muted font-mono">{tr("01 // STARTUP MVP")}</div>
-                        </div>
-                    </div>
-                    <div className="w-[108%] h-2 bg-gradient-to-b from-[#D1D5DB] via-[#9CA3AF] to-[#6B7280] rounded-b-md shadow-md flex justify-center">
-                        <div className="w-12 h-1 bg-[#4B5563] rounded-b-sm" />
-                    </div>
-                </div>
-
-                <div className="absolute right-2 sm:right-4 bottom-0 w-[82px] sm:w-[94px] aspect-[9/19] bg-[#161616] rounded-3xl p-1 border-[2px] border-[#383838] shadow-[0_20px_40px_rgba(0,0,0,0.35)] z-20 flex flex-col">
-                    <div className="w-5 h-1.5 bg-black rounded-full mx-auto my-0.5 shrink-0" />
-                    <div className="flex-1 rounded-2xl bg-[#FAF8F5] p-2 text-content overflow-hidden flex flex-col justify-between border border-line">
-                        <div className="text-[6px] font-bold text-content-muted flex justify-between">
-                            <span>{tr("App")}</span>
-                            <span>⚡</span>
-                        </div>
-                        <div className="space-y-1 my-auto">
-                            <h5 className="font-bold text-[8px] leading-tight text-content">
-                                {tr("Запуск")} <br />{tr("продукта")}
-                            </h5>
-                            <div className="w-full h-8 rounded bg-[#EAE4DC] flex items-center justify-center text-[7px] text-content-muted font-mono">
-                                {tr("Ready")}
-                            </div>
-                        </div>
-                        <div className="w-6 h-0.5 bg-neutral-900 rounded-full mx-auto" />
-                    </div>
-                </div>
-            </div>
-        );
-    }
-
-    if (type === "ecom") {
-        return (
-            <div className="relative w-full h-[220px] sm:h-[240px] flex items-end justify-center  pt-2">
-                <div className="relative w-[78%] sm:w-[74%] aspect-[16/10] mr-[14%] flex flex-col items-center">
-                    <div className="w-full h-full bg-[#1A1A1A] rounded-t-[14px] p-1.5 sm:p-2 border-[2px] border-[#2A2A2A] shadow-xl flex flex-col overflow-hidden">
-                        <div className="w-1.5 h-1.5 rounded-full bg-neutral-800 mx-auto mb-1 shrink-0" />
-                        <div className="flex-1 rounded-md bg-[#0E1726] p-3 text-white overflow-hidden flex flex-col justify-between">
-                            <div className="flex items-center justify-between border-b border-white/10 pb-1.5 text-[8px] sm:text-[9px] font-mono text-neutral-300">
-                                <span className="font-bold text-accent-bright">{tr("E-COMMERCE CORE")}</span>
-                                <span className="text-accent-bright">{tr("APPLE PAY / GOOGLE PAY")}</span>
-                            </div>
-                            <div className="space-y-1 my-auto">
-                                <span className="text-[7px] font-mono text-accent-bright uppercase tracking-wider font-semibold">
-                                    {tr("CONVERSION BOOST +55%")}
-                                </span>
-                                <div className="p-1.5 rounded bg-white/5 border border-white/10 space-y-0.5">
-                                    <div className="text-[8.5px] font-bold text-white leading-tight">
-                                        {tr("Каталог, корзина и мгновенный чекаут в 1 клик")}
-                                    </div>
-                                    <div className="text-[6.5px] text-content-subtle line-clamp-1">
-                                        {tr("Персональные push-уведомления и программа лояльности.")}
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="text-[6px] text-content-subtle font-mono">{tr("02 // SHOPPING APP")}</div>
-                        </div>
-                    </div>
-                    <div className="w-[108%] h-2 bg-gradient-to-b from-[#D1D5DB] via-[#9CA3AF] to-[#6B7280] rounded-b-md shadow-md flex justify-center">
-                        <div className="w-12 h-1 bg-[#4B5563] rounded-b-sm" />
-                    </div>
-                </div>
-
-                <div className="absolute right-2 sm:right-4 bottom-0 w-[82px] sm:w-[94px] aspect-[9/19] bg-[#161616] rounded-3xl p-1 border-[2px] border-[#383838] shadow-[0_20px_40px_rgba(0,0,0,0.35)] z-20 flex flex-col">
-                    <div className="w-5 h-1.5 bg-black rounded-full mx-auto my-0.5 shrink-0" />
-                    <div className="flex-1 rounded-2xl bg-[#0E1726] p-2 text-white overflow-hidden flex flex-col justify-between border border-white/10">
-                        <div className="text-[6px] font-mono text-accent-bright flex justify-between">
-                            <span>{tr("CART")}</span>
-                            <span>{tr("PAID")}</span>
-                        </div>
-                        <div className="space-y-1.5 my-auto text-center">
-                            <div className="text-[12px]">🛍️</div>
-                            <span className="text-[6.5px] font-mono text-accent-bright">{tr("Apple Pay OK")}</span>
-                        </div>
-                        <div className="w-6 h-0.5 bg-white/40 rounded-full mx-auto" />
-                    </div>
-                </div>
-            </div>
-        );
-    }
-
     return (
-        <div className="relative w-full h-[220px] sm:h-[240px] flex items-end justify-center  pt-2">
-            <div className="relative w-[78%] sm:w-[74%] aspect-[16/10] mr-[14%] flex flex-col items-center">
-                <div className="w-full h-full bg-[#1A1A1A] rounded-t-[14px] p-1.5 sm:p-2 border-[2px] border-[#2A2A2A] shadow-xl flex flex-col overflow-hidden">
-                    <div className="w-1.5 h-1.5 rounded-full bg-neutral-800 mx-auto mb-1 shrink-0" />
-                    <div className="flex-1 rounded-md bg-[#111827] p-3 text-white overflow-hidden flex flex-col justify-between">
-                        <div className="flex items-center justify-between border-b border-neutral-800 pb-1.5 text-[8px] sm:text-[9px] font-mono text-neutral-300">
-                            <span className="font-bold text-purple-400">{tr("ENTERPRISE SYSTEM")}</span>
-                            <span className="text-accent-bright">{tr("OFFLINE FIRST")}</span>
-                        </div>
-                        <div className="space-y-1.5 my-auto">
-                            <div className="flex justify-between items-baseline">
-                                <h4 className="font-bold text-[10px] sm:text-xs">{tr("Сервисы для сотрудников и B2B")}</h4>
-                                <span className="text-[8px] text-accent-bright font-mono">{tr("Sync Active")}</span>
-                            </div>
-                            <div className="p-1.5 rounded bg-black/40 border border-neutral-800 text-[7px] space-y-1">
-                                <div className="text-neutral-300 font-medium">{tr("Интеграция со складом, CRM и 1С")}</div>
-                                <div className="text-[6.5px] text-content-subtle">{tr("Сканирование штрихкодов, геолокация курьеров и цифровые подписи")}</div>
-                            </div>
-                        </div>
-                        <div className="text-[6px] text-content-subtle font-mono">{tr("03 // B2B ECOSYSTEM")}</div>
+        <div className="flex h-full flex-col bg-white text-neutral-900">
+            <StatusBar />
+            <div className="px-4 pt-6">
+                <div className="flex items-center justify-between">
+                    <div>
+                        <div className="text-[9px] text-neutral-400">{tr("Добрый день")}</div>
+                        <div className="text-[16px] font-bold tracking-tight">{tr("Магазин")}</div>
                     </div>
+                    <span className="grid h-7 w-7 place-items-center rounded-full bg-neutral-100">
+                        <Search size={13} aria-hidden="true" />
+                    </span>
                 </div>
-                <div className="w-[108%] h-2 bg-gradient-to-b from-[#D1D5DB] via-[#9CA3AF] to-[#6B7280] rounded-b-md shadow-md flex justify-center">
-                    <div className="w-12 h-1 bg-[#4B5563] rounded-b-sm" />
+
+                <div className="mt-3 rounded-2xl bg-gradient-to-br from-[#058447] to-emerald-400 p-3 text-white">
+                    <div className="font-mono text-[7.5px] uppercase tracking-[0.18em] opacity-80">{tr("Новинки")}</div>
+                    <div className="mt-1 text-[13px] font-bold leading-tight">{tr("Новая коллекция")}</div>
+                    <span className="mt-2 inline-block rounded-full bg-white px-2 py-0.5 text-[8px] font-bold text-[#058447]">{tr("Смотреть")}</span>
+                </div>
+
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                    {PRODUCTS.map((p, i) => (
+                        <div key={p.price} {...appear(active, 300 + i * 120)}>
+                            <div className="rounded-xl bg-neutral-50 p-1.5 ring-1 ring-neutral-100">
+                                <div className={`h-[52px] rounded-lg bg-gradient-to-br ${p.tone}`} />
+                                <div className="mt-1.5 h-1.5 w-3/4 rounded-full bg-neutral-200" />
+                                <div className="mt-1 text-[9px] font-bold tabular-nums">
+                                    {p.price} {tr("сом")}
+                                </div>
+                            </div>
+                        </div>
+                    ))}
                 </div>
             </div>
+            <TabBar icons={[Home, Search, ShoppingBag, UserRound]} />
+        </div>
+    );
+}
 
-            <div className="absolute right-2 sm:right-4 bottom-0 w-[82px] sm:w-[94px] aspect-[9/19] bg-[#161616] rounded-3xl p-1 border-[2px] border-[#383838] shadow-[0_20px_40px_rgba(0,0,0,0.35)] z-20 flex flex-col">
-                <div className="w-5 h-1.5 bg-black rounded-full mx-auto my-0.5 shrink-0" />
-                <div className="flex-1 rounded-2xl bg-[#111827] p-2 text-white overflow-hidden flex flex-col justify-between border border-neutral-800">
-                    <div className="text-[6px] font-mono text-purple-400 flex justify-between">
-                        <span>B2B</span>
-                        <span className="text-accent-bright">{tr("SYNC")}</span>
-                    </div>
-                    <div className="space-y-1.5 my-auto text-center">
-                        <div className="w-6 h-6 rounded-full bg-purple-500/20 border border-purple-400/40 mx-auto flex items-center justify-center text-[9px] font-mono text-purple-400">
-                            📊
-                        </div>
-                        <div className="text-[6px] text-neutral-300 font-mono">
-                            {tr("Field Ops")}
-                        </div>
-                    </div>
-                    <div className="w-6 h-0.5 bg-white/40 rounded-full mx-auto" />
+// Аналитика (hero, задний телефон, тёмная тема)
+const REVENUE_BARS = [38, 52, 44, 63, 58, 74, 90];
+
+function AnalyticsScreen({ active }: { active: boolean }) {
+    const tr = useTr();
+    return (
+        <div className="flex h-full flex-col bg-[#0B0F17] text-white">
+            <StatusBar dark />
+            <div className="px-4 pt-6">
+                <div className="text-[9px] text-neutral-400">{tr("Выручка за неделю")}</div>
+                <div className="mt-1 flex items-end gap-2">
+                    <span className="text-[22px] font-bold leading-none tracking-tight tabular-nums">184 300</span>
+                    <span className="pb-0.5 text-[9px] text-neutral-400">{tr("сом")}</span>
                 </div>
+                <span className="mt-2 inline-flex rounded-full bg-emerald-400/15 px-2 py-0.5 text-[8.5px] font-semibold text-emerald-300">+12%</span>
+
+                <div className="mt-4 flex h-[92px] items-end gap-1.5 rounded-xl bg-white/[0.04] p-2 ring-1 ring-white/10">
+                    {REVENUE_BARS.map((h, i) => (
+                        <span
+                            key={i}
+                            className={`flex-1 origin-bottom rounded-[3px] transition-transform duration-700 ${EASE} motion-reduce:transition-none ${
+                                i === REVENUE_BARS.length - 1 ? "bg-emerald-400" : "bg-white/20"
+                            }`}
+                            style={{ height: `${h}%`, transform: active ? "scaleY(1)" : "scaleY(0)", transitionDelay: active ? `${200 + i * 80}ms` : "0ms" }}
+                        />
+                    ))}
+                </div>
+
+                <div className="mt-3 space-y-1.5">
+                    {["Заказы", "Новые клиенты", "Средний чек"].map((r) => (
+                        <div key={r} className="flex items-center gap-2 rounded-lg bg-white/[0.04] px-2.5 py-2 ring-1 ring-white/10">
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                            <span className="flex-1 text-[9px] text-neutral-300">{tr(r)}</span>
+                            <span className="h-1.5 w-8 rounded-full bg-white/15" />
+                        </div>
+                    ))}
+                </div>
+            </div>
+            <TabBar icons={[BarChart3, Wallet, BellRing, UserRound]} accent="text-emerald-400" dark />
+        </div>
+    );
+}
+
+// Android: верхняя панель, чипы, плавающая кнопка
+
+// Кроссплатформа: один и тот же экран профиля
+function ProfileScreen({ accent }: { accent: string }) {
+    const tr = useTr();
+    return (
+        <div className="flex h-full flex-col bg-white text-neutral-900">
+            <StatusBar />
+            <div className="flex flex-col items-center px-3 pt-6">
+                <span className={`h-11 w-11 rounded-full bg-gradient-to-br ${accent}`} />
+                <span className="mt-2 h-1.5 w-16 rounded-full bg-neutral-300" />
+                <span className="mt-1.5 h-1.5 w-10 rounded-full bg-neutral-200" />
+                <div className="mt-3 grid w-full grid-cols-3 gap-1">
+                    {["12", "48", "3"].map((v) => (
+                        <div key={v} className="rounded-lg bg-neutral-50 py-1.5 text-center ring-1 ring-neutral-100">
+                            <div className="text-[10px] font-bold tabular-nums">{v}</div>
+                            <div className="mx-auto mt-1 h-1 w-6 rounded-full bg-neutral-200" />
+                        </div>
+                    ))}
+                </div>
+                <span className="mt-3 w-full rounded-full bg-neutral-950 py-1.5 text-center text-[8.5px] font-semibold text-white">{tr("Редактировать")}</span>
             </div>
         </div>
     );
 }
 
-// --- НАПРАВЛЕНИЯ МОБИЛЬНОЙ РАЗРАБОТКИ ---
-interface MobileDirection {
-    num: string;
-    type: "mvp" | "ecom" | "enterprise";
-    title: string;
-    description: string;
-    timeline: string;
-    express: string;
-    icon: React.ElementType;
-    iconBg: string;
-    iconColor: string;
-    examples: string[];
-}
-
-const MOBILE_DIRECTIONS: MobileDirection[] = [
-    {
-        num: "01",
-        type: "mvp",
-        title: "MVP-приложения для стартапов",
-        description: "Быстрый запуск ключевого функционала для проверки бизнес-гипотез.",
-        timeline: "до 14 дней",
-        express: "7 дней",
-        icon: Zap,
-        iconBg: "bg-blue-50/80 border-blue-100/70",
-        iconColor: "text-blue-500",
-        examples: [
-            "Приложения по подписке и сервисы услуг",
-            "Единая кодовая база React Native для iOS и Android",
-            "Авторизация по номеру, профиль и базовый функционал",
-        ],
-    },
-    {
-        num: "02",
-        type: "ecom",
-        title: "Приложения для интернет-магазинов",
-        description: "Полноценный мобильный канал продаж с удобным каталогом и чекаутом.",
-        timeline: "до 28 дней",
-        express: "14 дней",
-        icon: Store,
-        iconBg: "bg-accent-soft/80 border-accent-soft/70",
-        iconColor: "text-accent",
-        examples: [
-            "Оплата в 1 клик через Apple Pay, Google Pay и банки",
-            "Push-уведомления об акциях и статусах доставки",
-            "Синхронизация остатков с 1С, сайтом и складом в реальном времени",
-        ],
-    },
-    {
-        num: "03",
-        type: "enterprise",
-        title: "B2B и корпоративные платформы",
-        description: "Инструменты для выездных сотрудников, курьеров, логистики и управления.",
-        timeline: "до 45 дней",
-        express: "21 день",
-        icon: Smartphone,
-        iconBg: "bg-purple-50/80 border-purple-100/70",
-        iconColor: "text-purple-500",
-        examples: [
-            "Приложения для курьеров с трекингом GPS и маршрутами",
-            "Работа в режиме офлайн с автоматической синхронизацией",
-            "Сканирование QR/штрихкодов камерой и цифровые акты приема",
-        ],
-    },
-];
-
-export default function MobileAppsPage() {
+// ============================================================
+// HERO
+// ============================================================
+function HeroVisual({ active }: { active: boolean }) {
     const tr = useTr();
-    const [viewMode, setViewMode] = useState<"preview" | "info">("preview");
-    const [isRebooting, setIsRebooting] = useState(false);
-    const [bootText, setBootText] = useState("INFO");
-
-    const switchModeWithBoot = (target: "preview" | "info") => {
-        if (viewMode === target || isRebooting) return;
-
-        setBootText(target === "info" ? "INFO" : "APP CORE");
-        setIsRebooting(true);
-
-        setTimeout(() => {
-            setViewMode(target);
-        }, 450);
-
-        setTimeout(() => {
-            setIsRebooting(false);
-        }, 900);
-    };
-
     return (
-        <main className="max-w-[1544px] mx-auto px-6 sm:px-10 pt-28 pb-32 space-y-28 bg-white text-content font-sans ">
+        <div className="relative shrink-0" style={{ width: 560, height: 520 }}>
+            {/* задний телефон — аналитика */}
+            <div {...appear(active, 150, "translate-y-6")} style={{ ...appear(active, 150).style, position: "absolute", left: 30, top: 50 }}>
+                <Phone width={220} height={440} className="-rotate-6">
+                    <AnalyticsScreen active={active} />
+                </Phone>
+            </div>
 
-            {/* Навигация */}
-            <div className="flex items-center justify-between border-b border-line/80 pb-6">
-                <Link
-                    href="/#solutions"
-                    className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-content-muted hover:text-content transition-colors group"
-                >
-                    <ArrowLeft size={13} className="group-hover:-translate-x-1 transition-transform" />
-                    <span>{tr("Solutions // 02")}</span>
-                </Link>
+            {/* передний телефон — магазин */}
+            <div {...appear(active, 0, "translate-y-6")} style={{ ...appear(active, 0).style, position: "absolute", left: 220, top: 20 }}>
+                <Phone width={240} height={480}>
+                    <ShopScreen active={active} />
+                </Phone>
+            </div>
 
-                <div className="flex items-center gap-2 font-mono text-[11px] text-content-muted uppercase tracking-wider">
-                    <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                    <span>{tr("STORE PUBLISHED GUARANTEE")}</span>
+            {/* push-уведомление */}
+            <div {...appear(active, 900, "-translate-y-3")} style={{ ...appear(active, 900).style, position: "absolute", left: 330, top: 318, width: 230 }}>
+                <div className="rounded-2xl bg-white/95 p-3 shadow-[0_24px_50px_-18px_rgba(0,0,0,0.6)] ring-1 ring-black/5 backdrop-blur">
+                    <div className="flex items-center gap-2">
+                        <span className="grid h-6 w-6 place-items-center rounded-[7px] bg-[#058447] text-white">
+                            <ShoppingBag size={12} aria-hidden="true" />
+                        </span>
+                        <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-neutral-500">Your App</span>
+                        <span className="ml-auto text-[9px] text-neutral-400">{tr("сейчас")}</span>
+                    </div>
+                    <div className="mt-1.5 text-[12px] font-bold text-neutral-900">{tr("Новый заказ #1024")}</div>
+                    <div className="text-[10.5px] text-neutral-500">{tr("Оплата 2 490 сом прошла успешно")}</div>
                 </div>
             </div>
 
-            {/* ========================================================= */}
-            {/* 1-Й ЭКРАН: Слева описание, справа интерактивный симулятор */}
-            {/* ========================================================= */}
-            <section className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center pt-2">
-
-                {/* Левая колонка */}
-                <div className="lg:col-span-5 space-y-6">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-muted border border-line text-neutral-700 font-mono text-[11.5px] uppercase tracking-wider">
-                        <span>{tr("MOBILE ENGINEERING")}</span>
-                        <span>•</span>
-                        <span className="font-bold text-content">{tr("CROSS-PLATFORM")}</span>
-                    </div>
-
-                    <h1 className="text-4xl sm:text-6xl font-black uppercase tracking-tight text-content leading-[1.02]">
-                        {tr("Приложения для кармана.")}
-                    </h1>
-
-                    <p className="text-content-secondary text-[16.8px] sm:text-[18.9px] leading-relaxed font-normal">
-                        {tr("Разрабатываем нативные и кроссплатформенные приложения для iOS и Android. Мгновенный отклик 120 кадров, работа без интернета и гарантированное прохождение модерации в App Store и Google Play.")}
-                    </p>
-
-                    <div className="flex flex-wrap gap-4 pt-2 font-mono text-[12.6px] text-content-secondary">
-                        <div className="px-3.5 py-1.5 rounded-xl bg-neutral-50 border border-line">
-                            {tr("ПЛАТФОРМЫ:")} <span className="font-bold text-blue-600">iOS & Android</span>
-                        </div>
-                        <div className="px-3.5 py-1.5 rounded-xl bg-neutral-50 border border-line">
-                            {tr("ДОГОВОР:")} <span className="font-bold text-content">{tr("FIXED PRICE")}</span>
-                        </div>
-                    </div>
-
-                    <div className="pt-2">
-                        <Link
-                            href="/contacts"
-                            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-ink hover:bg-ink-strong text-white font-mono text-[12.6px] uppercase tracking-wider font-bold transition-all shadow-md active:scale-95"
-                        >
-                            <span>{tr("Обсудить приложение")}</span>
-                            <ArrowUpRight size={15} />
-                        </Link>
-                    </div>
-                </div>
-
-                {/* Правая колонка: ноутбук с переключением APP / INFO */}
-                <div className="lg:col-span-7 flex flex-col items-center">
-
-                    <div className="inline-flex items-center gap-2 mb-5 p-2 rounded-2xl bg-surface-muted/90 border border-line font-mono text-[12.6px] shadow-2xs">
-                        <button
-                            type="button"
-                            onClick={() => switchModeWithBoot("preview")}
-                            className={`px-5 py-2.5 rounded-xl font-bold whitespace-nowrap transition-all duration-200 cursor-pointer ${
-                                viewMode === "preview" && !isRebooting
-                                    ? "bg-white text-content shadow-sm scale-[1.02]"
-                                    : "text-content-muted hover:text-content"
-                            }`}
-                        >
-                            {tr("APP PREVIEW")}
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => switchModeWithBoot("info")}
-                            className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl font-bold whitespace-nowrap transition-all duration-200 cursor-pointer ${
-                                viewMode === "info" && !isRebooting
-                                    ? "bg-ink text-white shadow-sm scale-[1.02]"
-                                    : "text-content-muted hover:text-content"
-                            }`}
-                        >
-                            <Info size={14} />
-                            <span>{tr("Info")}</span>
-                        </button>
-                    </div>
-
-                    <div className="relative w-full max-w-[690px] aspect-[16/10] bg-neutral-900 rounded-3xl p-2.5 sm:p-3.5 border border-neutral-700/80 shadow-[0_30px_70px_rgba(0,0,0,0.22)] flex flex-col ">
-
-                        <div className="h-4 flex items-center justify-between px-2 shrink-0">
-                            <span className="text-[9.5px] font-mono text-content-muted uppercase tracking-wider">
-                                {tr("mobile.runtime.vitaltech")}
-                            </span>
-                            <div className="w-2 h-2 rounded-full bg-neutral-800" />
-                            <span className="text-[9.5px] font-mono text-content-muted">
-                                {isRebooting ? "COMPILING..." : "120 FPS"}
-                            </span>
-                        </div>
-
-                        <div className="relative flex-1 rounded-[16px] bg-ink-strong overflow-hidden shadow-inner flex flex-col justify-between">
-
-                            {/* Экран гаснет: спиннер + надпись */}
-                            <div
-                                className={`absolute inset-0 bg-ink-strong z-30 flex flex-col items-center justify-center gap-4 transition-opacity duration-300 pointer-events-none ${
-                                    isRebooting ? "opacity-100" : "opacity-0"
-                                }`}
-                            >
-                                <div className="text-2xl sm:text-3xl font-black font-mono tracking-[0.25em] text-white">
-                                    {tr(bootText)}
-                                </div>
-                                <Loader2 size={26} className="text-content-subtle animate-spin" />
-                            </div>
-
-                            {/* ВИД 1: APP PREVIEW */}
-                            <div
-                                className={`absolute inset-0 bg-white text-content p-6 sm:p-8 flex flex-col justify-between transition-opacity duration-300 ${
-                                    viewMode === "preview" && !isRebooting
-                                        ? "opacity-100 z-10 pointer-events-auto"
-                                        : "opacity-0 z-0 pointer-events-none"
-                                }`}
-                            >
-                                <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
-                                    <div className="flex items-center gap-2 font-bold text-sm tracking-tight text-content">
-                                        <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
-                                        <span>{tr("CROSS-PLATFORM ARCHITECTURE")}</span>
-                                    </div>
-                                    <span className="font-mono text-[10.5px] uppercase text-content-subtle">
-                                        App Store & Google Play
-                                    </span>
-                                </div>
-
-                                <div className="space-y-3 py-4">
-                                    <span className="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 font-mono text-[10.5px] text-blue-700 font-bold uppercase border border-blue-200">
-                                        {tr("Single Codebase • Native UI")}
-                                    </span>
-                                    <h3 className="text-xl sm:text-2xl font-black tracking-tight text-content">
-                                        {tr("Идеальная плавность на смартфонах")}
-                                    </h3>
-                                    <p className="text-content-muted text-[12.6px] sm:text-[14.7px] max-w-md leading-relaxed">
-                                        {tr("Быстрый отклик на жесты, системный доступ к камере, Face ID, геолокации и фоновым процессам.")}
-                                    </p>
-                                </div>
-
-                                <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-neutral-100 font-mono text-[10.5px]">
-                                    {["React Native", "Swift / Kotlin Bridge", "Offline SQLite"].map((b, i) => (
-                                        <span key={i} className="px-2 py-0.5 rounded bg-neutral-50 border border-line text-neutral-700">
-                                            {tr(b)}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-
-                            {/* ВИД 2: OKHO INFO */}
-                            <div
-                                className={`absolute inset-0 bg-white text-content flex flex-col justify-between transition-opacity duration-300 ${
-                                    viewMode === "info" && !isRebooting
-                                        ? "opacity-100 z-10 pointer-events-auto"
-                                        : "opacity-0 z-0 pointer-events-none"
-                                }`}
-                            >
-                                <div className="h-10 bg-neutral-50 border-b border-line px-4 sm:px-6 flex items-center justify-between shrink-0">
-                                    <span className="text-[11.5px] font-mono font-bold text-neutral-700">
-                                        {tr("MOBILE // Регламент разработки")}
-                                    </span>
-                                    <button
-                                        type="button"
-                                        onClick={() => switchModeWithBoot("preview")}
-                                        className="text-[13px] font-mono font-bold text-content-secondary hover:text-content transition-colors cursor-pointer"
-                                    >
-                                        {tr("Назад ✕")}
-                                    </button>
-                                </div>
-
-                                <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-4 scrollbar-thin scrollbar-thumb-neutral-300 scrollbar-track-transparent">
-                                    <div>
-                                        <div className="flex items-baseline gap-2.5">
-                                            <span className="font-mono text-[15px] font-bold text-content-subtle">01</span>
-                                            <h4 className="text-[17px] font-bold text-content leading-snug">
-                                                {tr("UX/UI проектирование под гайдлайны Apple и Google")}
-                                            </h4>
-                                        </div>
-                                        <p className="text-[14px] text-content-muted leading-relaxed mt-0.5 pl-7">
-                                            {tr("Интерфейсы строго по стандартам iOS Human Interface Guidelines и Material Design 3 для интуитивного управления.")}
-                                        </p>
-                                    </div>
-
-                                    <div>
-                                        <div className="flex items-baseline gap-2.5">
-                                            <span className="font-mono text-[15px] font-bold text-content-subtle">02</span>
-                                            <h4 className="text-[17px] font-bold text-content leading-snug">
-                                                {tr("Единая кроссплатформенная кодовая база")}
-                                            </h4>
-                                        </div>
-                                        <p className="text-[14px] text-content-muted leading-relaxed mt-0.5 pl-7">
-                                            {tr("Пишем один чистый код, который работает параллельно на iPhone и Android, экономя до 40% бюджета заказчика.")}
-                                        </p>
-                                    </div>
-
-                                    <div>
-                                        <div className="flex items-baseline gap-2.5">
-                                            <span className="font-mono text-[15px] font-bold text-content-subtle">03</span>
-                                            <h4 className="text-[17px] font-bold text-content leading-snug">
-                                                {tr("Офлайн-режим (Offline-first architecture)")}
-                                            </h4>
-                                        </div>
-                                        <p className="text-[14px] text-content-muted leading-relaxed mt-0.5 pl-7">
-                                            {tr("Локальная база данных на устройстве позволяет пользователям оформлять заказы и просматривать каталог даже в тоннелях или без связи.")}
-                                        </p>
-                                    </div>
-
-                                    <div>
-                                        <div className="flex items-baseline gap-2.5">
-                                            <span className="font-mono text-[15px] font-bold text-content-subtle">04</span>
-                                            <h4 className="text-[17px] font-bold text-content leading-snug">
-                                                {tr("Интеграция нативных платежей и шлюзов")}
-                                            </h4>
-                                        </div>
-                                        <p className="text-[14px] text-content-muted leading-relaxed mt-0.5 pl-7">
-                                            {tr("Оплата через Apple Pay, Google Pay, банковские карты и мгновенное подтверждение по Face ID / Touch ID.")}
-                                        </p>
-                                    </div>
-
-                                    <div>
-                                        <div className="flex items-baseline gap-2.5">
-                                            <span className="font-mono text-[15px] font-bold text-content-subtle">05</span>
-                                            <h4 className="text-[17px] font-bold text-content leading-snug">
-                                                {tr("Публикация под ключ в App Store и Google Play")}
-                                            </h4>
-                                        </div>
-                                        <p className="text-[14px] text-content-muted leading-relaxed mt-0.5 pl-7">
-                                            {tr("Берем на себя всю модерацию, сертификаты подписи, скриншоты, описание и политику конфиденциальности.")}
-                                        </p>
-                                    </div>
-
-                                    <div>
-                                        <div className="flex items-baseline gap-2.5">
-                                            <span className="font-mono text-[15px] font-bold text-content-subtle">06</span>
-                                            <h4 className="text-[17px] font-bold text-content leading-snug">
-                                                {tr("Передача всех исходников и учетных записей")}
-                                            </h4>
-                                        </div>
-                                        <p className="text-[14px] text-content-muted leading-relaxed mt-0.5 pl-7">
-                                            {tr("Все репозитории Git, аккаунты разработчика и ключи шифрования регистрируются строго на вашу компанию.")}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <div className="h-1.5 w-16 bg-neutral-700 rounded-b-md mx-auto mt-1" />
-                    </div>
-
-                    <div className="w-[85%] h-2 bg-gradient-to-b from-neutral-300 to-neutral-400 rounded-b-xl shadow-md" />
-                </div>
-
-            </section>
-
-            {/* ========================================================= */}
-            {/* 2-Й ЭКРАН: 02 / НАШИ НАПРАВЛЕНИЯ                          */}
-            {/* ========================================================= */}
-            <section className="space-y-12 pt-4">
-
-                <div className="space-y-3 max-w-3xl">
-                    <div className="font-mono text-xs uppercase tracking-widest text-content-subtle font-semibold">
-                        {tr("02 / НАШИ НАПРАВЛЕНИЯ")}
-                    </div>
-                    <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-content leading-[1.15]">
-                        {tr("Мы создаем приложения")} <br />
-                        {tr("под любые бизнес-задачи")}
-                    </h2>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch">
-                    {MOBILE_DIRECTIONS.map((item) => {
-                        const Icon = item.icon;
-                        return (
-                            <div
-                                key={item.num}
-                                className="bg-neutral-50/70 hover:bg-neutral-50 rounded-panel border border-line/80 p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.01)] hover:border-line-strong"
-                            >
-                                <div className="space-y-5">
-                                    <div className="flex items-center justify-between">
-                                        <div className={`w-12 h-12 rounded-[18px] border flex items-center justify-center ${item.iconBg} ${item.iconColor}`}>
-                                            <Icon size={22} strokeWidth={2} />
-                                        </div>
-                                        <span className="font-mono text-xs font-bold text-content-subtle">
-                                            {tr(item.num)}
-                                        </span>
-                                    </div>
-
-                                    <div className="space-y-1.5">
-                                        <h3 className="text-2xl font-bold tracking-tight text-content">
-                                            {tr(item.title)}
-                                        </h3>
-                                        <p className="text-content-muted text-[16.2px] leading-relaxed min-h-[46px]">
-                                            {tr(item.description)}
-                                        </p>
-                                    </div>
-
-                                    <div className="p-3.5 rounded-xl bg-white border border-line/80 flex items-center justify-between text-[13.2px] font-mono">
-                                        <span className="text-content-subtle">{tr("Срок:")}</span>
-                                        <span className="font-bold text-content">
-                                            {tr(item.timeline)} <span className="font-normal text-content-muted">{tr("(срочно:")} {tr(item.express)})</span>
-                                        </span>
-                                    </div>
-
-                                    <div className="pt-2">
-                                        <div className="rounded-2xl bg-white border border-line/90 shadow-xs p-3 overflow-hidden">
-                                            <MobileDevicePairMockup type={item.type} />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="pt-6 border-t border-line/70 space-y-3 mt-6">
-                                    <span className="font-mono text-xs text-content-subtle uppercase tracking-wider font-semibold block">
-                                        {tr("Примеры задач:")}
-                                    </span>
-                                    <ul className="space-y-2 text-[14.5px] sm:text-[15.8px] text-content-secondary">
-                                        {item.examples.map((ex, idx) => (
-                                            <li key={idx} className="flex items-start gap-2.5">
-                                                <span className="w-1.5 h-1.5 rounded-full bg-blue-500/60 mt-2 shrink-0" />
-                                                <span className="leading-snug">{tr(ex)}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            </div>
-                        );
-                    })}
-                </div>
-
-                <div className="p-5 rounded-2xl bg-neutral-50/70 border border-line/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[14.5px] font-mono">
-                    <div className="flex items-center gap-2.5 text-neutral-800">
-                        <Flame size={18} className="text-amber-500 shrink-0" />
-                        <span>{tr("Ускоренный спринт релиза: MVP — 7 дней, магазин — 14 дней, корпоративная система — 21 день")}</span>
-                    </div>
-                    <span className="font-bold text-content bg-white border border-line px-3.5 py-1.5 rounded-xl w-fit shadow-xs shrink-0">
-                        {tr("+20% К СТОИМОСТИ")}
+            {/* чип оплаты */}
+            <div {...appear(active, 1200, "translate-x-[-12px]")} style={{ ...appear(active, 1200).style, position: "absolute", left: 0, top: 452 }}>
+                <span className="inline-flex items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-3.5 text-[11.5px] font-semibold text-neutral-900 shadow-[0_20px_40px_-16px_rgba(0,0,0,0.6)]">
+                    <span className="grid h-6 w-6 place-items-center rounded-full bg-[#E7F8EE] text-[#058447]">
+                        <CreditCard size={12} aria-hidden="true" />
                     </span>
-                </div>
-            </section>
+                    {tr("Онлайн-оплата")}
+                    <Check size={13} strokeWidth={3} className="text-[#058447]" aria-hidden="true" />
+                </span>
+            </div>
+        </div>
+    );
+}
 
-            {/* ========================================================= */}
-            {/* 3-Й ЭКРАН: 03 / ПРЕИМУЩЕСТВА                               */}
-            {/* ========================================================= */}
-            <section className="space-y-10 pt-4">
+function Hero() {
+    const tr = useTr();
+    const [visualRef, inView] = useInView<HTMLDivElement>(0.25);
 
-                <div className="space-y-3 max-w-3xl">
-                    <div className="font-mono text-xs uppercase tracking-widest text-content-subtle font-semibold">
-                        {tr("03 / ПРЕИМУЩЕСТВА")}
-                    </div>
-                    <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-content leading-[1.12]">
-                        {tr("Что вы получаете")}
-                    </h2>
-                </div>
+    return (
+        <section className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+            <Reveal className="flex flex-col justify-center lg:col-span-6">
+                <span className="inline-flex w-fit items-center gap-2 rounded-full bg-neutral-100 px-3.5 py-1.5 text-[13px] font-semibold text-neutral-700 sm:text-[14px]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    {tr("Мобильные приложения")}
+                </span>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
+                <h1 className="mt-6 text-[50px] font-semibold leading-[0.95] tracking-[-0.055em] text-neutral-950 min-[400px]:text-[56px] sm:text-[84px] lg:text-[70px] xl:text-[88px] 2xl:text-[100px]">
+                    Mobile Apps.
+                    <span className="block">
+                        <span className="text-neutral-300">Built for </span>
+                        <span className="text-[#058447]">Growth.</span>
+                    </span>
+                </h1>
 
-                    {/* КАРТОЧКА 1: Плавность 120 FPS */}
-                    <div className="rounded-3xl bg-neutral-50/70 border border-line/80 p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6 hover:border-line-strong transition-all">
-                        <div className="space-y-3 flex-1 min-w-[200px]">
-                            <div className="w-11 h-11 rounded-2xl bg-accent-soft border border-accent-soft/80 flex items-center justify-center text-accent">
-                                <Zap size={22} strokeWidth={2} />
-                            </div>
-                            <h3 className="text-xl font-bold tracking-tight text-content">
-                                {tr("Нативная скорость")}
-                            </h3>
-                            <p className="text-content-muted text-[16.2px] leading-relaxed">
-                                {tr("Мгновенный отклик интерфейса и поддержка экранов ProMotion 120 Гц.")}
-                            </p>
-                        </div>
+                <p className="mt-6 max-w-[42ch] text-[19px] leading-[1.5] text-neutral-500 sm:text-[22px]">
+                    {tr("Создаём современные мобильные приложения для iOS и Android, которые помогают бизнесу развиваться и масштабироваться.")}
+                </p>
 
-                        <div className="relative w-full sm:w-[300px] h-[152px] flex items-center justify-center gap-3  shrink-0">
-                            <div className="p-3.5 rounded-2xl bg-white border border-line/90 shadow-sm flex flex-col items-center justify-center text-center space-y-1.5 w-[136px] shrink-0 z-10">
-                                <div className="relative w-[60px] h-[60px] rounded-full border-4 border-accent flex items-center justify-center font-extrabold text-[17px] text-accent">
-                                    120
-                                </div>
-                                <span className="text-[10px] font-mono text-neutral-700 leading-tight font-bold">
-                                    {tr("FPS Fluid Scrolling")}
-                                </span>
-                            </div>
+                <ul className="mt-8 flex flex-wrap gap-2">
+                    {[
+                        { id: "ios" as Platform, label: "iOS" },
+                        { id: "android" as Platform, label: "Android" },
+                    ].map((p) => (
+                        <li key={p.id} className="inline-flex items-center gap-2 rounded-full bg-white py-1 pl-1 pr-3.5 text-[14px] font-medium text-neutral-800 ring-1 ring-neutral-200">
+                            <PlatformLogo id={p.id} size={28} />
+                            {p.label}
+                        </li>
+                    ))}
+                </ul>
 
-                            <div className="w-[152px] h-[118px] rounded-xl bg-white border border-line/90 shadow-2xs p-2.5 flex flex-col justify-between -ml-3.5">
-                                <div className="flex items-center gap-1 border-b border-neutral-100 pb-1">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-accent-bright" />
-                                    <span className="w-1.5 h-1.5 rounded-full bg-accent-bright" />
-                                    <span className="w-1.5 h-1.5 rounded-full bg-accent-bright" />
-                                </div>
-                                <div className="space-y-1.5 my-auto">
-                                    <div className="text-[10px] font-mono font-bold text-neutral-800">{tr("Zero Lag Thread")}</div>
-                                    <div className="h-1.5 w-full bg-accent-soft rounded-full overflow-hidden">
-                                        <div className="h-full bg-accent w-full" />
-                                    </div>
-                                    <span className="text-[8px] font-mono text-content-subtle block">{tr("Hardware Acceleration")}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* КАРТОЧКА 2: Push-уведомления и возвраты */}
-                    <div className="rounded-3xl bg-neutral-50/70 border border-line/80 p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6 hover:border-line-strong transition-all">
-                        <div className="space-y-3 flex-1 min-w-[200px]">
-                            <div className="w-11 h-11 rounded-2xl bg-accent-soft border border-accent-soft/80 flex items-center justify-center text-accent">
-                                <Bell size={22} strokeWidth={2} />
-                            </div>
-                            <h3 className="text-xl font-bold tracking-tight text-content">
-                                {tr("Прямая связь")}
-                            </h3>
-                            <p className="text-content-muted text-[16.2px] leading-relaxed">
-                                {tr("Бесплатные персонализированные пуши прямо на экран блокировки клиента.")}
-                            </p>
-                        </div>
-
-                        <div className="relative w-full sm:w-[300px] h-[152px] flex items-center justify-center  shrink-0">
-                            <div className="w-full max-w-[268px] p-3.5 rounded-2xl bg-white border border-line/90 shadow-sm space-y-2">
-                                <div className="flex items-center justify-between text-[11px] font-mono">
-                                    <span className="text-content-muted">{tr("Push Open Rate:")}</span>
-                                    <span className="text-accent font-bold">28.4%</span>
-                                </div>
-                                <div className="p-2 rounded-xl bg-neutral-50 border border-line flex items-center justify-between text-[12px] font-bold">
-                                    <span>{tr("Ваш заказ уже в пути!")}</span>
-                                    <span className="text-[10px] text-content-subtle font-normal">{tr("сейчас")}</span>
-                                </div>
-                                <div className="text-[9px] font-mono text-content-subtle text-center">
-                                    {tr("Возврат клиентов без затрат на SMS")}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* КАРТОЧКА 3: Офлайн-режим */}
-                    <div className="rounded-3xl bg-neutral-50/70 border border-line/80 p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6 hover:border-line-strong transition-all">
-                        <div className="space-y-3 flex-1 min-w-[200px]">
-                            <div className="w-11 h-11 rounded-2xl bg-accent-soft border border-accent-soft/80 flex items-center justify-center text-accent">
-                                <WifiOff size={22} strokeWidth={2} />
-                            </div>
-                            <h3 className="text-xl font-bold tracking-tight text-content">
-                                {tr("Работа без сети")}
-                            </h3>
-                            <p className="text-content-muted text-[16.2px] leading-relaxed">
-                                {tr("Сохранение данных локально при сбоях мобильного интернета.")}
-                            </p>
-                        </div>
-
-                        <div className="relative w-full sm:w-[300px] h-[152px] flex items-center justify-center  shrink-0">
-                            <div className="w-full max-w-[268px] p-4 rounded-2xl bg-white border border-line/90 shadow-sm space-y-2.5">
-                                <div className="flex items-center justify-between font-mono text-xs">
-                                    <span className="text-content-muted">{tr("Local Cache:")}</span>
-                                    <span className="font-bold text-accent">{tr("SQLite Active")}</span>
-                                </div>
-                                <div className="w-full bg-surface-muted h-2 rounded-full overflow-hidden">
-                                    <div className="bg-accent h-full w-[100%]" />
-                                </div>
-                                <div className="flex justify-between text-[10px] font-mono text-content-subtle">
-                                    <span>{tr("Sync on Reconnect")}</span>
-                                    <span>{tr("Zero Data Loss")}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* КАРТОЧКА 4: Гарантия прохождения магазинов */}
-                    <div className="rounded-3xl bg-neutral-50/70 border border-line/80 p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6 hover:border-line-strong transition-all">
-                        <div className="space-y-3 flex-1 min-w-[200px]">
-                            <div className="w-11 h-11 rounded-2xl bg-accent-soft border border-accent-soft/80 flex items-center justify-center text-accent">
-                                <ShieldCheck size={22} strokeWidth={2} />
-                            </div>
-                            <h3 className="text-xl font-bold tracking-tight text-content">
-                                {tr("Модерация под ключ")}
-                            </h3>
-                            <p className="text-content-muted text-[16.2px] leading-relaxed">
-                                {tr("Гарантируем одобрение цензорами Apple App Store и Google Play.")}
-                            </p>
-                        </div>
-
-                        <div className="relative w-full sm:w-[300px] h-[152px] flex items-center justify-center  shrink-0">
-                            <div className="w-full max-w-[258px] p-4 rounded-2xl bg-[#111827] text-white shadow-lg space-y-2">
-                                {[
-                                    "App Store Guidelines",
-                                    "Google Play Target API",
-                                    "Apple Privacy Nutrition",
-                                    "Одобрено цензорами",
-                                ].map((item, idx) => (
-                                    <div key={idx} className="flex items-center justify-between text-[12.6px]">
-                                        <div className="flex items-center gap-2">
-                                            <div className="w-3.5 h-3.5 rounded-full bg-accent/20 text-accent-bright flex items-center justify-center">
-                                                <Check size={9} strokeWidth={3} />
-                                            </div>
-                                            <span className="text-neutral-300 font-medium">{tr(item)}</span>
-                                        </div>
-                                        {idx === 3 && (
-                                            <span className="px-2 py-0.5 rounded bg-accent/20 text-accent-bright font-bold text-[9.5px]">
-                                                100%
-                                            </span>
-                                        )}
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </section>
-
-            {/* ========================================================= */}
-            {/* 4-Й ЭКРАН: 04 / ПРОЦЕСС — НА ВСЮ ШИРИНУ                    */}
-            {/* ========================================================= */}
-            <section className="space-y-8 pt-4">
-                <div className="space-y-3 max-w-3xl">
-                    <div className="flex items-center gap-2.5">
-                        <span className="px-2.5 py-0.5 rounded-full bg-surface-muted text-content-secondary font-mono text-xs font-semibold">
-                            04
+                <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <a
+                        href="#request"
+                        className={`group inline-flex items-center justify-between gap-5 rounded-full bg-neutral-950 py-2 pl-7 pr-2 text-[15px] font-semibold tracking-tight text-white transition-all duration-300 hover:bg-neutral-800 active:scale-[0.98] sm:justify-center ${FOCUS}`}
+                    >
+                        <span>{tr("Обсудить проект")}</span>
+                        <span className={`flex h-11 w-11 items-center justify-center rounded-full bg-white text-neutral-950 transition-transform duration-500 ${EASE} group-hover:rotate-45`}>
+                            <ArrowUpRight size={18} aria-hidden="true" />
                         </span>
-                        <span className="text-base sm:text-lg font-bold text-content tracking-tight">
-                            {tr("Процесс — как всё происходит")}
-                        </span>
-                    </div>
-                    <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-content leading-[1.12]">
-                        {tr("От первого прототипа до релиза в сторах.")}
-                    </h2>
+                    </a>
+                    <a
+                        href="#services"
+                        className={`group inline-flex items-center justify-center gap-2 rounded-full px-6 py-4 text-[15px] font-semibold text-neutral-700 ring-1 ring-neutral-200 transition-colors duration-300 hover:bg-neutral-50 hover:text-neutral-950 ${FOCUS}`}
+                    >
+                        {tr("Наши услуги")}
+                        <ArrowRight size={16} className={`transition-transform duration-500 ${EASE} group-hover:translate-x-1`} aria-hidden="true" />
+                    </a>
                 </div>
+            </Reveal>
 
-                <div className="rounded-panel bg-white border border-line/90 shadow-[0_10px_35px_rgba(0,0,0,0.02)] p-8 sm:p-12 divide-y divide-neutral-100">
-
-                    {/* 01 Проектирование */}
-                    <div className="pb-8 space-y-1.5">
-                        <div className="flex items-center gap-3">
-                            <span className="font-mono text-sm text-content-subtle font-semibold">01</span>
-                            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-content">
-                                {tr("Проектируем UX/UI")}
-                            </h3>
-                        </div>
-                        <p className="text-content-muted text-[15.4px] sm:text-[16.5px] leading-relaxed pl-7">
-                            {tr("Создаем интерактивный кликабельный прототип в Figma под нативные паттерны мобильных систем.")}
-                        </p>
-                    </div>
-
-                    {/* 02 Разработка */}
-                    <div className="py-8 space-y-1.5">
-                        <div className="flex items-center gap-3">
-                            <span className="font-mono text-sm text-content-subtle font-semibold">02</span>
-                            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-content">
-                                {tr("Разрабатываем код и API")}
-                            </h3>
-                        </div>
-                        <p className="text-content-muted text-[15.4px] sm:text-[16.5px] leading-relaxed pl-7">
-                            {tr("Пишем приложение на React Native, интегрируем быстрый серверный бэкенд и базы данных.")}
-                        </p>
-                    </div>
-
-                    {/* 03 Тестирование */}
-                    <div className="py-8 space-y-1.5">
-                        <div className="flex items-center gap-3">
-                            <span className="font-mono text-sm text-content-subtle font-semibold">03</span>
-                            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-content">
-                                {tr("Тестируем на устройствах")}
-                            </h3>
-                        </div>
-                        <p className="text-content-muted text-[15.4px] sm:text-[16.5px] leading-relaxed pl-7">
-                            {tr("Проверяем приложение на различных моделях iPhone и десятках диагоналей Android через TestFlight.")}
-                        </p>
-                    </div>
-
-                    {/* 04 Публикация */}
-                    <div className="py-8 space-y-1.5">
-                        <div className="flex items-center gap-3">
-                            <span className="font-mono text-sm text-content-subtle font-semibold">04</span>
-                            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-content">
-                                {tr("Публикуем в сторы")}
-                            </h3>
-                        </div>
-                        <p className="text-content-muted text-[15.4px] sm:text-[16.5px] leading-relaxed pl-7">
-                            {tr("Проходим строгую модерацию Apple App Store и Google Play, устраняя любые технические замечания.")}
-                        </p>
-                    </div>
-
-                    {/* 05 Гарантийная поддержка */}
-                    <div className="pt-8 space-y-1.5">
-                        <div className="flex items-center gap-3">
-                            <span className="font-mono text-sm text-accent font-semibold">05</span>
-                            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-content">
-                                {tr("Сопровождаем")}
-                            </h3>
-                        </div>
-                        <p className="text-content-muted text-[15.4px] sm:text-[16.5px] leading-relaxed pl-7">
-                            {tr("30 дней бесплатно отслеживаем креш-логи, производительность и оперативно выпускаем хотфиксы.")}
-                        </p>
-                    </div>
-
-                </div>
-            </section>
-
-            {/* ========================================================= */}
-            {/* 5-Й ЭКРАН: 05 / НАШИ ГАРАНТИИ (ГОРИЗОНТАЛЬНЫЙ ТЕКСТ)        */}
-            {/* ========================================================= */}
-            <section className="space-y-10 pt-4">
-                <div className="flex items-center gap-2.5">
-                    <span className="px-2.5 py-0.5 rounded-full bg-surface-muted text-content-secondary font-mono text-xs font-semibold">
-                        05
-                    </span>
-                    <span className="text-base sm:text-lg font-bold text-content tracking-tight">
-                        {tr("Наши гарантии")}
-                    </span>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 divide-y md:divide-y-0 md:divide-x divide-line/80">
-
-                    {/* 1 */}
-                    <div className="group pt-6 md:pt-0 md:pr-8 transition-transform duration-300">
-                        <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-black tracking-tight text-content leading-[1.12]">
-                            {tr("100% одобрение сторов.")} <br />
-                            <span className="text-content-subtle font-bold group-hover:text-content-secondary transition-colors">
-                                {tr("или вернем всю сумму")}
-                            </span>
-                        </h3>
-                    </div>
-
-                    {/* 2 */}
-                    <div className="group pt-8 md:pt-0 md:px-8 transition-transform duration-300">
-                        <h3 className="text-2xl sm:text-3xl lg:text-[32px] font-black tracking-tight text-content leading-[1.14]">
-                            {tr("Весь исходный код")} <br className="hidden lg:inline" />
-                            {tr("и сертификаты ваши.")} <br />
-                            <span className="text-content-subtle font-bold group-hover:text-content-secondary transition-colors">
-                                {tr("Полная независимость от подрядчика.")}
-                            </span>
-                        </h3>
-                    </div>
-
-                    {/* 3 */}
-                    <div className="group pt-8 md:pt-0 md:pl-8 transition-transform duration-300">
-                        <h3 className="text-2xl sm:text-3xl lg:text-[28px] font-black tracking-tight text-content leading-[1.18]">
-                            {tr("Фиксированная цена")} <br className="hidden lg:inline" />
-                            {tr("в договоре —")} <br />
-                            <span className="text-content-subtle font-bold group-hover:text-content-secondary transition-colors">
-                                {tr("смета не увеличивается в процессе.")}
-                            </span>
-                        </h3>
-                    </div>
-
-                </div>
-            </section>
-
-            {/* ========================================================= */}
-            {/* 6-Й ЭКРАН: Финальный CTA                                 */}
-            {/* ========================================================= */}
-            <section className="bg-ink text-white rounded-panel p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl">
-                <div className="space-y-2 text-center lg:text-left">
-                    <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                        {tr("Создадим мобильное приложение по договору")}
-                    </h2>
-                    <p className="text-content-subtle text-xs sm:text-sm">
-                        {tr("Фиксированная цена, релиз в App Store и Google Play и 30 дней бесплатной гарантии.")}
-                    </p>
-                </div>
-
-                <Link
-                    href="/contacts"
-                    className="group inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-white hover:bg-surface-muted text-content font-mono text-sm font-bold uppercase tracking-wider transition-all duration-200 shadow-md hover:shadow-lg active:scale-95 shrink-0"
+            <Reveal delay={120} className="lg:col-span-6">
+                <div
+                    ref={visualRef}
+                    className="relative flex h-[340px] items-center justify-center overflow-hidden rounded-[28px] bg-neutral-950 min-[420px]:h-[380px] sm:h-[520px] md:h-[580px] lg:h-full lg:min-h-[620px]"
                 >
-                    <span>{tr("Обсудить приложение")}</span>
-                    <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
+                    <div aria-hidden className="absolute inset-0" style={gridLines("center")} />
+                    <div aria-hidden className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500/25 blur-[120px]" />
+                    <div aria-hidden className="absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-sky-500/15 blur-[110px]" />
+                    <div className="relative scale-[0.58] min-[420px]:scale-[0.66] sm:scale-[0.9] md:scale-100 lg:scale-[0.78] xl:scale-[0.95] 2xl:scale-100">
+                        <HeroVisual active={inView} />
+                    </div>
+                </div>
+            </Reveal>
+        </section>
+    );
+}
+
+// ============================================================
+// 02 — НАШИ УСЛУГИ
+// ============================================================
+/* Адреса страниц услуг: /solutions/mobile-apps/<slug> */
+const MOBILE_BASE = "/solutions/mobile-apps";
+
+interface MobileService {
+    slug: string;
+    platform: Platform;
+    title: string;
+    description: string;
+    prices: [string, string, string]; // Basic / Standard / Advanced (Advanced — «от»), сом
+    term: string; // стартовый срок (для карточки: «от 4 недель»)
+    glow: string; // свечение в цвет платформы
+    Mockup: React.ComponentType<{ active: boolean }>;
+}
+
+function IosMockup({ active }: { active: boolean }) {
+    return (
+        <Phone width={210} height={390}>
+            <IosScreen active={active} />
+        </Phone>
+    );
+}
+
+function AndroidMockup({ active }: { active: boolean }) {
+    return (
+        <Phone width={210} height={390} camera="dot">
+            <AndroidScreen active={active} />
+        </Phone>
+    );
+}
+
+function CrossMockup({ active }: { active: boolean }) {
+    const tr = useTr();
+    return (
+        <div className="relative flex items-start gap-3">
+            <Phone width={150} height={300}>
+                <ProfileScreen accent="from-violet-300 to-fuchsia-400" />
+            </Phone>
+            <Phone width={150} height={300} camera="dot">
+                <ProfileScreen accent="from-violet-300 to-fuchsia-400" />
+            </Phone>
+            <span
+                className={`absolute left-1/2 top-[86px] z-30 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-950 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.6)] transition-all duration-700 ${EASE} motion-reduce:transition-none ${
+                    active ? "scale-100 opacity-100" : "scale-90 opacity-0"
+                }`}
+                style={{ transitionDelay: active ? "400ms" : "0ms" }}
+            >
+                {tr("Один код")}
+            </span>
+        </div>
+    );
+}
+
+const SERVICES: MobileService[] = [
+    {
+        slug: "ios",
+        platform: "ios",
+        title: "iOS App Development",
+        description: "Нативные приложения для iPhone и iPad с плавной анимацией и привычным интерфейсом iOS.",
+        prices: ["139 000", "269 000", "490 000"],
+        term: "4 недель",
+        glow: IOS_ACCENT.glowStrong,
+        Mockup: IosMockup,
+    },
+    {
+        slug: "android",
+        platform: "android",
+        title: "Android App Development",
+        description: "Нативные приложения для Android-смартфонов и планшетов в стиле Material Design.",
+        prices: ["139 000", "269 000", "490 000"],
+        term: "4 недель",
+        glow: ANDROID_ACCENT.glowStrong,
+        Mockup: AndroidMockup,
+    },
+    {
+        slug: "cross",
+        platform: "cross",
+        title: "Cross-Platform Development",
+        description: "Одно приложение сразу для iOS и Android — быстрее запуск и проще поддержка.",
+        prices: ["190 000", "369 000", "690 000"],
+        term: "4 недель",
+        glow: CROSS_ACCENT.glowStrong,
+        Mockup: CrossMockup,
+    },
+];
+
+function ServiceCard({ s }: { s: MobileService }) {
+    const tr = useTr();
+    const [visualRef, inView] = useInView<HTMLDivElement>(0.4);
+    const Mockup = s.Mockup;
+
+    return (
+        <Link
+            href={`${MOBILE_BASE}/${s.slug}`}
+            className={`group flex h-full flex-col rounded-[28px] border border-neutral-200/80 bg-white p-2 transition-all duration-500 ${EASE} hover:-translate-y-1 hover:border-neutral-300 hover:shadow-[0_30px_60px_-25px_rgba(0,0,0,0.25)] motion-reduce:hover:translate-y-0 ${FOCUS}`}
+        >
+            {/* Визуал */}
+            <div ref={visualRef} className="relative h-[320px] overflow-hidden rounded-[22px] bg-neutral-950">
+                <div aria-hidden className="absolute inset-0" style={gridLines("center")} />
+                <div
+                    aria-hidden
+                    className={`absolute left-1/2 top-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 blur-[90px] transition-opacity duration-700 group-hover:opacity-100 ${s.glow}`}
+                />
+                <div className="absolute inset-x-0 top-0 z-30 flex items-center p-4">
+                    <PlatformLogo id={s.platform} size={40} />
+                </div>
+                <div className="absolute inset-x-0 top-[78px] flex justify-center">
+                    <div className={`transition-transform duration-700 ${EASE} motion-reduce:transition-none lg:group-hover:-translate-y-2`}>
+                        <Mockup active={inView} />
+                    </div>
+                </div>
+            </div>
+
+            {/* Текст */}
+            <div className="flex flex-1 flex-col p-5 sm:p-7">
+                <h3 className="text-[26px] font-semibold leading-[1.1] tracking-[-0.035em] text-neutral-950 sm:text-[30px]">{s.title}</h3>
+                <p className="mt-3 max-w-[48ch] text-[16px] leading-relaxed text-neutral-600 sm:text-[17px]">{tr(s.description)}</p>
+
+                <div className="mt-auto pt-6">
+                    <div className="flex items-center justify-between gap-4 border-t border-neutral-200/80 pt-5">
+                        <dl className="flex flex-wrap gap-x-8 gap-y-3">
+                            {[
+                                { label: "Стоимость", value: `${tr("от")} ${s.prices[0]} ${tr("сом")}` },
+                                { label: "Срок", value: `${tr("от")} ${tr(s.term)}` },
+                            ].map((f) => (
+                                <div key={f.label}>
+                                    <dt className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-400">{tr(f.label)}</dt>
+                                    <dd className="mt-1 whitespace-nowrap text-[17px] font-semibold tracking-tight text-neutral-950 sm:text-[19px]">{f.value}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                        <span className="flex items-center gap-3">
+                            <span className="hidden text-[14px] font-semibold text-neutral-500 transition-colors duration-300 group-hover:text-neutral-950 sm:inline lg:hidden">
+                                {tr("Подробнее")}
+                            </span>
+                            <span
+                                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 transition-all duration-500 ${EASE} group-hover:rotate-45 group-hover:border-neutral-950 group-hover:bg-neutral-950 group-hover:text-white`}
+                            >
+                                <ArrowUpRight size={18} aria-hidden="true" />
+                            </span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </Link>
+    );
+}
+
+// ============================================================
+// 03 — ЧТО МЫ РАЗРАБАТЫВАЕМ: мини-визуалы
+// ============================================================
+type VisualProps = { active: boolean };
+const CARD = "rounded-[16px] bg-white p-3 text-neutral-900 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)] ring-1 ring-neutral-200";
+
+function ShopVisual({ active }: VisualProps) {
+    const tr = useTr();
+    return (
+        <div className={`relative w-[190px] ${CARD}`}>
+            <div className="h-[78px] rounded-xl bg-gradient-to-br from-amber-200 to-orange-300" />
+            <div className="mt-2.5 text-[12px] font-bold">{tr("Кроссовки")}</div>
+            <div className="mt-0.5 flex items-center justify-between">
+                <span className="text-[11px] font-semibold tabular-nums text-neutral-500">4 200 {tr("сом")}</span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-neutral-950 px-2 py-1 text-[9px] font-semibold text-white">
+                    <ShoppingBag size={10} aria-hidden="true" />
+                    {tr("В корзину")}
+                </span>
+            </div>
+            <span
+                className={`absolute -right-2.5 -top-2.5 grid h-7 w-7 place-items-center rounded-full bg-[#058447] text-[11px] font-bold text-white shadow-lg transition-all duration-500 ${EASE} motion-reduce:transition-none ${
+                    active ? "scale-100 opacity-100" : "scale-50 opacity-0"
+                }`}
+                style={{ transitionDelay: active ? "500ms" : "0ms" }}
+            >
+                +1
+            </span>
+        </div>
+    );
+}
+
+function FinanceVisual({ active }: VisualProps) {
+    const tr = useTr();
+    return (
+        <div className="w-[220px] space-y-2">
+            <div className="rounded-[16px] bg-gradient-to-br from-neutral-900 to-neutral-700 p-3.5 text-white shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)]">
+                <div className="flex items-center justify-between">
+                    <span className="text-[9.5px] text-neutral-400">{tr("Баланс")}</span>
+                    <span className="h-4 w-6 rounded-[4px] bg-gradient-to-br from-amber-200 to-amber-400" />
+                </div>
+                <div className="mt-1 text-[19px] font-bold tracking-tight tabular-nums">
+                    124 500 <span className="text-[11px] font-medium text-neutral-400">{tr("сом")}</span>
+                </div>
+                <div className="mt-3 font-mono text-[9px] tracking-[0.2em] text-neutral-400">•••• 4821</div>
+            </div>
+            {[
+                { label: "Перевод", value: "−2 000", ok: false },
+                { label: "Пополнение", value: "+15 000", ok: true },
+            ].map((t, i) => (
+                <div key={t.label} {...appear(active, 300 + i * 150)}>
+                    <div className="flex items-center justify-between rounded-xl bg-white px-3 py-2 ring-1 ring-neutral-200">
+                        <span className="text-[10.5px] font-medium text-neutral-600">{tr(t.label)}</span>
+                        <span className={`text-[10.5px] font-bold tabular-nums ${t.ok ? "text-[#058447]" : "text-neutral-900"}`}>{t.value}</span>
+                    </div>
+                </div>
+            ))}
+        </div>
+    );
+}
+
+function BookingVisual({ active }: VisualProps) {
+    const tr = useTr();
+    const slots = ["10:00", "11:30", "13:00", "14:30", "16:00", "17:30"];
+    return (
+        <div className={`w-[220px] ${CARD}`}>
+            <div className="text-[11.5px] font-bold">{tr("Выберите время")}</div>
+            <div className="mt-2.5 grid grid-cols-3 gap-1.5">
+                {slots.map((t, i) => {
+                    const on = active && i === 3;
+                    return (
+                        <span
+                            key={t}
+                            className={`rounded-lg py-1.5 text-center text-[10px] font-semibold tabular-nums transition-colors duration-500 motion-reduce:transition-none ${
+                                on ? "bg-[#058447] text-white" : i === 1 ? "bg-neutral-50 text-neutral-300 line-through" : "bg-neutral-50 text-neutral-700 ring-1 ring-neutral-100"
+                            }`}
+                            style={{ transitionDelay: on ? "450ms" : "0ms" }}
+                        >
+                            {t}
+                        </span>
+                    );
+                })}
+            </div>
+            <span className="mt-2.5 block rounded-full bg-neutral-950 py-1.5 text-center text-[10px] font-semibold text-white">{tr("Забронировать")}</span>
+        </div>
+    );
+}
+
+function EducationVisual({ active }: VisualProps) {
+    const tr = useTr();
+    return (
+        <div className={`w-[220px] ${CARD}`}>
+            <div className="flex items-center gap-2.5">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-violet-100 text-violet-600">
+                    <GraduationCap size={17} aria-hidden="true" />
+                </span>
+                <div>
+                    <div className="text-[11.5px] font-bold">{tr("Основы дизайна")}</div>
+                    <div className="text-[9.5px] text-neutral-400">{tr("Урок 8 из 12")}</div>
+                </div>
+            </div>
+            <div className="mt-3 flex items-center gap-2">
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-100">
+                    <div
+                        className={`h-full origin-left rounded-full bg-violet-500 transition-transform duration-1000 ${EASE} motion-reduce:transition-none`}
+                        style={{ width: "67%", transform: active ? "scaleX(1)" : "scaleX(0)", transitionDelay: active ? "300ms" : "0ms" }}
+                    />
+                </div>
+                <span className="text-[9.5px] font-bold tabular-nums text-neutral-500">67%</span>
+            </div>
+            <div className="mt-3 space-y-1.5">
+                {["Урок 8. Цвет", "Тест по теме"].map((l, i) => (
+                    <div key={l} className="flex items-center gap-2 rounded-lg bg-neutral-50 px-2.5 py-1.5 ring-1 ring-neutral-100">
+                        <span className={`h-1.5 w-1.5 rounded-full ${i === 0 ? "bg-violet-500" : "bg-neutral-300"}`} />
+                        <span className="text-[10px] font-medium text-neutral-700">{tr(l)}</span>
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+}
+
+function CorporateVisual({ active }: VisualProps) {
+    const tr = useTr();
+    const tasks = ["Согласовать договор", "Заявка на отпуск", "Отчёт за неделю"];
+    return (
+        <div className={`w-[220px] ${CARD}`}>
+            <div className="flex items-center justify-between">
+                <span className="text-[11.5px] font-bold">{tr("Задачи")}</span>
+                <span className="font-mono text-[9px] text-neutral-400">{tr("Сегодня")}</span>
+            </div>
+            <ul className="mt-2.5 space-y-1.5">
+                {tasks.map((t, i) => (
+                    <li key={t} className="flex items-center gap-2 rounded-lg bg-neutral-50 px-2.5 py-2 ring-1 ring-neutral-100">
+                        <span
+                            className={`grid h-4 w-4 shrink-0 place-items-center rounded-[5px] transition-colors duration-500 motion-reduce:transition-none ${
+                                active && i < 2 ? "bg-[#058447] text-white" : "bg-white ring-1 ring-neutral-300"
+                            }`}
+                            style={{ transitionDelay: active ? `${300 + i * 250}ms` : "0ms" }}
+                        >
+                            {i < 2 && <Check size={10} strokeWidth={3.5} aria-hidden="true" />}
+                        </span>
+                        <span className={`text-[10.5px] font-medium ${active && i < 2 ? "text-neutral-400 line-through" : "text-neutral-700"}`}>{tr(t)}</span>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
+function CustomVisual({ active }: VisualProps) {
+    const tr = useTr();
+    return (
+        <div className="relative grid h-[150px] w-[220px] place-items-center rounded-[18px] border-2 border-dashed border-neutral-300 bg-white/60">
+            <div className="flex flex-col items-center gap-2">
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-neutral-950 text-emerald-400">
+                    <Sparkles size={20} aria-hidden="true" />
+                </span>
+                <span className="text-[12px] font-bold text-neutral-900">{tr("Ваша идея")}</span>
+            </div>
+            {[
+                { label: "iOS", pos: "-left-3 top-4" },
+                { label: "Android", pos: "-right-4 top-9" },
+                { label: "Админ-панель", pos: "-bottom-3 left-1/2 -translate-x-1/2" },
+            ].map((c, i) => (
+                <span
+                    key={c.label}
+                    className={`absolute ${c.pos} whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[9.5px] font-semibold text-neutral-700 shadow-[0_8px_20px_-10px_rgba(0,0,0,0.35)] ring-1 ring-neutral-200 transition-opacity duration-500 motion-reduce:transition-none ${
+                        active ? "opacity-100" : "opacity-0"
+                    }`}
+                    style={{ transitionDelay: active ? `${300 + i * 150}ms` : "0ms" }}
+                >
+                    {tr(c.label)}
+                </span>
+            ))}
+        </div>
+    );
+}
+
+const BUILD_TYPES: { icon: LucideIcon; title: string; text: string; Visual: React.ComponentType<VisualProps> }[] = [
+    { icon: ShoppingBag, title: "E-commerce приложения", text: "Каталог, корзина, онлайн-оплата и отслеживание заказов.", Visual: ShopVisual },
+    { icon: Wallet, title: "Финансовые приложения", text: "Личные кабинеты, платежи, переводы и история операций.", Visual: FinanceVisual },
+    { icon: CalendarCheck, title: "Сервисы бронирования", text: "Выбор услуги и времени, запись и онлайн-оплата брони.", Visual: BookingVisual },
+    { icon: GraduationCap, title: "Образовательные приложения", text: "Курсы, уроки, тесты и отслеживание прогресса.", Visual: EducationVisual },
+    { icon: Building2, title: "Корпоративные приложения", text: "Внутренние сервисы для сотрудников: задачи, заявки и документы.", Visual: CorporateVisual },
+    { icon: Sparkles, title: "Приложения по индивидуальному заказу", text: "Разработаем приложение под вашу идею и задачи бизнеса.", Visual: CustomVisual },
+];
+
+function BuildCard({ item }: { item: (typeof BUILD_TYPES)[number] }) {
+    const tr = useTr();
+    const [visualRef, inView] = useInView<HTMLDivElement>(0.4);
+    const { icon: Icon, title, text, Visual } = item;
+
+    return (
+        <article className="group flex h-full flex-col rounded-[28px] border border-neutral-200/80 bg-neutral-50/70 p-2 transition-colors duration-300 hover:border-neutral-300">
+            <div ref={visualRef} className="relative flex h-[240px] items-center justify-center overflow-hidden rounded-[22px] border border-neutral-200/70 bg-white">
+                <div aria-hidden className="absolute inset-0" style={DOT_PATTERN} />
+                <div className={`relative transition-transform duration-700 ${EASE} motion-reduce:transition-none group-hover:-translate-y-1`}>
+                    <Visual active={inView} />
+                </div>
+            </div>
+            <div className="flex flex-1 items-end justify-between gap-6 p-5 sm:p-7">
+                <div className="space-y-1.5">
+                    <h3 className="text-[22px] font-semibold leading-tight tracking-[-0.03em] text-neutral-950 sm:text-[24px]">{tr(title)}</h3>
+                    <p className="text-[15px] leading-relaxed text-neutral-500">{tr(text)}</p>
+                </div>
+                <span
+                    className={`hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-emerald-600 transition-transform duration-500 ${EASE} group-hover:-rotate-12 sm:flex`}
+                >
+                    <Icon size={19} strokeWidth={2} aria-hidden="true" />
+                </span>
+            </div>
+        </article>
+    );
+}
+
+// ============================================================
+// 04 — ВОЗМОЖНОСТИ ПРИЛОЖЕНИЙ
+// ============================================================
+const CAPABILITIES: Feature[] = [
+    { icon: KeyRound, title: "Авторизация и личные кабинеты", text: "Регистрация, вход и личный кабинет с историей и настройками пользователя." },
+    { icon: CreditCard, title: "Онлайн-платежи", text: "Приём оплаты картой прямо в приложении." },
+    { icon: BellRing, title: "Push-уведомления", text: "Сообщения о заказах, акциях и важных событиях." },
+    { icon: MapPin, title: "Геолокация и карты", text: "Карты, адреса, маршруты и поиск ближайших точек." },
+    { icon: Plug, title: "API и интеграции", text: "Подключение CRM, платёжных систем и внешних сервисов." },
+    { icon: LayoutDashboard, title: "Административные панели", text: "Управление контентом, заказами и пользователями." },
+];
+
+// ============================================================
+// 05 — КАК МЫ РАБОТАЕМ
+// ============================================================
+const STEPS: Step[] = [
+    { title: "Обсуждение идеи", text: "Разбираем задачу, аудиторию и цели приложения." },
+    { title: "Планирование и оценка", text: "Определяем функции, платформу, сроки и бюджет." },
+    { title: "UI/UX-дизайн", text: "Проектируем экраны и создаём удобный интерфейс." },
+    { title: "Разработка", text: "Пишем приложение и подключаем нужные интеграции." },
+    { title: "Тестирование", text: "Проверяем работу на разных устройствах и исправляем ошибки." },
+    { title: "Публикация и запуск", text: "Публикуем приложение в App Store и Google Play." },
+];
+
+// ============================================================
+// 06 — СТОИМОСТЬ: сравнение пакетов по всем платформам
+// ============================================================
+const TIER_NAMES = ["Basic", "Standard", "Advanced"] as const;
+const TERMS = ["4 недели", "6 недель", "от 8 недель"] as const;
+
+function PriceTable() {
+    const tr = useTr();
+    const price = (p: string, i: number, dark = false) => (
+        <span className="whitespace-nowrap">
+            {i === 2 && <span className={`mr-1 text-[14px] font-medium ${dark ? "text-neutral-400" : "text-neutral-400"}`}>{tr("от")}</span>}
+            <span className="text-[22px] font-semibold tabular-nums tracking-[-0.03em] lg:text-[26px]">{p}</span>
+            <span className="ml-1 text-[14px] font-medium text-neutral-400">{tr("сом")}</span>
+        </span>
+    );
+
+    return (
+        <>
+            {/* Десктоп: таблица */}
+            <div className="hidden overflow-hidden rounded-[28px] border border-neutral-200/80 bg-white lg:block">
+                <table className="w-full border-collapse text-left">
+                    <thead>
+                    <tr>
+                        <th scope="col" className="w-[34%] p-6 align-bottom font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-neutral-400 lg:p-8">
+                            {tr("Услуга")}
+                        </th>
+                        {TIER_NAMES.map((n, i) => (
+                            <th key={n} scope="col" className={`p-6 align-bottom lg:p-8 ${i === 1 ? "bg-neutral-950 text-white" : "text-neutral-950"}`}>
+                                    <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
+                                        {tr("Пакет")} {String(i + 1).padStart(2, "0")}
+                                    </span>
+                                <span className="mt-1.5 block text-[22px] font-semibold tracking-[-0.03em] lg:text-[26px]">{n}</span>
+                            </th>
+                        ))}
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {SERVICES.map((s) => (
+                        <tr key={s.slug} className="border-t border-neutral-200/80">
+                            <th scope="row" className="p-6 font-normal lg:p-8">
+                                <Link
+                                    href={`${MOBILE_BASE}/${s.slug}`}
+                                    className={`group inline-flex items-center gap-3 rounded-xl text-neutral-950 ${FOCUS}`}
+                                >
+                                    <PlatformLogo id={s.platform} size={36} ring="ring-white" />
+                                    <span className="text-[16px] font-semibold leading-tight tracking-[-0.02em] lg:text-[18px]">{s.title}</span>
+                                    <ArrowUpRight
+                                        size={16}
+                                        className={`shrink-0 text-neutral-400 transition-transform duration-500 ${EASE} group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-neutral-950`}
+                                        aria-hidden="true"
+                                    />
+                                </Link>
+                            </th>
+                            {s.prices.map((p, i) => (
+                                <td key={i} className={`p-6 lg:p-8 ${i === 1 ? "border-t border-white/10 bg-neutral-950 text-white" : "text-neutral-950"}`}>
+                                    {price(p, i, i === 1)}
+                                </td>
+                            ))}
+                        </tr>
+                    ))}
+                    <tr className="border-t border-neutral-200/80">
+                        <th scope="row" className="p-6 font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-neutral-400 lg:p-8">
+                            {tr("Срок")}
+                        </th>
+                        {TERMS.map((t, i) => (
+                            <td key={t} className={`p-6 lg:p-8 ${i === 1 ? "border-t border-white/10 bg-neutral-950 text-neutral-200" : "text-neutral-700"}`}>
+                                    <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold">
+                                        <Clock size={14} aria-hidden="true" />
+                                        {tr(t)}
+                                    </span>
+                            </td>
+                        ))}
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            {/* Телефон и планшет: карточка на каждую услугу */}
+            <div className="grid gap-4 lg:hidden">
+                {SERVICES.map((s) => (
+                    <Link
+                        key={s.slug}
+                        href={`${MOBILE_BASE}/${s.slug}`}
+                        className={`group rounded-[24px] border border-neutral-200/80 bg-white p-5 ${FOCUS}`}
+                    >
+                        <div className="flex items-center gap-3">
+                            <PlatformLogo id={s.platform} size={34} ring="ring-white" />
+                            <span className="flex-1 text-[17px] font-semibold leading-tight tracking-[-0.02em] text-neutral-950">{s.title}</span>
+                            <ArrowUpRight size={17} className="shrink-0 text-neutral-400" aria-hidden="true" />
+                        </div>
+                        <dl className="mt-4 divide-y divide-neutral-100 border-t border-neutral-100">
+                            {TIER_NAMES.map((n, i) => (
+                                <div key={n} className="flex items-baseline justify-between gap-3 py-3">
+                                    <dt className="text-[14px] font-semibold text-neutral-950">
+                                        {n} <span className="block text-[12px] font-medium text-neutral-400">{tr(TERMS[i])}</span>
+                                    </dt>
+                                    <dd className="text-neutral-950">{price(s.prices[i], i)}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                    </Link>
+                ))}
+            </div>
+        </>
+    );
+}
+
+// ============================================================
+// 07 — FAQ
+// ============================================================
+const FAQ: FaqItem[] = [
+    {
+        q: "Что выбрать: iOS, Android или кроссплатформу?",
+        a: "Нативная разработка подходит, когда важны максимальная производительность и глубокая интеграция с системой. Кроссплатформа — когда нужно быстрее выйти сразу на обе платформы в одном бюджете. Поможем выбрать на этапе обсуждения.",
+    },
+    {
+        q: "Сколько стоит разработка приложения?",
+        a: "Приложение для iOS или Android — от 139 000 сом, кроссплатформенное приложение сразу для обеих платформ — от 190 000 сом. Точную стоимость назовём после оценки проекта.",
+    },
+    { q: "Сколько времени занимает разработка?", a: "От 4 недель для пакета Basic до 8 недель и более для сложных проектов. Точный срок назовём после планирования." },
+    {
+        q: "Вы публикуете приложения в App Store и Google Play?",
+        a: "Да. Подготовим приложение к проверке и опубликуем его. Аккаунты разработчика Apple и Google лучше оформить на вашу компанию — тогда приложение будет принадлежать вам.",
+    },
+    { q: "Есть ли гарантия на работу?", a: "Да. Гарантия качества или 100% возврат средств." },
+];
+
+// ============================================================
+// СТРАНИЦА
+// ============================================================
+export default function MobileAppsPage() {
+    const tr = useTr();
+
+    return (
+        <main className="mx-auto max-w-[1544px] space-y-28 overflow-x-clip bg-white px-5 pb-32 pt-28 font-sans text-neutral-900 sm:space-y-40 sm:px-10">
+            {/* 01 / HERO */}
+            <Hero />
+
+            {/* 02 / НАШИ УСЛУГИ */}
+            <section id="services" className="scroll-mt-28 space-y-14 sm:space-y-20">
+                <Reveal>
+                    <SectionHeader num="02" label="Наши услуги">
+                        {tr("Приложения")} <span className="block text-neutral-300">{tr("для iOS и Android")}</span>
+                    </SectionHeader>
+                </Reveal>
+                <div className="grid grid-cols-1 items-stretch gap-5 sm:gap-6 lg:grid-cols-3">
+                    {SERVICES.map((s, i) => (
+                        <Reveal key={s.slug} delay={i * 100} className="h-full">
+                            <ServiceCard s={s} />
+                        </Reveal>
+                    ))}
+                </div>
             </section>
 
+            {/* 03 / ЧТО МЫ РАЗРАБАТЫВАЕМ */}
+            <section className="space-y-14 sm:space-y-20">
+                <Reveal>
+                    <SectionHeader num="03" label="Что мы разрабатываем">
+                        {tr("Решения")} <span className="block text-neutral-300">{tr("для любой сферы")}</span>
+                    </SectionHeader>
+                </Reveal>
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+                    {BUILD_TYPES.map((item, i) => (
+                        <Reveal key={item.title} delay={(i % 3) * 100} className="h-full">
+                            <BuildCard item={item} />
+                        </Reveal>
+                    ))}
+                </div>
+            </section>
+
+            {/* 04 / ВОЗМОЖНОСТИ */}
+            <section className="space-y-14 sm:space-y-20">
+                <Reveal>
+                    <SectionHeader num="04" label="Возможности приложений">
+                        {tr("Всё, что нужно")} <span className="block text-neutral-300">{tr("вашему приложению")}</span>
+                    </SectionHeader>
+                </Reveal>
+                <Reveal>
+                    <FeatureGridDark items={CAPABILITIES} />
+                </Reveal>
+            </section>
+
+            {/* 05 / КАК МЫ РАБОТАЕМ */}
+            <section className="space-y-14 sm:space-y-16">
+                <Reveal>
+                    <SectionHeader num="05" label="Как мы работаем">
+                        {tr("От идеи")} <span className="block text-neutral-300">{tr("до App Store и Google Play")}</span>
+                    </SectionHeader>
+                </Reveal>
+                <Reveal>
+                    <ProcessGrid steps={STEPS} />
+                </Reveal>
+            </section>
+
+            {/* 06 / СТОИМОСТЬ */}
+            <section id="pricing" className="scroll-mt-28 space-y-14 sm:space-y-16">
+                <Reveal>
+                    <SectionHeader num="06" label="Стоимость">
+                        {tr("Прозрачные цены")} <span className="block text-neutral-300">{tr("на каждую платформу")}</span>
+                    </SectionHeader>
+                </Reveal>
+                <Reveal>
+                    <PriceTable />
+                </Reveal>
+            </section>
+
+            {/* 07 / FAQ */}
+            <section className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+                <Reveal className="lg:col-span-4">
+                    <div className="lg:sticky lg:top-28">
+                        <SectionHeader num="07" label="FAQ">
+                            {tr("Частые")} <span className="block text-neutral-300">{tr("вопросы")}</span>
+                        </SectionHeader>
+                    </div>
+                </Reveal>
+                <Reveal className="lg:col-span-8">
+                    <FaqList items={FAQ} idPrefix="mobile-faq" />
+                </Reveal>
+            </section>
+
+            {/* 08 / LET'S TALK — форма заявки */}
+            <Reveal>
+                <LeadForm
+                    id="request"
+                    service="mobile-apps"
+                    serviceTitle="Мобильные приложения"
+                    title="Есть идея мобильного приложения?"
+                    text="Расскажите нам о своём проекте — мы поможем определить оптимальный способ разработки, сроки и бюджет."
+                    points={["Гарантия качества или 100% возврат средств", "Публикация в App Store и Google Play"]}
+                />
+            </Reveal>
         </main>
     );
 }

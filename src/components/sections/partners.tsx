@@ -8,51 +8,59 @@ export function Partners() {
     return (
         <section
             aria-label="Партнёры и клиенты"
-            className="w-full py-12 sm:py-20 border-t border-line/70 select-none overflow-hidden"
+            className="w-full py-16 sm:py-24 border-t border-neutral-200/70 select-none overflow-hidden"
         >
             <div className="max-w-[1412px] mx-auto px-4 xs:px-5 md:px-8">
-                {/* Хедер секции */}
-                <div className="space-y-2.5 sm:space-y-3 mb-8 sm:mb-12">
-                    <div className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-lg bg-surface-muted border border-line/90 shadow-2xs">
-                        <Handshake size={13} className="text-neutral-700 sm:w-3.5 sm:h-3.5" />
-                        <span className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-700">
+                {/* Заголовок */}
+                <div className="mb-10 sm:mb-14 space-y-5 sm:space-y-6">
+                    <div className="flex items-center gap-3">
+                        <Handshake size={14} strokeWidth={1.75} className="text-neutral-500" />
+                        <span className="h-px w-8 bg-neutral-300" />
+                        <span className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.3em] text-neutral-500">
                             TRUSTED NETWORK
                         </span>
                     </div>
 
-                    <h2 className="font-serif italic text-[34px] xs:text-[42px] sm:text-[56px] md:text-[64px] font-normal text-content tracking-[-0.03em] leading-[0.98]">
-                        Партнёры и клиенты
-                    </h2>
+                    <div className="flex items-end gap-6">
+                        <h2 className="shrink-0 font-serif italic text-[38px] xs:text-[46px] sm:text-[60px] md:text-[72px] font-normal text-[#0A1A2F] tracking-[-0.04em] leading-[0.95]">
+                            Партнёры и клиенты
+                        </h2>
+                        <span className="mb-3 hidden h-px flex-1 bg-neutral-200 md:block" />
+                    </div>
                 </div>
             </div>
 
-            {/* Контейнер ленты с бесконечной авто-прокруткой и аппаратным ускорением */}
+            {/* Бесконечная лента */}
             <div className="relative w-full overflow-hidden marquee-mask">
-                <div className="flex w-max marquee-track py-1.5 sm:py-2">
+                <div className="flex w-max marquee-track py-4 sm:py-6">
                     {[...PARTNERS_DATA, ...PARTNERS_DATA].map((partner, idx) => (
                         <div
                             key={`${partner.slug}-${idx}`}
-                            className="relative flex flex-col justify-between items-center mx-1.5 xs:mx-2 sm:mx-2.5 p-3.5 xs:p-4 sm:p-5 w-[138px] xs:w-[150px] sm:w-[165px] md:w-[178px] h-[192px] xs:h-[206px] sm:h-[224px] shrink-0 rounded-[18px] sm:rounded-[20px] bg-white border border-line/80 shadow-[0_2px_8px_rgba(0,0,0,0.02)] cursor-default select-none transition-shadow"
+                            aria-hidden={idx >= PARTNERS_DATA.length}
+                            className="group relative mx-2 sm:mx-2.5 flex h-[200px] xs:h-[214px] sm:h-[236px] w-[148px] xs:w-[162px] sm:w-[180px] md:w-[196px] shrink-0 flex-col rounded-[22px] sm:rounded-[26px] bg-white p-4 sm:p-5 ring-1 ring-neutral-200/70 shadow-[0_1px_2px_rgba(10,26,47,0.03)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:ring-neutral-300 hover:shadow-[0_24px_50px_-24px_rgba(10,26,47,0.25)] cursor-default"
                         >
-                            {/* Верхний ряд: категория */}
-                            <div className="w-full flex justify-start items-center overflow-hidden">
-                                <span className="text-[9px] xs:text-[10px] font-mono text-content-subtle font-medium tracking-tight truncate">
+                            {/* Категория */}
+                            <div className="flex min-w-0 items-center gap-1.5">
+                                <span className="h-1 w-1 shrink-0 rounded-full bg-neutral-300 transition-colors duration-500 group-hover:bg-emerald-500" />
+                                <span className="truncate font-mono text-[9.5px] xs:text-[10px] uppercase tracking-[0.12em] text-neutral-400">
                                     {partner.category}
                                 </span>
                             </div>
 
-                            {/* Логотип по центру (масштабируется на мобильных без деформации) */}
-                            <div className="my-auto flex items-center justify-center filter grayscale opacity-80 pointer-events-none transform scale-90 xs:scale-95 sm:scale-100 transition-transform">
-                                {partner.logo}
+                            {/* Логотип */}
+                            <div className="flex flex-1 items-center justify-center">
+                                <div className="pointer-events-none flex h-16 items-center justify-center scale-90 xs:scale-95 sm:scale-100 grayscale opacity-70 transition-all duration-500 group-hover:grayscale-0 group-hover:opacity-100">
+                                    {partner.logo}
+                                </div>
                             </div>
 
-                            {/* Название внизу */}
-                            <div className="w-full text-center mt-auto pt-1.5 sm:pt-2 pointer-events-none min-w-0">
-                                <p className="font-sans font-extrabold text-[13.5px] xs:text-[15px] sm:text-[16px] text-content tracking-tight leading-none uppercase truncate">
+                            {/* Название */}
+                            <div className="pointer-events-none min-w-0 border-t border-neutral-100 pt-3 text-center">
+                                <p className="truncate font-sans text-[13px] xs:text-[14px] sm:text-[15px] font-semibold uppercase leading-none tracking-[0.02em] text-[#0A1A2F]">
                                     {partner.name}
                                 </p>
                                 {partner.subName && (
-                                    <p className="font-sans font-bold text-[9px] xs:text-[10px] sm:text-[11px] text-content-muted tracking-widest leading-tight mt-1 uppercase truncate">
+                                    <p className="mt-1.5 truncate font-mono text-[8.5px] xs:text-[9px] sm:text-[10px] uppercase leading-tight tracking-[0.18em] text-neutral-400">
                                         {partner.subName}
                                     </p>
                                 )}
@@ -76,35 +84,35 @@ export function Partners() {
                     -webkit-mask-image: linear-gradient(
                             to right,
                             transparent 0%,
-                            black 8%,
-                            black 92%,
+                            black 12%,
+                            black 88%,
                             transparent 100%
                     );
                     mask-image: linear-gradient(
                             to right,
                             transparent 0%,
-                            black 8%,
-                            black 92%,
+                            black 12%,
+                            black 88%,
                             transparent 100%
                     );
                 }
 
                 .marquee-track {
-                    animation: marquee 26s linear infinite;
+                    animation: marquee 40s linear infinite;
                     will-change: transform;
                     -webkit-backface-visibility: hidden;
                     backface-visibility: hidden;
                     transform: translate3d(0, 0, 0);
                 }
 
-                /* Остановка по ховеру только на устройствах с курсором (без залипания на тачскринах) */
+                /* Пауза по наведению только на устройствах с мышью */
                 @media (hover: hover) and (pointer: fine) {
                     .marquee-track:hover {
                         animation-play-state: paused;
                     }
                 }
 
-                /* Поддержка системного режима экономии движения */
+                /* Режим уменьшения движения */
                 @media (prefers-reduced-motion: reduce) {
                     .marquee-track {
                         animation: none;

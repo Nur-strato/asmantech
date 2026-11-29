@@ -1,46 +1,51 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { Link } from "@/i18n/navigation";
-import { ArrowDown, ArrowUpRight, Check, ShieldCheck, X } from "lucide-react";
+import { ArrowUpRight, Check, HeartHandshake, Landmark, Rocket, type LucideIcon } from "lucide-react";
 import { useTr } from "@/i18n/tr";
 
 type Tr = (text: string) => string;
 
-/* Конец акции Rebranding Offer: 31 декабря 2026, 23:59 по местному времени посетителя */
+const EASE = "ease-[cubic-bezier(0.16,1,0.3,1)]";
+const FOCUS =
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/70 focus-visible:ring-offset-2";
+
+const KEYFRAMES = `
+@keyframes of-reveal { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.of-reveal { animation: of-reveal .8s cubic-bezier(.16,1,.3,1) both; }
+@keyframes of-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.of-in { animation: of-in .7s cubic-bezier(.16,1,.3,1) both; }
+@keyframes of-zoom { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
+.of-zoom { animation: of-zoom 1s cubic-bezier(.16,1,.3,1) both; }
+@media (prefers-reduced-motion: reduce) { .of-reveal, .of-in, .of-zoom { animation: none; } }
+`;
+
+const gridLines = (maskAt: string): React.CSSProperties => ({
+    backgroundImage:
+        "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
+    backgroundSize: "44px 44px",
+    maskImage: `radial-gradient(ellipse 90% 80% at ${maskAt}, black, transparent 75%)`,
+    WebkitMaskImage: `radial-gradient(ellipse 90% 80% at ${maskAt}, black, transparent 75%)`,
+});
+
+const prefersReducedMotion = () =>
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Конец акции ребрендинга: 31 декабря 2026, 23:59 по местному времени посетителя */
 const DEADLINE = new Date(2026, 11, 31, 23, 59, 59);
 
-/* ───────── Купоны: по одному на каждый тип скидки ───────── */
+/* ═════════════════════ ДАННЫЕ ═════════════════════ */
+
+/* Три вида скидок — они же вкладки */
 const TABS = [
-    {
-        id: "rebranding",
-        sub: "До 31 декабря 2026 года",
-        name: "Rebranding Offer",
-        figure: "50%",
-        unit: "OFF",
-        stub: "Для новых заказов",
-    },
-    {
-        id: "returning",
-        sub: "На все услуги",
-        name: "Returning Client",
-        figure: "25%",
-        unit: "OFF",
-        stub: "Для постоянных клиентов",
-    },
-    {
-        id: "programs",
-        sub: "Startup, Social Impact, Public Sector",
-        name: "Специальные программы",
-        figure: "3",
-        unit: "программы",
-        stub: "Условия под ваш проект",
-    },
+    { id: "rebranding", num: "01", name: "Акция ребрендинга", sub: "До 31 декабря 2026 года", stub: "Для новых заказов", prefix: "", figure: "−50%" },
+    { id: "returning", num: "02", name: "Постоянный клиент", sub: "На все услуги", stub: "Для постоянных клиентов", prefix: "", figure: "−25%" },
+    { id: "programs", num: "03", name: "Специальные программы", sub: "Стартапы, социальные проекты, госсектор", stub: "Условия под ваш проект", prefix: "до", figure: "−70%" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
+type TabItem = (typeof TABS)[number];
 
-/* ───────── 1. Rebranding Offer ───────── */
+/* 1. Акция ребрендинга */
 type Service = { num: string; name: string; discount: string };
 
 const REBRANDING_GROUPS: { id: string; title: string; services: Service[] }[] = [
@@ -50,9 +55,9 @@ const REBRANDING_GROUPS: { id: string; title: string; services: Service[] }[] = 
         services: [
             { num: "01", name: "Разработка сайтов", discount: "−50%" },
             { num: "02", name: "Мобильные приложения", discount: "−50%" },
-            { num: "03", name: "3D-дизайн", discount: "−50%" },
+            { num: "03", name: "3D Interactive", discount: "−50%" },
             { num: "04", name: "AI-чатботы", discount: "−50%" },
-            { num: "05", name: "Аудит безопасности и качества", discount: "−50%" },
+            { num: "05", name: "Audits", discount: "−50%" },
             { num: "06", name: "SEO-оптимизация", discount: "−50%" },
         ],
     },
@@ -66,26 +71,27 @@ const REBRANDING_GROUPS: { id: string; title: string; services: Service[] }[] = 
     },
 ];
 
-/* ───────── 2. Returning Client: путь к скидке и условия ───────── */
+/* 2. Постоянный клиент */
 const RETURNING_STEPS = [
     { title: "Завершаем проект", text: "Вы получаете готовый результат по ТЗ." },
     { title: "Подписываем акт приёмки", text: "С этого момента вы — наш постоянный клиент." },
-    { title: "Следующий заказ — 25% OFF", text: "Скидка применяется к любой услуге и фиксируется в договоре." },
+    { title: "Следующий заказ — скидка 25%", text: "Скидка применяется к любой услуге и фиксируется в договоре." },
 ];
 
 const RETURNING_NOTES = [
     { title: "На все услуги", text: "Разработка и инфраструктура." },
     { title: "Без ограничения по сроку", text: "Скидка не сгорает между проектами." },
-    { title: "Не суммируется с Rebranding Offer", text: "Применяется бо́льшая скидка." },
+    { title: "Не суммируется с акцией ребрендинга", text: "Применяется бо́льшая скидка." },
 ];
 
-/* ───────── 3. Специальные программы ───────── */
+/* 3. Специальные программы */
 type Program = {
     id: string;
     name: string;
     desc: string;
     terms: string;
     numeric: boolean;
+    icon: LucideIcon;
     items: string[];
     conditions?: string[];
 };
@@ -93,10 +99,11 @@ type Program = {
 const SPECIAL_PROGRAMS: Program[] = [
     {
         id: "startup",
-        name: "Startup Program",
+        name: "Программа для стартапов",
         desc: "Поддержка перспективных стартапов",
-        terms: "Flexible Collaboration",
+        terms: "Гибкое сотрудничество",
         numeric: false,
+        icon: Rocket,
         items: [
             "Специальные цены на разработку.",
             "Гибкие условия оплаты.",
@@ -106,10 +113,11 @@ const SPECIAL_PROGRAMS: Program[] = [
     },
     {
         id: "social",
-        name: "Social Impact Program",
+        name: "Социальная программа",
         desc: "Поддержка проектов с общественной пользой",
-        terms: "Up to 70% OFF",
+        terms: "Скидка до 70%",
         numeric: true,
+        icon: HeartHandshake,
         items: [
             "Благотворительные инициативы.",
             "Образовательные проекты.",
@@ -124,10 +132,11 @@ const SPECIAL_PROGRAMS: Program[] = [
     },
     {
         id: "public",
-        name: "Public Sector Program",
+        name: "Программа для госсектора",
         desc: "Цифровизация государственного сектора",
-        terms: "Individual Pricing",
+        terms: "Индивидуальная цена",
         numeric: false,
+        icon: Landmark,
         items: [
             "Разработка веб-платформ.",
             "Создание цифровых сервисов.",
@@ -142,11 +151,7 @@ const SPECIAL_PROGRAMS: Program[] = [
     },
 ];
 
-const STEPS = [
-    { num: "01", title: "Оставьте заявку", text: "Расскажите о задаче и укажите, какая скидка вам подходит." },
-    { num: "02", title: "Получите смету и договор", text: "Скидка записывается в договор вместе с итоговой ценой." },
-    { num: "03", title: "Стартуйте, когда удобно", text: "Цена по Rebranding Offer сохранится, даже если работа начнётся в новом году." },
-];
+/* ═════════════════════ ХУКИ ═════════════════════ */
 
 /* Дней до конца акции. Считается только на клиенте, чтобы не было рассинхрона гидрации */
 function useDaysLeft() {
@@ -160,6 +165,50 @@ function useDaysLeft() {
     return days;
 }
 
+/* Срабатывает один раз при появлении на экране */
+function useInView<T extends Element>(threshold = 0.3) {
+    const ref = useRef<T>(null);
+    const [inView, setInView] = useState(false);
+    useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        const io = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setInView(true);
+                    io.disconnect();
+                }
+            },
+            { threshold }
+        );
+        io.observe(el);
+        return () => io.disconnect();
+    }, [threshold]);
+    return [ref, inView] as const;
+}
+
+/* Плавный счётчик от 0 до target */
+function useCountUp(target: number, run: boolean, duration = 1400) {
+    const [value, setValue] = useState(0);
+    useEffect(() => {
+        if (!run) return;
+        if (prefersReducedMotion()) {
+            setValue(target);
+            return;
+        }
+        let raf = 0;
+        const start = performance.now();
+        const tick = (now: number) => {
+            const p = Math.min(1, (now - start) / duration);
+            setValue(Math.round(target * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+        return () => cancelAnimationFrame(raf);
+    }, [run, target, duration]);
+    return value;
+}
+
 function daysWord(n: number) {
     const mod10 = n % 10;
     const mod100 = n % 100;
@@ -168,68 +217,206 @@ function daysWord(n: number) {
     return "дней";
 }
 
-function PanelHead({ title, desc, tr, aside }: { title: string; desc: string; tr: Tr; aside?: React.ReactNode }) {
+/* ═════════════════════ ОБЩИЕ ЭЛЕМЕНТЫ ═════════════════════ */
+
+/* Шапка открытого раздела: название, описание + блок справа */
+function PanelHead({ title, desc, tr, aside }: { title: string; desc?: string; tr: Tr; aside?: React.ReactNode }) {
     return (
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
             <div>
-                <h2 className="text-4xl font-extrabold leading-[1] tracking-[-0.035em] text-content sm:text-6xl">{tr(title)}</h2>
-                <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-content-secondary sm:text-xl">{tr(desc)}</p>
+                <h2 className="text-[36px] sm:text-[52px] lg:text-[60px] font-semibold leading-[0.98] tracking-[-0.05em] text-neutral-950">
+                    {tr(title)}
+                </h2>
+                {desc && <p className="mt-4 max-w-[52ch] text-[17px] sm:text-[19px] leading-relaxed text-neutral-500">{tr(desc)}</p>}
             </div>
             {aside}
         </div>
     );
 }
 
-/* ───────── Раздел 1: Rebranding Offer ───────── */
-function RebrandingPanel({ tr }: { tr: Tr }) {
+/* Белая карточка с тёмной обводкой: крупная цифра + подпись */
+function FactBox({ value, label, footer }: { value: React.ReactNode; label: React.ReactNode; footer?: React.ReactNode }) {
+    return (
+        <div className="w-full rounded-[22px] bg-white p-6 ring-[1.5px] ring-neutral-950 sm:w-[300px]">
+            <div className="flex items-center gap-4">
+                <span className="shrink-0 text-[56px] font-semibold leading-[0.85] tracking-[-0.05em] tabular-nums">{value}</span>
+                <span className="min-w-0 text-[15px] font-semibold leading-snug text-neutral-950">{label}</span>
+            </div>
+            {footer && <p className="mt-5 border-t border-neutral-200 pt-4 text-[14px] leading-snug text-neutral-500">{footer}</p>}
+        </div>
+    );
+}
+
+/* Заголовок списка с тёмной линией */
+function ListTitle({ children }: { children: React.ReactNode }) {
+    return (
+        <h3 className="border-b-[1.5px] border-neutral-950 pb-4 text-[17px] sm:text-[18px] font-semibold tracking-[-0.02em] text-neutral-950">
+            {children}
+        </h3>
+    );
+}
+
+/* ═════════════════════ КАРТОЧКА-ВКЛАДКА ═════════════════════ */
+
+function TabCard({
+                     tab,
+                     on,
+                     tr,
+                     onSelect,
+                     buttonRef,
+                     focusable,
+                 }: {
+    tab: TabItem;
+    on: boolean;
+    tr: Tr;
+    onSelect: () => void;
+    buttonRef: (el: HTMLButtonElement | null) => void;
+    focusable: boolean;
+}) {
+    /* Мягкий свет за курсором — как у карточек в Solutions */
+    const onMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+        if (e.pointerType !== "mouse") return;
+        const r = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
+        e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
+    };
+
+    return (
+        <button
+            ref={buttonRef}
+            type="button"
+            role="tab"
+            id={`tab-${tab.id}`}
+            aria-selected={on}
+            aria-controls={`panel-${tab.id}`}
+            tabIndex={focusable ? 0 : -1}
+            onClick={onSelect}
+            onPointerMove={onMove}
+            className={`group relative flex min-h-[300px] sm:min-h-[340px] flex-col overflow-hidden rounded-[30px] p-7 sm:p-8 text-left cursor-pointer [touch-action:manipulation] transition-[background-color,box-shadow,transform] duration-500 ${EASE} ${FOCUS} ${
+                on
+                    ? "bg-neutral-950 text-white shadow-[0_50px_100px_-50px_rgba(0,0,0,0.6)]"
+                    : "bg-neutral-50/80 text-neutral-950 ring-1 ring-neutral-200/70 hover:-translate-y-1 hover:bg-white hover:ring-neutral-300 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.25)] motion-reduce:hover:translate-y-0"
+            }`}
+        >
+            {/* Фон выбранной: сетка + фирменное свечение */}
+            {on && (
+                <>
+                    <span aria-hidden className="pointer-events-none absolute inset-0" style={gridLines("85% 0%")} />
+                    <span aria-hidden className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-[#058447]/35 blur-[110px]" />
+                </>
+            )}
+            <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                style={{
+                    background: `radial-gradient(360px circle at var(--x,50%) var(--y,50%), ${
+                        on ? "rgba(255,255,255,0.06)" : "rgba(5,132,71,0.08)"
+                    }, transparent 60%)`,
+                }}
+            />
+
+            {/* Верх: номер + отметка выбора */}
+            <span className="relative flex items-start justify-between gap-4">
+                <span className={`font-mono text-[12px] tabular-nums ${on ? "text-neutral-500" : "text-neutral-400"}`}>{tab.num}</span>
+                <span
+                    aria-hidden
+                    className={`grid size-8 shrink-0 place-items-center rounded-full transition-all duration-500 ${EASE} ${
+                        on ? "bg-white text-neutral-950" : "ring-1 ring-neutral-300 group-hover:ring-neutral-500"
+                    }`}
+                >
+                    <Check size={16} strokeWidth={3} className={`transition-all duration-300 ${on ? "scale-100 opacity-100" : "scale-50 opacity-0"}`} />
+                </span>
+            </span>
+
+            {/* Крупная цифра */}
+            <span
+                className={`relative mt-8 sm:mt-10 flex items-baseline gap-2 whitespace-nowrap text-[72px] sm:text-[84px] lg:text-[68px] xl:text-[84px] font-semibold leading-[0.85] tracking-[-0.06em] tabular-nums transition-colors duration-500 ${
+                    on ? "text-white" : "text-neutral-950 group-hover:text-[#058447]"
+                }`}
+            >
+                {tab.prefix && <span className="text-[24px] sm:text-[28px] font-medium tracking-[-0.02em]">{tr(tab.prefix)}</span>}
+                {tr(tab.figure)}
+            </span>
+
+            {/* Низ: название + для кого */}
+            <span className={`relative mt-auto block border-t pt-5 ${on ? "border-white/10" : "border-neutral-200"}`}>
+                <span className="block text-[21px] sm:text-[24px] font-semibold leading-tight tracking-[-0.03em]">{tr(tab.name)}</span>
+                <span className={`mt-1.5 block text-[15px] sm:text-[16px] leading-snug ${on ? "text-neutral-400" : "text-neutral-500"}`}>
+                    {tr(tab.sub)}
+                </span>
+            </span>
+        </button>
+    );
+}
+
+/* ═════════════════════ РАЗДЕЛ 1: АКЦИЯ РЕБРЕНДИНГА ═════════════════════ */
+
+function Countdown({ tr }: { tr: Tr }) {
     const days = useDaysLeft();
+    const [ref, inView] = useInView<HTMLDivElement>(0.3);
+    const shown = useCountUp(days ?? 0, inView && days !== null);
     const ended = days === 0;
 
     return (
+        <div ref={ref}>
+            {days !== null && !ended && (
+                <span className="sr-only">
+                    {days} {tr(daysWord(days))} {tr("до конца акции")}
+                </span>
+            )}
+            <FactBox
+                value={
+                    ended ? null : (
+                        <span aria-hidden className={`text-neutral-950 transition-opacity duration-500 ${days === null ? "opacity-0" : "opacity-100"}`}>
+                            {shown}
+                        </span>
+                    )
+                }
+                label={
+                    ended ? (
+                        <span className="text-[20px] tracking-[-0.03em]">{tr("Акция завершена")}</span>
+                    ) : (
+                        <span aria-hidden>
+                            {tr(daysWord(days ?? 0))}
+                            <br />
+                            {tr("до конца акции")}
+                        </span>
+                    )
+                }
+                footer={tr("Последний день — 31 декабря 2026, 23:59")}
+            />
+        </div>
+    );
+}
+
+function RebrandingSection({ tr }: { tr: Tr }) {
+    return (
         <>
             <PanelHead
-                title="Rebranding Offer"
+                title="Акция ребрендинга"
                 desc="Лимитированная скидка в честь ребрендинга Asman Tech."
                 tr={tr}
-                aside={
-                    <div aria-live="polite" className="w-full rounded-3xl border-2 border-ink p-6 sm:w-72">
-                        {ended ? (
-                            <p className="text-xl font-extrabold tracking-tight text-content">{tr("Акция завершена")}</p>
-                        ) : (
-                            <p className="flex items-baseline gap-3 text-content">
-                                <span
-                                    className={`font-serif text-6xl font-bold leading-none tabular-nums transition-opacity ${
-                                        days === null ? "opacity-0" : "opacity-100"
-                                    }`}
-                                >
-                                    {days ?? 0}
-                                </span>
-                                <span className="text-base font-semibold leading-tight">
-                                    {tr(daysWord(days ?? 0))}
-                                    <br />
-                                    {tr("до конца акции")}
-                                </span>
-                            </p>
-                        )}
-                        <p className="mt-4 border-t border-line pt-3 text-sm text-content-muted">
-                            {tr("Последний день — 31 декабря 2026, 23:59")}
-                        </p>
-                    </div>
-                }
+                aside={<Countdown tr={tr} />}
             />
 
-            <div className="mt-14 grid gap-12 sm:mt-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
-                {REBRANDING_GROUPS.map((group) => (
+            <div className="mt-12 grid gap-12 sm:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+                {REBRANDING_GROUPS.map((group, gi) => (
                     <div key={group.id}>
-                        <h3 className="border-b-2 border-ink pb-4 text-lg font-bold text-content">{tr(group.title)}</h3>
-                        <ul className="divide-y divide-line">
-                            {group.services.map((s) => (
-                                <li key={s.name} className="flex items-center gap-4 py-5">
-                                    <span className="w-7 shrink-0 font-mono text-xs text-content-subtle">{s.num}</span>
-                                    <span className="min-w-0 flex-1 text-lg font-semibold leading-snug text-content sm:text-xl">
+                        <ListTitle>{tr(group.title)}</ListTitle>
+                        <ul>
+                            {group.services.map((s, i) => (
+                                <li
+                                    key={s.name}
+                                    className="of-in group flex items-center gap-4 border-b border-neutral-200 py-5 sm:py-6"
+                                    style={{ animationDelay: `${200 + gi * 200 + i * 60}ms` }}
+                                >
+                                    <span className="w-7 shrink-0 font-mono text-[11px] tabular-nums text-neutral-400">{s.num}</span>
+                                    <span
+                                        className={`min-w-0 flex-1 text-[17px] sm:text-[19px] font-medium leading-snug tracking-[-0.02em] text-neutral-950 transition-transform duration-500 ${EASE} group-hover:translate-x-1`}
+                                    >
                                         {tr(s.name)}
                                     </span>
-                                    <span className="font-serif text-2xl font-bold text-accent tabular-nums sm:text-3xl">
+                                    <span className="shrink-0 text-[24px] sm:text-[30px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-[#058447]">
                                         {tr(s.discount)}
                                     </span>
                                 </li>
@@ -242,256 +429,329 @@ function RebrandingPanel({ tr }: { tr: Tr }) {
     );
 }
 
-/* ───────── Раздел 2: Returning Client ───────── */
-function ReturningPanel({ tr }: { tr: Tr }) {
+/* ═════════════════════ РАЗДЕЛ 2: ПОСТОЯННЫЙ КЛИЕНТ ═════════════════════ */
+
+function ReturningSection({ tr }: { tr: Tr }) {
+    const [ref, inView] = useInView<HTMLOListElement>(0.3);
+
     return (
         <>
             <PanelHead
-                title="Returning Client"
+                title="Постоянный клиент"
                 desc="Специальная скидка для существующих клиентов на следующий проект."
                 tr={tr}
+                aside={
+                    <FactBox
+                        value={<span className="text-[#058447]">{tr("−25%")}</span>}
+                        label={
+                            <>
+                                {tr("на все")}
+                                <br />
+                                {tr("услуги")}
+                            </>
+                        }
+                    />
+                }
             />
 
-            {/* Путь к скидке: три шага с соединительной линией */}
-            <ol className="mt-14 grid gap-10 sm:mt-20 md:grid-cols-3 md:gap-0">
-                {RETURNING_STEPS.map((step, i) => {
-                    const last = i === RETURNING_STEPS.length - 1;
-                    return (
-                        <li key={step.title} className="relative pl-16 md:pl-0 md:pr-10 md:pt-16">
-                            {!last && (
-                                <span
-                                    aria-hidden="true"
-                                    className="absolute left-5 top-12 h-[calc(100%-1rem)] w-0.5 bg-neutral-200 md:left-12 md:right-0 md:top-5 md:h-0.5 md:w-auto"
-                                />
-                            )}
-                            <span
-                                className={`absolute left-0 top-0 grid size-10 place-items-center rounded-full border-2 text-sm font-bold ${
-                                    last ? "border-accent bg-accent text-white" : "border-ink bg-white text-content"
-                                }`}
-                            >
-                                {last ? <Check size={18} aria-hidden="true" /> : i + 1}
-                            </span>
-                            <h3 className={`text-xl font-bold tracking-tight sm:text-2xl ${last ? "text-accent" : "text-content"}`}>
-                                {tr(step.title)}
-                            </h3>
-                            <p className="mt-2 max-w-[30ch] text-base leading-relaxed text-content-secondary">{tr(step.text)}</p>
-                        </li>
-                    );
-                })}
-            </ol>
+            {/* Путь к скидке: линия «дорисовывается» от шага к шагу */}
+            <div className="mt-12 sm:mt-16">
+                <ListTitle>{tr("Как получить скидку")}</ListTitle>
+                <ol ref={ref} className="mt-10 grid gap-10 md:grid-cols-3 md:gap-0">
+                    {RETURNING_STEPS.map((step, i) => {
+                        const last = i === RETURNING_STEPS.length - 1;
+                        const delay = inView ? `${300 + i * 450}ms` : "0ms";
+                        return (
+                            <li key={step.title} className="relative pl-16 md:pl-0 md:pr-10 md:pt-16">
+                                {!last && (
+                                    <span
+                                        aria-hidden="true"
+                                        className="absolute left-5 top-12 h-[calc(100%-1rem)] w-px overflow-hidden bg-neutral-200 md:left-12 md:right-0 md:top-5 md:h-px md:w-auto"
+                                    >
+                                        <span
+                                            className={`absolute inset-0 origin-top bg-[#058447] transition-transform duration-700 ${EASE} md:origin-left motion-reduce:transition-none ${
+                                                inView ? "scale-y-100 md:scale-x-100" : "scale-y-0 md:scale-y-100 md:scale-x-0"
+                                            }`}
+                                            style={{ transitionDelay: inView ? `${600 + i * 450}ms` : "0ms" }}
+                                        />
+                                    </span>
+                                )}
 
-            <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-neutral-200 sm:mt-16 md:grid-cols-3">
-                {RETURNING_NOTES.map((n) => (
-                    <div key={n.title} className="bg-white p-6 sm:p-7">
-                        <p className="text-lg font-bold leading-snug text-content">{tr(n.title)}</p>
-                        <p className="mt-1 text-base text-content-muted">{tr(n.text)}</p>
-                    </div>
-                ))}
+                                <span
+                                    className={`absolute left-0 top-0 grid size-10 place-items-center rounded-full font-mono text-[13px] font-semibold tabular-nums transition-all duration-500 motion-reduce:transition-none ${
+                                        last
+                                            ? inView
+                                                ? "bg-[#058447] text-white shadow-[0_0_0_6px_rgba(5,132,71,0.12)]"
+                                                : "bg-white text-neutral-400 ring-1 ring-neutral-300"
+                                            : inView
+                                                ? "bg-white text-[#058447] ring-[1.5px] ring-[#058447]"
+                                                : "bg-white text-neutral-950 ring-[1.5px] ring-neutral-950"
+                                    }`}
+                                    style={{ transitionDelay: delay }}
+                                >
+                                    {last ? <Check size={17} strokeWidth={2.5} aria-hidden="true" /> : `0${i + 1}`}
+                                </span>
+
+                                <h4
+                                    className={`text-[20px] sm:text-[23px] font-semibold leading-tight tracking-[-0.03em] ${
+                                        last ? "text-[#058447]" : "text-neutral-950"
+                                    }`}
+                                >
+                                    {tr(step.title)}
+                                </h4>
+                                <p className="mt-2 max-w-[30ch] text-[16px] sm:text-[17px] leading-relaxed text-neutral-500">{tr(step.text)}</p>
+                            </li>
+                        );
+                    })}
+                </ol>
+            </div>
+
+            {/* Условия */}
+            <div className="mt-12 sm:mt-16">
+                <ListTitle>{tr("Условия")}</ListTitle>
+                <ul className="grid md:grid-cols-3">
+                    {RETURNING_NOTES.map((n, i) => (
+                        <li
+                            key={n.title}
+                            className={`flex gap-3 border-b border-neutral-200 py-6 md:border-b-0 md:py-8 md:pr-8 ${i > 0 ? "md:border-l md:pl-8" : ""}`}
+                        >
+                            <Check size={20} strokeWidth={2.25} className="mt-0.5 shrink-0 text-[#058447]" aria-hidden="true" />
+                            <div>
+                                <p className="text-[18px] sm:text-[19px] font-semibold leading-tight tracking-[-0.02em] text-neutral-950">{tr(n.title)}</p>
+                                <p className="mt-1.5 text-[16px] sm:text-[17px] leading-snug text-neutral-500">{tr(n.text)}</p>
+                            </div>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </>
     );
 }
 
-/* ───────── Окно с подробностями программы ───────── */
-function ProgramModal({ program, onClose, tr }: { program: Program; onClose: () => void; tr: Tr }) {
-    const ref = useRef<HTMLDivElement>(null);
-    const closeRef = useRef(onClose);
-    closeRef.current = onClose;
-    const titleId = `program-${program.id}-title`;
+/* ═════════════════════ РАЗДЕЛ 3: СПЕЦИАЛЬНЫЕ ПРОГРАММЫ ═════════════════════
+   Как «Услуги» в Solutions: список слева с плавающей тёмной подложкой,
+   справа — тёмная панель с условиями выбранной программы. */
+
+function ProgramsSection({ tr }: { tr: Tr }) {
+    const [activeId, setActiveId] = useState(SPECIAL_PROGRAMS[0].id);
+    const active = SPECIAL_PROGRAMS.find((p) => p.id === activeId) ?? SPECIAL_PROGRAMS[0];
+    const ActiveIcon = active.icon;
+
+    const listRef = useRef<HTMLDivElement>(null);
+    const rowRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+    const panelRef = useRef<HTMLDivElement>(null);
+    const [indicator, setIndicator] = useState({ top: 0, height: 0, ready: false });
 
     useEffect(() => {
-        const prevFocus = document.activeElement as HTMLElement | null;
-        const prevOverflow = document.body.style.overflow;
-        document.body.style.overflow = "hidden";
-        const root = ref.current;
-        root?.querySelector<HTMLElement>("[data-autofocus]")?.focus();
-
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === "Escape") return closeRef.current();
-            if (e.key !== "Tab" || !root) return;
-            const f = root.querySelectorAll<HTMLElement>("a[href],button:not([disabled])");
-            if (!f.length) return;
-            const first = f[0];
-            const last = f[f.length - 1];
-            if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first.focus();
-            }
+        const update = () => {
+            const el = rowRefs.current[activeId];
+            if (!el) return;
+            setIndicator({ top: el.offsetTop, height: el.offsetHeight, ready: true });
         };
-        window.addEventListener("keydown", onKey);
-        return () => {
-            document.body.style.overflow = prevOverflow;
-            window.removeEventListener("keydown", onKey);
-            prevFocus?.focus();
-        };
-    }, []);
+        update();
+        const ro = new ResizeObserver(update);
+        if (listRef.current) ro.observe(listRef.current);
+        return () => ro.disconnect();
+    }, [activeId]);
 
-    return createPortal(
-        <div
-            data-lenis-prevent="true"
-            onMouseDown={(e) => {
-                if (e.target === e.currentTarget) onClose();
-            }}
-            className="of-fade fixed inset-0 z-50 flex items-end justify-center bg-ink/60 backdrop-blur-sm sm:items-center sm:p-6"
-        >
-            <div
-                ref={ref}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby={titleId}
-                className="of-pop relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[32px] bg-white text-content shadow-[0_40px_120px_-20px_rgba(0,0,0,0.45)] sm:rounded-[36px]"
-            >
-                <button
-                    type="button"
-                    data-autofocus
-                    onClick={onClose}
-                    aria-label={tr("Закрыть")}
-                    className="absolute right-4 top-4 z-10 grid size-11 cursor-pointer place-items-center rounded-full bg-surface-muted text-content-secondary transition-colors hover:bg-neutral-200 hover:text-content focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent sm:right-6 sm:top-6"
-                >
-                    <X size={20} />
-                </button>
-
-                <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-8 pt-8 sm:px-12 sm:pb-12 sm:pt-12">
-                    {/* Шапка: программа и условия */}
-                    <div className="pr-12">
-                        <h2 id={titleId} className="text-3xl font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-5xl">
-                            {tr(program.name)}
-                        </h2>
-                        <p className="mt-3 text-lg text-content-secondary sm:text-xl">{tr(program.desc)}</p>
-                    </div>
-                    <p
-                        className={`mt-8 border-b-2 border-ink pb-6 font-serif text-4xl font-bold leading-none tracking-tight sm:text-5xl ${
-                            program.numeric ? "text-accent" : "text-content"
-                        }`}
-                    >
-                        {tr(program.terms)}
-                    </p>
-
-                    {/* Что входит */}
-                    <ul className="divide-y divide-line">
-                        {program.items.map((item) => (
-                            <li key={item} className="flex items-center gap-4 py-5">
-                                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft text-accent">
-                                    <Check size={16} aria-hidden="true" />
-                                </span>
-                                <span className="text-lg font-semibold leading-snug sm:text-xl">{tr(item)}</span>
-                            </li>
-                        ))}
-                    </ul>
-
-                    {/* Условия */}
-                    {program.conditions && (
-                        <div className="mt-6 rounded-3xl bg-ink p-7 text-white sm:p-8">
-                            <h3 className="text-sm font-semibold text-content-subtle">{tr("Условия")}</h3>
-                            <ul className="mt-4 space-y-3">
-                                {program.conditions.map((c) => (
-                                    <li key={c} className="flex gap-3 text-base font-semibold leading-snug sm:text-lg">
-                                        <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-[#4ADE80]" />
-                                        <span>{tr(c)}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    )}
-                </div>
-
-                <div className="flex shrink-0 justify-end border-t border-line px-6 py-5 sm:px-12">
-                    <button
-                        type="button"
-                        onClick={onClose}
-                        className="w-full cursor-pointer rounded-2xl bg-ink px-8 py-3.5 text-base font-semibold text-white transition-colors hover:bg-ink-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto"
-                    >
-                        {tr("Закрыть")}
-                    </button>
-                </div>
-            </div>
-        </div>,
-        document.body,
-    );
-}
-
-/* ───────── Раздел 3: Специальные программы ───────── */
-function ProgramsPanel({ tr }: { tr: Tr }) {
-    const [openId, setOpenId] = useState<string | null>(null);
-    const open = SPECIAL_PROGRAMS.find((p) => p.id === openId) ?? null;
+    const handleSelect = (id: string) => {
+        setActiveId(id);
+        if (window.innerWidth < 1024 && panelRef.current) {
+            panelRef.current.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "nearest" });
+        }
+    };
 
     return (
         <>
-            <h2 className="text-4xl font-extrabold leading-[1] tracking-[-0.035em] text-content sm:text-6xl">
-                {tr("Специальные программы")}
-            </h2>
+            <PanelHead title="Специальные программы" desc="Выберите программу, чтобы увидеть условия." tr={tr} />
 
-            <div className="mt-12 overflow-x-auto sm:mt-16">
-                <table className="w-full min-w-[560px] text-left">
-                    <thead>
-                    <tr className="border-b-2 border-ink text-sm text-content-muted">
-                        <th scope="col" className="pb-4 font-semibold">{tr("Программа")}</th>
-                        <th scope="col" className="pb-4 pr-16 text-right font-semibold">{tr("Условия")}</th>
-                    </tr>
-                    </thead>
-                    <tbody className="divide-y divide-line">
-                    {SPECIAL_PROGRAMS.map((p) => (
-                        <tr key={p.id}>
-                            <th scope="row" className="py-8 pr-6 align-middle font-normal sm:py-10">
-                                <span className="block text-xl font-bold tracking-tight text-content sm:text-3xl">{tr(p.name)}</span>
-                                <span className="mt-1.5 block text-base text-content-muted sm:text-lg">{tr(p.desc)}</span>
-                            </th>
-                            <td className="py-8 align-middle sm:py-10">
-                                <div className="flex items-center justify-end gap-4 sm:gap-5">
+            <div className="mt-12 grid grid-cols-1 items-start gap-8 sm:mt-16 lg:grid-cols-12 lg:gap-12">
+                {/* Список программ */}
+                <div ref={listRef} className="relative lg:col-span-7">
+                    <span
+                        aria-hidden
+                        className={`pointer-events-none absolute inset-x-0 top-0 rounded-[22px] bg-neutral-950 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.6)] transition-[transform,height,opacity] duration-500 ${EASE} motion-reduce:transition-none ${
+                            indicator.ready ? "opacity-100" : "opacity-0"
+                        }`}
+                        style={{ transform: `translateY(${indicator.top}px)`, height: indicator.height }}
+                    />
+
+                    <div className="relative space-y-1">
+                        {SPECIAL_PROGRAMS.map((p, i) => {
+                            const Icon = p.icon;
+                            const isActive = p.id === activeId;
+                            return (
+                                <button
+                                    key={p.id}
+                                    ref={(el) => {
+                                        rowRefs.current[p.id] = el;
+                                    }}
+                                    type="button"
+                                    onClick={() => handleSelect(p.id)}
+                                    aria-pressed={isActive}
+                                    className={`group relative flex w-full items-center gap-3 xs:gap-4 sm:gap-6 rounded-[22px] px-3 xs:px-4 sm:px-6 py-5 sm:py-6 text-left transition-colors duration-500 cursor-pointer [touch-action:manipulation] ${FOCUS} ${
+                                        isActive ? "text-white" : "text-neutral-900 hover:bg-neutral-50"
+                                    }`}
+                                >
+                                    <span
+                                        className={`hidden xs:block w-6 sm:w-7 shrink-0 font-mono text-[12px] tabular-nums transition-colors duration-500 ${
+                                            isActive ? "text-neutral-500" : "text-neutral-300"
+                                        }`}
+                                    >
+                                        {`0${i + 1}`}
+                                    </span>
+
+                                    <span
+                                        className={`flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl transition-colors duration-500 ${
+                                            isActive ? "bg-white/10 text-white" : "bg-neutral-100/80 text-neutral-600 group-hover:text-neutral-950"
+                                        }`}
+                                    >
+                                        <Icon size={20} strokeWidth={1.7} />
+                                    </span>
+
+                                    <span className="min-w-0 flex-1">
+                                        <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                            <span className="text-[17px] xs:text-[18px] sm:text-[22px] font-medium tracking-[-0.02em] leading-tight">
+                                                {tr(p.name)}
+                                            </span>
+                                            {p.numeric && (
+                                                <span
+                                                    className={`rounded-full px-2 py-0.5 text-[11px] sm:text-[11.5px] font-bold tracking-tight leading-none tabular-nums transition-colors duration-500 ${
+                                                        isActive ? "bg-emerald-400/15 text-emerald-300" : "bg-[#E7F8EE] text-[#058447]"
+                                                    }`}
+                                                >
+                                                    {tr("до −70%")}
+                                                </span>
+                                            )}
+                                        </span>
                                         <span
-                                            className={`whitespace-nowrap text-right font-serif text-2xl font-bold tracking-tight sm:text-4xl ${
-                                                p.numeric ? "text-accent" : "text-content"
+                                            className={`mt-1 block text-[14px] sm:text-[15px] leading-snug transition-colors duration-500 ${
+                                                isActive ? "text-neutral-400" : "text-neutral-500"
                                             }`}
                                         >
-                                            {tr(p.terms)}
+                                            {tr(p.desc)}
                                         </span>
-                                    <button
-                                        type="button"
-                                        onClick={() => setOpenId(p.id)}
-                                        aria-haspopup="dialog"
-                                        aria-label={`${tr("Подробнее")}: ${tr(p.name)}`}
-                                        className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border-2 border-ink text-content transition-colors hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                                    >
-                                        <ArrowUpRight size={18} aria-hidden="true" />
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                    ))}
-                    </tbody>
-                </table>
-            </div>
+                                    </span>
 
-            {open && <ProgramModal program={open} onClose={() => setOpenId(null)} tr={tr} />}
+                                    <ArrowUpRight
+                                        size={18}
+                                        strokeWidth={1.75}
+                                        className={`shrink-0 transition-all duration-500 ${EASE} ${
+                                            isActive
+                                                ? "text-white translate-x-0.5 -translate-y-0.5"
+                                                : "text-neutral-300 group-hover:text-neutral-900 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                        }`}
+                                    />
+                                </button>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                {/* Тёмная панель выбранной программы */}
+                <div ref={panelRef} className="w-full scroll-mt-24 lg:sticky lg:top-28 lg:col-span-5">
+                    <div className="overflow-hidden rounded-[30px] bg-neutral-950 text-white shadow-[0_50px_100px_-50px_rgba(0,0,0,0.6)]">
+                        {/* Верх: условия крупно */}
+                        <div className="relative overflow-hidden px-6 pb-7 pt-16 sm:px-8 sm:pb-8">
+                            <span aria-hidden className="pointer-events-none absolute inset-0" style={gridLines("85% 0%")} />
+                            <span aria-hidden className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-[#058447]/35 blur-[110px]" />
+
+                            <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-5">
+                                <span className="rounded-full bg-black/35 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-white/90 ring-1 ring-white/15 backdrop-blur-md">
+                                    {tr("Условия")}
+                                </span>
+                                <ActiveIcon size={18} strokeWidth={1.7} className="text-neutral-400" aria-hidden="true" />
+                            </div>
+
+                            <p
+                                key={`${active.id}-terms`}
+                                className={`of-zoom relative mt-4 text-[38px] sm:text-[46px] font-semibold leading-[0.98] tracking-[-0.05em] ${
+                                    active.numeric ? "text-emerald-400" : "text-white"
+                                }`}
+                            >
+                                {tr(active.terms)}
+                            </p>
+                        </div>
+
+                        {/* Низ: что входит + условия */}
+                        <div key={`${active.id}-body`} className="of-in space-y-6 border-t border-white/[0.08] px-6 pb-7 pt-6 sm:px-8 sm:pb-8">
+                            <div>
+                                <h3 className="text-[22px] sm:text-[26px] font-semibold leading-tight tracking-[-0.03em]">{tr(active.name)}</h3>
+                                <p className="mt-1.5 text-[15px] sm:text-[16px] text-neutral-400">{tr(active.desc)}</p>
+                            </div>
+
+                            <ul className="space-y-3">
+                                {active.items.map((item) => (
+                                    <li key={item} className="flex gap-3 text-[16px] sm:text-[17px] font-medium leading-snug text-neutral-200">
+                                        <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-emerald-400/15 text-emerald-300">
+                                            <Check size={13} strokeWidth={2.75} aria-hidden="true" />
+                                        </span>
+                                        <span>{tr(item)}</span>
+                                    </li>
+                                ))}
+                            </ul>
+
+                            {active.conditions && (
+                                <div className="rounded-[20px] bg-white/[0.04] p-5 ring-1 ring-white/[0.08]">
+                                    <h4 className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-neutral-500">{tr("Условия")}</h4>
+                                    <ul className="mt-3 space-y-2.5">
+                                        {active.conditions.map((c) => (
+                                            <li key={c} className="flex gap-2.5 text-[15px] sm:text-[16px] leading-snug text-neutral-300">
+                                                <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
+                                                <span>{tr(c)}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            </div>
         </>
     );
 }
+
+/* ═════════════════════ СТРАНИЦА ═════════════════════ */
 
 export default function OffersPage() {
     const tr = useTr();
     const [active, setActive] = useState<TabId>("rebranding");
     const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+    const panelRef = useRef<HTMLElement>(null);
+    const scrollOnOpen = useRef(false);
 
     /* Открываем раздел из ссылки: /offers#returning */
     useEffect(() => {
         const fromHash = window.location.hash.slice(1);
-        if (TABS.some((t) => t.id === fromHash)) setActive(fromHash as TabId);
+        if (TABS.some((t) => t.id === fromHash)) {
+            scrollOnOpen.current = true;
+            setActive(fromHash as TabId);
+        }
     }, []);
 
-    const select = (id: TabId, focus = false) => {
+    /* После выбора — плавно к открывшемуся разделу, если он ниже экрана */
+    useEffect(() => {
+        if (!scrollOnOpen.current) return;
+        scrollOnOpen.current = false;
+        const raf = requestAnimationFrame(() => {
+            const el = panelRef.current;
+            if (!el) return;
+            if (el.getBoundingClientRect().top > window.innerHeight * 0.6) {
+                el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+            }
+        });
+        return () => cancelAnimationFrame(raf);
+    }, [active]);
+
+    const select = (id: TabId, fromKeyboard = false) => {
+        scrollOnOpen.current = !fromKeyboard;
         setActive(id);
         window.history.replaceState(null, "", `#${id}`);
-        if (focus) {
-            const el = tabRefs.current[id];
-            el?.focus();
-            el?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
-        }
+        if (fromKeyboard) tabRefs.current[id]?.focus();
     };
 
-    /* Стрелки переключают купоны, как в стандартных вкладках */
+    /* Стрелки переключают разделы, как в стандартных вкладках */
     const onKeyDown = (e: React.KeyboardEvent) => {
         const i = TABS.findIndex((t) => t.id === active);
         if (e.key === "ArrowRight" || e.key === "ArrowDown") {
@@ -504,151 +764,53 @@ export default function OffersPage() {
     };
 
     return (
-        <main className="mx-auto max-w-[1280px] px-5 pb-28 pt-28 sm:px-10 sm:pt-32">
-            <style>{`
-                /* Купон: вырезы-полукруги по бокам на линии отрыва */
-                .of-coupon{
-                    --cut: calc(100% - 76px);
-                    -webkit-mask:
-                        radial-gradient(circle at 0 var(--cut), #0000 13px, #000 13.5px),
-                        radial-gradient(circle at 100% var(--cut), #0000 13px, #000 13.5px);
-                    -webkit-mask-composite: source-in;
-                    mask:
-                        radial-gradient(circle at 0 var(--cut), #0000 13px, #000 13.5px),
-                        radial-gradient(circle at 100% var(--cut), #0000 13px, #000 13.5px);
-                    mask-composite: intersect;
-                }
-                @keyframes of-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-                .of-in{animation:of-in .5s cubic-bezier(.2,.8,.2,1)}
-                @keyframes of-fade{from{opacity:0}to{opacity:1}}
-                @keyframes of-pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
-                .of-fade{animation:of-fade .2s ease-out}
-                .of-pop{animation:of-pop .32s cubic-bezier(.2,.8,.2,1)}
-                @media (prefers-reduced-motion:reduce){.of-in,.of-fade,.of-pop{animation:none}}
-            `}</style>
+        <main className="mx-auto w-full max-w-[1412px] px-4 xs:px-5 md:px-8 pb-28 pt-28 sm:pt-32 text-neutral-900">
+            <style>{KEYFRAMES}</style>
 
-            {/* ── HERO ── */}
-            <h1 className="mt-10 text-[clamp(2.75rem,7.4vw,6.5rem)] font-extrabold leading-[0.95] tracking-[-0.045em] text-content sm:mt-14">
-                {tr("Спецпредложения.")}
-            </h1>
+            <div className="w-full rounded-[28px] sm:rounded-[44px] bg-white ring-1 ring-black/[0.05] p-5 xs:p-7 sm:p-12 md:p-16 shadow-[0_40px_100px_-50px_rgba(0,0,0,0.18)] space-y-12 sm:space-y-16">
 
-            {/* ── КУПОНЫ: выбор типа скидки ── */}
-            <div
-                role="tablist"
-                aria-label={tr("Виды скидок")}
-                onKeyDown={onKeyDown}
-                className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mt-16 md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
-            >
-                {TABS.map((t) => {
-                    const on = t.id === active;
-                    return (
-                        <button
+                {/* ================= ШАПКА ================= */}
+                <h1 className="text-[30px] min-[375px]:text-[34px] xs:text-[36px] sm:text-[56px] md:text-[64px] lg:text-[84px] xl:text-[96px] font-semibold leading-[0.92] tracking-[-0.055em] text-neutral-950">
+                    {tr("Спецпредложения")}
+                </h1>
+
+                {/* ================= ВЫБОР: 3 КАРТОЧКИ ================= */}
+                <div
+                    role="tablist"
+                    aria-label={tr("Виды скидок")}
+                    onKeyDown={onKeyDown}
+                    className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3"
+                >
+                    {TABS.map((t) => (
+                        <TabCard
                             key={t.id}
-                            ref={(el) => {
+                            tab={t}
+                            on={t.id === active}
+                            tr={tr}
+                            onSelect={() => select(t.id)}
+                            focusable={t.id === active}
+                            buttonRef={(el) => {
                                 tabRefs.current[t.id] = el;
                             }}
-                            type="button"
-                            role="tab"
-                            id={`tab-${t.id}`}
-                            aria-selected={on}
-                            aria-controls={`panel-${t.id}`}
-                            tabIndex={on ? 0 : -1}
-                            onClick={() => select(t.id)}
-                            className={`group w-[82%] shrink-0 cursor-pointer snap-start rounded-3xl text-left transition-transform duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:w-[60%] md:w-auto ${
-                                on ? "md:-translate-y-2" : "hover:-translate-y-1"
-                            }`}
-                        >
-                            <div
-                                className={`of-coupon relative flex min-h-[300px] flex-col rounded-3xl transition-colors duration-300 sm:min-h-[330px] ${
-                                    on ? "bg-ink text-white" : "bg-surface-muted text-content group-hover:bg-neutral-200/80"
-                                }`}
-                            >
-                                {/* Основная часть купона */}
-                                <div className="flex flex-1 flex-col p-7">
-                                    <span className={`text-sm font-medium ${on ? "text-content-subtle" : "text-content-muted"}`}>{tr(t.sub)}</span>
-                                    <span className="mt-1.5 text-2xl font-bold leading-tight tracking-tight">{tr(t.name)}</span>
-                                    <span className={`mt-auto flex items-baseline gap-2 pt-8 ${on ? "text-[#4ADE80]" : "text-accent"}`}>
-                                        <span className="font-serif text-7xl font-bold leading-[0.85] tracking-tight tabular-nums sm:text-8xl">
-                                            {t.figure}
-                                        </span>
-                                        <span className="text-xl font-extrabold tracking-tight">{tr(t.unit)}</span>
-                                    </span>
-                                </div>
+                        />
+                    ))}
+                </div>
 
-                                {/* Линия отрыва */}
-                                <span
-                                    aria-hidden="true"
-                                    className={`absolute inset-x-6 bottom-[76px] border-t-2 border-dashed ${on ? "border-white/20" : "border-line-strong"}`}
-                                />
-
-                                {/* Корешок */}
-                                <div className="flex h-[76px] shrink-0 items-center justify-between px-7">
-                                    <span className={`text-sm font-semibold ${on ? "text-white" : "text-neutral-700"}`}>{tr(t.stub)}</span>
-                                    <span
-                                        className={`grid size-9 place-items-center rounded-full transition-colors ${
-                                            on ? "bg-[#4ADE80] text-content" : "bg-white text-content-muted"
-                                        }`}
-                                    >
-                                        <ArrowDown size={16} aria-hidden="true" className={on ? "" : "-rotate-90"} />
-                                    </span>
-                                </div>
-                            </div>
-                        </button>
-                    );
-                })}
+                {/* ================= ОТКРЫТЫЙ РАЗДЕЛ ================= */}
+                <section
+                    key={active}
+                    ref={panelRef}
+                    role="tabpanel"
+                    id={`panel-${active}`}
+                    aria-labelledby={`tab-${active}`}
+                    tabIndex={-1}
+                    className="of-reveal scroll-mt-28 sm:scroll-mt-32 border-t border-neutral-200 pt-12 sm:pt-16 focus-visible:outline-none"
+                >
+                    {active === "rebranding" && <RebrandingSection tr={tr} />}
+                    {active === "returning" && <ReturningSection tr={tr} />}
+                    {active === "programs" && <ProgramsSection tr={tr} />}
+                </section>
             </div>
-
-            {/* ── АКТИВНЫЙ РАЗДЕЛ ── */}
-            <section
-                key={active}
-                role="tabpanel"
-                id={`panel-${active}`}
-                aria-labelledby={`tab-${active}`}
-                tabIndex={0}
-                className="of-in mt-16 border-t-2 border-ink pt-12 focus-visible:outline-none sm:mt-20 sm:pt-16"
-            >
-                {active === "rebranding" && <RebrandingPanel tr={tr} />}
-                {active === "returning" && <ReturningPanel tr={tr} />}
-                {active === "programs" && <ProgramsPanel tr={tr} />}
-            </section>
-
-            {/* ── ФИНАЛ: как зафиксировать скидку ── */}
-            <section className="mt-24 overflow-hidden rounded-[40px] bg-ink text-white sm:mt-32">
-                <div className="p-8 sm:p-12 lg:p-16">
-                    <h2 className="text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-6xl">
-                        {tr("Как зафиксировать скидку")}
-                    </h2>
-                    <ol className="mt-10 grid gap-8 sm:mt-14 md:grid-cols-3 md:gap-10">
-                        {STEPS.map((step) => (
-                            <li key={step.num} className="border-t border-white/15 pt-6">
-                                <span className="font-mono text-sm font-bold text-accent-bright">{step.num}</span>
-                                <h3 className="mt-4 text-xl font-bold tracking-tight sm:text-2xl">{tr(step.title)}</h3>
-                                <p className="mt-2 text-base leading-relaxed text-content-subtle">{tr(step.text)}</p>
-                            </li>
-                        ))}
-                    </ol>
-                </div>
-
-                <div className="relative flex flex-col gap-8 border-t border-white/10 p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between lg:p-16">
-                    <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -bottom-40 -left-24 size-[460px] rounded-full bg-accent/20 blur-[120px]"
-                    />
-                    <div className="relative flex items-center gap-3 text-base font-semibold text-neutral-200">
-                        <ShieldCheck size={20} className="shrink-0 text-accent-bright" aria-hidden="true" />
-                        <span>{tr("Без предоплаты до подписания NDA и сметы.")}</span>
-                    </div>
-                    <Link
-                        href="/contacts"
-                        className="group relative inline-flex w-full shrink-0 items-center justify-between gap-6 rounded-2xl bg-white py-2 pl-7 pr-2 text-base font-semibold text-content transition-colors duration-200 hover:bg-accent-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:scale-[0.99] sm:w-auto"
-                    >
-                        <span>{tr("Зафиксировать скидку")}</span>
-                        <span className="grid size-12 place-items-center rounded-xl bg-accent text-white transition-transform duration-300 group-hover:rotate-45">
-                            <ArrowUpRight size={20} aria-hidden="true" />
-                        </span>
-                    </Link>
-                </div>
-            </section>
         </main>
     );
 }

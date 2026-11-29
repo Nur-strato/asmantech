@@ -29,9 +29,9 @@
   "ServiceTitles": {
     "web-dev": "Website Development",
     "mobile-apps": "Mobile Apps",
-    "3d-design": "3D Design",
+    "3d-design": "3D Interactive",
     "ai-chatbots": "AI Chatbots",
-    "security-audit": "Security & Quality Audit",
+    "security-audit": "Audits",
     "seo-opt": "SEO Optimization",
     "other": "Other / Custom task"
   },
@@ -84,7 +84,7 @@
         "description": "We create marketing websites that explain products clearly, strengthen brands and support business growth. From structure and content to responsive design and development, every website is built around a specific goal."
       },
       "03": {
-        "title": "3D Design & WebGL",
+        "title": "3D Interactive",
         "description": "Photorealistic 4K product renders and interactive 3D configurators right on your website, running smoothly at 60 frames per second with no third-party plugins."
       },
       "04": {
@@ -92,7 +92,7 @@
         "description": "Smart conversational assistants for WhatsApp and Telegram built on modern LLMs. Answers strictly based on your company's policies with no hallucinations (RAG), and automatic lead capture into your CRM 24/7."
       },
       "05": {
-        "title": "Security & Quality Audit",
+        "title": "Audits",
         "description": "In-depth source code analysis, vulnerability scanning against OWASP Top 10, server failure stress tests, and ready-to-apply security patches under a strict NDA."
       },
       "06": {

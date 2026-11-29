@@ -5,73 +5,13 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { useTr } from "@/i18n/tr";
+import { PROJECTS, PROJECTS_BASE, type Project } from "@/data/projects";
+import { demoNav } from "@/components/ui/fullscreen-demo";
 
-interface ProjectItem {
-    id: string;
-    title: string;
-    subtitle: string;
-    category: "websites" | "applications" | "branding";
-    image: string;
-    href: string;
-    aspectRatio?: string;
-}
+// Проекты — src/data/projects.ts (там же инструкция, как добавить проект с Interactive Demo)
 
-const PROJECTS: ProjectItem[] = [
-    {
-        id: "punto-pago",
-        title: "Punto Pago",
-        subtitle: "Building a connected ecosystem where discovering, learning and buying feels effortless.",
-        category: "applications",
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85",
-        href: "/projects/punto-pago",
-        aspectRatio: "aspect-[4/3.8]",
-    },
-    {
-        id: "lumiere-residence",
-        title: "Lumière Real Estate",
-        subtitle: "Architectural visual storytelling and high-converting investment platform for premium residences.",
-        category: "websites",
-        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
-        href: "/projects/lumiere",
-        aspectRatio: "aspect-[4/4.2]",
-    },
-    {
-        id: "aurora-fintech",
-        title: "Aurora Banking",
-        subtitle: "Next-generation digital banking experience with biometric security and automated cashflows.",
-        category: "applications",
-        image: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=85",
-        href: "/projects/aurora",
-        aspectRatio: "aspect-[4/4.4]",
-    },
-    {
-        id: "zenith-atelier",
-        title: "Zenith Identity",
-        subtitle: "Complete brand design system, physical stationery, and minimalist digital guidelines.",
-        category: "branding",
-        image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=85",
-        href: "/projects/zenith",
-        aspectRatio: "aspect-[4/3.7]",
-    },
-    {
-        id: "strato-cloud",
-        title: "Strato Platform",
-        subtitle: "High-load cloud orchestration and developer analytics portal with sub-second response times.",
-        category: "websites",
-        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
-        href: "/projects/strato",
-        aspectRatio: "aspect-[4/3.9]",
-    },
-    {
-        id: "kura-living",
-        title: "Kura Studio",
-        subtitle: "Tactile identity, custom typography and 3D product rendering for Scandinavian furniture lab.",
-        category: "branding",
-        image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=85",
-        href: "/projects/kura",
-        aspectRatio: "aspect-[4/4.1]",
-    },
-];
+// Все карточки одного размера — под обложки 2000×1700
+const CARD_RATIO = "20 / 17";
 
 export default function ProjectsPage() {
     const tr = useTr();
@@ -186,7 +126,7 @@ export default function ProjectsPage() {
                     <div className="space-y-12 sm:space-y-16">
                         {leftColumn.map((project) => (
                             <ProjectCard
-                                key={project.id}
+                                key={project.slug}
                                 project={project}
                                 onEnter={onCardEnter}
                                 onLeave={onCardLeave}
@@ -197,7 +137,7 @@ export default function ProjectsPage() {
                     <div className="space-y-12 sm:space-y-16 md:pt-24 lg:pt-36">
                         {rightColumn.map((project) => (
                             <ProjectCard
-                                key={project.id}
+                                key={project.slug}
                                 project={project}
                                 onEnter={onCardEnter}
                                 onLeave={onCardLeave}
@@ -215,7 +155,7 @@ function ProjectCard({
                          onEnter,
                          onLeave,
                      }: {
-    project: ProjectItem;
+    project: Project;
     onEnter: () => void;
     onLeave: () => void;
 }) {
@@ -223,19 +163,22 @@ function ProjectCard({
     return (
         <article className="group block">
             <Link
-                href={project.href}
+                href={`${PROJECTS_BASE}/${project.slug}`}
                 className="block"
+                onClick={() => {
+                    demoNav.fromList = true;
+                }}
                 onMouseEnter={onEnter}
                 onMouseLeave={onLeave}
             >
-                <div className="relative overflow-hidden rounded-[26px] sm:rounded-[34px] bg-surface-muted transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:cursor-none group-hover:scale-[0.985]">
-                    <div className={`w-full relative ${project.aspectRatio || "aspect-[4/3]"} overflow-hidden bg-surface-muted`}>
+                <div className="relative overflow-hidden rounded-[26px] sm:rounded-[34px] bg-neutral-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:cursor-none group-hover:scale-[0.985]">
+                    <div className="w-full relative overflow-hidden bg-neutral-100" style={{ aspectRatio: CARD_RATIO }}>
                         <Image
-                            src={project.image}
+                            src={project.cover}
                             alt={tr(project.title)}
                             fill
                             sizes="(max-width: 768px) 100vw, 50vw"
-                            className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                            className="scale-[1.05] object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.1]"
                         />
 
                         {/* Мобильная кнопка для тачскринов */}
@@ -254,9 +197,9 @@ function ProjectCard({
 
             {/* Описание под карточкой */}
             <div className="pt-4 sm:pt-5 px-0.5">
-                <p className="text-[17px] sm:text-[18.5px] md:text-[20px] leading-[1.38] tracking-[-0.018em] text-content">
+                <p className="text-[17px] sm:text-[18.5px] md:text-[20px] leading-[1.38] tracking-[-0.018em] text-neutral-900">
                     <span className="font-bold text-black">{tr(project.title)}</span>
-                    <span className="font-normal text-content"> – {project.subtitle}</span>
+                    <span className="font-normal text-neutral-900"> – {project.summary}</span>
                 </p>
             </div>
         </article>

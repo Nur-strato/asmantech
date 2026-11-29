@@ -7,6 +7,11 @@ import { ConuratSandbox } from "@/app/[locale]/projects/konurat/konurat";
 import { ProQuizSandbox } from "@/app/[locale]/projects/proquiz/proquiz";
 // ──────────────────────────────────────────────────────────────
 
+// Сайт проекта занимает всё окно: шапка на месте, прокручивается содержимое — как у настоящего сайта
+function FullWindow({ children }: { children: React.ReactNode }) {
+    return <div className="flex h-dvh flex-col overflow-hidden">{children}</div>;
+}
+
 interface PageProps {
     params: Promise<{ project: string }>;
 }
@@ -16,11 +21,23 @@ export default async function EmbedPage({ params }: PageProps) {
 
     switch (project.toLowerCase()) {
         case "aucahack":
-            return <AucahackSandbox isZoomed={true} />;
+            return (
+                <FullWindow>
+                    <AucahackSandbox isZoomed={true} />
+                </FullWindow>
+            );
         case "konurat":
-            return <ConuratSandbox isZoomed={true} />;
+            return (
+                <FullWindow>
+                    <ConuratSandbox isZoomed={true} />
+                </FullWindow>
+            );
         case "proquiz":
-            return <ProQuizSandbox isZoomed={true} />;
+            return (
+                <FullWindow>
+                    <ProQuizSandbox isZoomed={true} />
+                </FullWindow>
+            );
         case "knopka":
             return (
                 <div className="flex h-screen flex-col items-center justify-center p-8 text-center font-mono">

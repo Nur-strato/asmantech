@@ -2,7 +2,9 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, ArrowUpRight, X, Monitor, Smartphone } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { PROJECTS } from "@/data/projects";
+import { FullscreenDemo } from "@/components/ui/fullscreen-demo";
 
 const AUTOPLAY_MS = 8000;
 
@@ -17,52 +19,17 @@ export interface CaseItem {
     embedUrl?: string;
 }
 
-const DEFAULT_CASES: CaseItem[] = [
-    {
-        id: "aucahack",
-        name: "AUCAHACK",
-        tagline:
-            "Building an intelligent academic ecosystem where schedule planning, tutor evaluations, and GPA forecasting feel effortless.",
-        link: "https://aucahack.com",
-        category: "AUCA Student Hub",
-        imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2000&auto=format&fit=crop",
-        accent: "#FACC15",
-        embedUrl: "/embed/aucahack",
-    },
-    {
-        id: "konurat",
-        name: "Konurat Construction",
-        tagline:
-            "Architecting a high-end digital presence and enterprise acquisition system for a premier regional development holding.",
-        link: "https://Konurat-Construction.kg",
-        category: "Сайт Строительной компании",
-        imageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000&auto=format&fit=crop",
-        accent: "#22C55E",
-        embedUrl: "/embed/konurat",
-    },
-    {
-        id: "proquiz",
-        name: "ProQuizKG",
-        tagline:
-            "Engineering a real-time tournament engine and live scoring synchronization platform across 20+ universities.",
-        link: "https://proquiz.kg",
-        category: "Сайт для Межвузовской лиги",
-        imageUrl: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2000&auto=format&fit=crop",
-        accent: "#3B82F6",
-        embedUrl: "/embed/proquiz",
-    },
-    {
-        id: "knopka",
-        name: "Knopka",
-        tagline:
-            "Comprehensive accounting automation, financial reporting infrastructure, and tax management workflow.",
-        link: "https://knopka.kg",
-        category: "Бухгалтерская компания",
-        imageUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2000&auto=format&fit=crop",
-        accent: "#B28CFF",
-        embedUrl: "/embed/knopka",
-    },
-];
+// Слайдер берёт проекты с featured: true из общего списка src/data/projects.ts
+const DEFAULT_CASES: CaseItem[] = PROJECTS.filter((p) => p.featured).map((p) => ({
+    id: p.slug,
+    name: p.title,
+    tagline: p.summary,
+    link: p.link ?? `https://www.asmantech.com/projects/${p.slug}`,
+    category: p.type,
+    imageUrl: p.cover,
+    accent: p.accent,
+    embedUrl: p.demo,
+}));
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -103,27 +70,6 @@ export function Projects() {
 
     const go = useCallback((i: number) => setIndex((i + cases.length) % cases.length), [cases.length]);
 
-    // ── Изоляция скролла: фоновый сайт заблокирован намертво ──────
-    useEffect(() => {
-        if (!modalCase) return;
-
-        const originalBodyOverflow = document.body.style.overflow;
-        const originalHtmlOverflow = document.documentElement.style.overflow;
-        document.body.style.overflow = "hidden";
-        document.documentElement.style.overflow = "hidden";
-
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === "Escape") setModalCase(null);
-        };
-        window.addEventListener("keydown", handleKeyDown);
-
-        return () => {
-            document.body.style.overflow = originalBodyOverflow;
-            document.documentElement.style.overflow = originalHtmlOverflow;
-            window.removeEventListener("keydown", handleKeyDown);
-        };
-    }, [modalCase]);
-
     useEffect(() => {
         const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
         setReduced(mq.matches);
@@ -158,7 +104,7 @@ export function Projects() {
         <section
             id="projects"
             aria-label="SELECTED WORK"
-            className="relative w-full overflow-hidden bg-ink-strong py-20 text-white selection:bg-white selection:text-ink-strong md:py-32"
+            className="relative w-full overflow-hidden bg-[#070B14] py-20 text-white selection:bg-white selection:text-[#070B14] md:py-32"
         >
             <style>{`
                 .pj-stage { --px: .5; --py: .5; --mx: 0; --my: 0; }
@@ -170,9 +116,6 @@ export function Projects() {
                 .pj-bar { transform-origin: left; animation: pj-bar ${AUTOPLAY_MS}ms linear forwards; }
                 @media (prefers-reduced-motion: reduce) { .pj-ch, .pj-fade { animation: none; } .pj-bar { animation: none; transform: scaleX(1); } }
 
-                .device-screen-frame {
-                    overscroll-behavior: contain !important;
-                }
             `}</style>
 
             <div
@@ -195,7 +138,7 @@ export function Projects() {
                             type="button"
                             onClick={() => go(index - 1)}
                             aria-label="Previous case"
-                            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 transition-colors hover:bg-white hover:text-ink-strong cursor-pointer"
+                            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 transition-colors hover:bg-white hover:text-[#070B14] cursor-pointer"
                         >
                             <ArrowLeft className="h-4 w-4" />
                         </button>
@@ -203,7 +146,7 @@ export function Projects() {
                             type="button"
                             onClick={() => go(index + 1)}
                             aria-label="Next case"
-                            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 transition-colors hover:bg-white hover:text-ink-strong cursor-pointer"
+                            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 transition-colors hover:bg-white hover:text-[#070B14] cursor-pointer"
                         >
                             <ArrowRight className="h-4 w-4" />
                         </button>
@@ -230,7 +173,7 @@ export function Projects() {
                     }}
                     onMouseEnter={() => setPaused(true)}
                     onMouseLeave={() => setPaused(false)}
-                    className="pj-stage relative aspect-[4/5] min-h-[460px] w-full touch-pan-y overflow-hidden rounded-3xl border border-white/10 bg-[#0B1120] outline-none sm:aspect-[16/10] md:rounded-[40px] lg:aspect-[21/10]"
+                    className="pj-stage relative aspect-[4/5] min-h-[460px] w-full touch-pan-y overflow-hidden rounded-[28px] border border-white/10 bg-[#0B1120] outline-none sm:aspect-[16/10] md:rounded-[40px] lg:aspect-[21/10]"
                     style={{ ["--accent" as string]: current.accent } as React.CSSProperties}
                 >
                     <div
@@ -260,7 +203,7 @@ export function Projects() {
                         ))}
                     </div>
 
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-strong via-ink-strong/35 to-ink-strong/30" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/35 to-[#070B14]/30" />
 
                     <div
                         aria-hidden="true"
@@ -298,7 +241,7 @@ export function Projects() {
                             type="button"
                             onClick={() => setModalCase(current)}
                             aria-label={`Open interactive preview of ${current.name}`}
-                            className="group flex h-20 w-20 shrink-0 flex-col items-center justify-center gap-0.5 rounded-full text-sm font-medium text-ink-strong transition-transform duration-300 hover:scale-105 active:scale-95 md:h-28 md:w-28 md:text-base cursor-pointer shadow-2xl"
+                            className="group flex h-20 w-20 shrink-0 flex-col items-center justify-center gap-0.5 rounded-full text-sm font-medium text-[#070B14] transition-transform duration-300 hover:scale-105 active:scale-95 md:h-28 md:w-28 md:text-base cursor-pointer shadow-2xl"
                             style={{ background: "var(--accent)" }}
                         >
                             Open
@@ -307,13 +250,6 @@ export function Projects() {
                     </div>
                 </div>
 
-                <p
-                    key={`tag-${current.id}`}
-                    className="pj-fade max-w-4xl text-xl leading-snug tracking-tight text-white/75 sm:text-2xl md:text-3xl"
-                    aria-live="polite"
-                >
-                    {current.tagline}
-                </p>
 
                 <div role="tablist" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                     {cases.map((c, i) => {
@@ -364,101 +300,13 @@ export function Projects() {
                 </div>
             </div>
 
-            {/* ── МОДАЛЬНЫЙ СТЕНД (МОНИТОР + ТЕЛЕФОН НА IFRAME) ── */}
+            {/* ── Проект на всё окно: чистый живой сайт ── */}
             {modalCase && (
-                <div
-                    data-lenis-prevent="true"
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-ink-strong/92 backdrop-blur-2xl animate-in fade-in duration-200"
-                >
-                    {/* Кнопка закрытия [X] */}
-                    <button
-                        type="button"
-                        onClick={() => setModalCase(null)}
-                        className="fixed top-5 right-5 sm:top-8 sm:right-8 z-50 p-3 rounded-full bg-neutral-900/80 hover:bg-ink-strong text-white/70 hover:text-white border border-white/20 transition-all shadow-2xl backdrop-blur-md cursor-pointer hover:scale-105 active:scale-95"
-                        title="Закрыть (Esc)"
-                        aria-label="Закрыть"
-                    >
-                        <X size={22} />
-                    </button>
-
-                    <div
-                        data-lenis-prevent="true"
-                        className="w-full h-full overflow-y-auto px-4 py-12 md:px-12 flex items-center justify-center [scrollbar-width:none]"
-                    >
-                        <div className="w-full max-w-7xl flex flex-col xl:flex-row items-center justify-center gap-8 md:gap-10 xl:gap-14 my-auto">
-
-                            {/* КОМПЬЮТЕР */}
-                            <div className="w-full max-w-[820px] 2xl:max-w-[900px] flex flex-col items-center shrink-0">
-                                <div className="w-full bg-[#181B22] p-2.5 sm:p-3.5 rounded-2xl sm:rounded-3xl border border-neutral-700/80 shadow-[0_30px_90px_rgba(0,0,0,0.85)] flex flex-col">
-                                    <div className="h-4 sm:h-5 flex items-center justify-center relative">
-                                        <span className="w-2 h-2 rounded-full bg-neutral-900 border border-neutral-700/90" />
-                                    </div>
-
-                                    {/* Экран монитора */}
-                                    <div className="device-screen-frame relative w-full h-[400px] sm:h-[500px] md:h-[540px] bg-white rounded-xl overflow-hidden flex flex-col shadow-inner min-h-0">
-                                        {/* Адресная строка */}
-                                        <div className="h-8 bg-surface-muted border-b border-line px-3 flex items-center justify-center shrink-0 select-none">
-                                            <div className="flex items-center gap-1.5 px-3 py-0.5 rounded bg-white border border-line text-[10px] font-mono text-content-muted max-w-xs truncate shadow-2xs">
-                                                <Monitor size={11} className="text-content-subtle" />
-                                                <span>{modalCase.link.replace("https://", "")}</span>
-                                            </div>
-                                        </div>
-
-                                        {/* Изолированный встроенный сайт из архива */}
-                                        <iframe
-                                            src={modalCase.embedUrl || `/embed/${modalCase.id}`}
-                                            title={`${modalCase.name} Desktop`}
-                                            className="w-full flex-1 border-0 bg-white"
-                                            loading="lazy"
-                                        />
-                                    </div>
-
-                                    <div className="h-6 sm:h-8 flex items-center justify-center">
-                                        <span className="w-3.5 h-3.5 rounded-full bg-neutral-700/40" />
-                                    </div>
-                                </div>
-
-                                <div className="hidden sm:flex flex-col items-center -mt-0.5">
-                                    <div className="w-24 h-14 bg-gradient-to-b from-[#2A2E39] to-[#1E2129] shadow-md" />
-                                    <div className="w-48 h-3.5 bg-[#2A2E39] rounded-t-sm rounded-b-md shadow-2xl border-t border-neutral-600/40" />
-                                </div>
-                            </div>
-
-                            {/* ТЕЛЕФОН */}
-                            <div className="w-[280px] sm:w-[320px] h-[580px] sm:h-[640px] bg-[#181B22] p-3 rounded-[46px] border-4 border-neutral-700/80 shadow-[0_30px_90px_rgba(0,0,0,0.85)] flex flex-col relative shrink-0">
-                                <div className="relative w-full h-6 flex items-center justify-center shrink-0 z-20">
-                                    <div className="w-24 h-4.5 bg-black rounded-full flex items-center justify-end px-2 shadow-xs">
-                                        <span className="w-2 h-2 rounded-full bg-neutral-900 border border-neutral-800" />
-                                    </div>
-                                </div>
-
-                                {/* Экран телефона */}
-                                <div className="device-screen-frame relative flex-1 min-h-0 bg-white rounded-[34px] overflow-hidden flex flex-col shadow-inner">
-                                    <div className="h-6 bg-surface-muted border-b border-line px-4 flex items-center justify-between text-[10px] font-mono text-content-muted shrink-0 select-none">
-                                        <span className="font-bold text-neutral-700">09:41</span>
-                                        <div className="flex items-center gap-1">
-                                            <Smartphone size={10} />
-                                            <span>Mobile</span>
-                                        </div>
-                                    </div>
-
-                                    {/* Изолированный встроенный сайт из архива */}
-                                    <iframe
-                                        src={modalCase.embedUrl || `/embed/${modalCase.id}`}
-                                        title={`${modalCase.name} Mobile`}
-                                        className="w-full flex-1 border-0 bg-white"
-                                        loading="lazy"
-                                    />
-
-                                    <div className="h-4 bg-white/95 backdrop-blur-xs flex items-center justify-center shrink-0 border-t border-neutral-100">
-                                        <span className="w-24 h-1 bg-neutral-400 rounded-full" />
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
+                <FullscreenDemo
+                    src={modalCase.embedUrl || `/embed/${modalCase.id}`}
+                    title={modalCase.name}
+                    onClose={() => setModalCase(null)}
+                />
             )}
         </section>
     );

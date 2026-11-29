@@ -1,908 +1,354 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import Image from "next/image";
+/* ============================================================
+   3D INTERACTIVE — /solutions/3d-design
+   Дизайн как у страниц SEO и Audits:
+   01 Наши услуги · 02 Что входит в работу · 03 Почему 3D
+   04 Наши гарантии · финальный CTA
+   ============================================================ */
+
+import React from "react";
 import { Link } from "@/i18n/navigation";
-import * as THREE from "three";
-import {
-    ArrowLeft,
-    ArrowUpRight,
-    Sparkles,
-    Eye,
-    Cpu,
-    Check,
-    Shapes,
-    CheckCircle2,
-} from "lucide-react";
-import { ThreeDirectionsSection } from "@/components/ThreeDirectionsSection";
+import { ArrowUpRight, BadgeCheck, Check, Download, Rotate3d, Sparkles } from "lucide-react";
 import { useTr } from "@/i18n/tr";
+import { EASE, DOT_PATTERN, gridLines, useInView, Reveal, SectionHeader } from "../seo-opt/shared";
+import { DragCube, FormatsVisual, ModelToRenderVisual, type VisualProps } from "./three-visuals";
+import { THREE_SERVICES, THREE_BASE, type ThreeService } from "./three-data";
 
-// =========================================================================
-// ИНТЕРАКТИВНЫЙ 3D РОБОТ-СВЕТИЛЬНИК (МИНУС 5%, ИТОГО 0.9025)
-// =========================================================================
-function RobotLampCanvas() {
+// ============================================================
+// 01 — УСЛУГИ: 3 КАРТОЧКИ
+// ============================================================
+function ServiceCard({ d }: { d: ThreeService }) {
     const tr = useTr();
-    const mountRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const currentMount = mountRef.current;
-        if (!currentMount) return;
-
-        const scene = new THREE.Scene();
-        const width = currentMount.clientWidth || 450;
-        const height = currentMount.clientHeight || 550;
-
-        const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
-        camera.position.set(0, 0.35, 6.2);
-
-        const renderer = new THREE.WebGLRenderer({
-            alpha: true,
-            antialias: true,
-            powerPreference: "high-performance",
-        });
-        renderer.setSize(width, height);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.25;
-        renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-        currentMount.appendChild(renderer.domElement);
-
-        // Функция создания скругленных геометрий
-        const createRoundedBoxGeometry = (w: number, h: number, d: number, r: number, s: number) => {
-            const shape = new THREE.Shape();
-            const x = -w / 2;
-            const y = -h / 2;
-            shape.moveTo(x + r, y);
-            shape.lineTo(x + w - r, y);
-            shape.quadraticCurveTo(x + w, y, x + w, y + r);
-            shape.lineTo(x + w, y + h - r);
-            shape.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-            shape.lineTo(x + r, y + h);
-            shape.quadraticCurveTo(x, y + h, x, y + h - r);
-            shape.lineTo(x, y + r);
-            shape.quadraticCurveTo(x, y, x + r, y);
-
-            const extrudeSettings = {
-                depth: Math.max(0.01, d - 2 * r),
-                bevelEnabled: true,
-                bevelSegments: s,
-                steps: 1,
-                bevelSize: r,
-                bevelThickness: r,
-            };
-
-            const geo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
-            geo.center();
-            return geo;
-        };
-
-        // --- МАТЕРИАЛЫ: SPACE GRAY & MATTE TITANIUM ---
-        const bodyMaterial = new THREE.MeshPhysicalMaterial({
-            color: 0x1c2026,
-            metalness: 0.82,
-            roughness: 0.32,
-            clearcoat: 0.6,
-            clearcoatRoughness: 0.15,
-            reflectivity: 0.8,
-        });
-
-        const titaniumMaterial = new THREE.MeshStandardMaterial({
-            color: 0x3b4352,
-            metalness: 0.9,
-            roughness: 0.22,
-        });
-
-        const facePlateMaterial = new THREE.MeshStandardMaterial({
-            color: 0xe2e6eb,
-            metalness: 0.18,
-            roughness: 0.32,
-        });
-
-        const eyeMaterial = new THREE.MeshStandardMaterial({
-            color: 0xf8fafc,
-            emissive: 0xe2e8f0,
-            emissiveIntensity: 0.85,
-            roughness: 0.05,
-            metalness: 0.1,
-        });
-
-        const accentIndicatorMat = new THREE.MeshStandardMaterial({
-            color: 0xe2e8f0,
-            emissive: 0xffffff,
-            emissiveIntensity: 0.6,
-            roughness: 0.2,
-        });
-
-        // Корневая группа светильника (уменьшена ещё на 5%: 0.95 * 0.95 = ~0.9)
-        const lamp = new THREE.Group();
-        lamp.scale.set(0.9, 0.9, 0.9);
-        lamp.position.set(0, -0.4, 0);
-        scene.add(lamp);
-
-        // =========================================================
-        // 1. ПОДСТАВКА СВЕТИЛЬНИКА
-        // =========================================================
-        const basePlateGeo = new THREE.CylinderGeometry(1.05, 1.15, 0.14, 48);
-        const basePlate = new THREE.Mesh(basePlateGeo, titaniumMaterial);
-        basePlate.position.y = -0.58;
-        basePlate.receiveShadow = true;
-        lamp.add(basePlate);
-
-        const ringGeo = new THREE.TorusGeometry(1.08, 0.022, 16, 64);
-        const ringMesh = new THREE.Mesh(ringGeo, titaniumMaterial);
-        ringMesh.rotation.x = Math.PI / 2;
-        ringMesh.position.y = -0.56;
-        lamp.add(ringMesh);
-
-        const baseConeGeo = new THREE.CylinderGeometry(0.32, 0.55, 0.18, 36);
-        const baseCone = new THREE.Mesh(baseConeGeo, titaniumMaterial);
-        baseCone.position.y = -0.44;
-        lamp.add(baseCone);
-
-        // =========================================================
-        // 2. КОРПУС СВЕТИЛЬНИКА
-        // =========================================================
-        const bodyGeo = createRoundedBoxGeometry(1.28, 1.15, 1.15, 0.14, 5);
-        const bodyMesh = new THREE.Mesh(bodyGeo, bodyMaterial);
-        bodyMesh.position.y = 0.22;
-        bodyMesh.castShadow = true;
-        lamp.add(bodyMesh);
-
-        const bodyLightGeo = createRoundedBoxGeometry(0.68, 0.12, 0.04, 0.04, 3);
-        const bodyLight = new THREE.Mesh(bodyLightGeo, accentIndicatorMat);
-        bodyLight.position.set(0, 0.26, 0.6);
-        lamp.add(bodyLight);
-
-        // =========================================================
-        // 3. МЕХАНИЧЕСКИЙ ШАРНИР ШЕИ
-        // =========================================================
-        const neckGroup = new THREE.Group();
-        neckGroup.position.set(0, 0.82, 0);
-        lamp.add(neckGroup);
-
-        const collarGeo = new THREE.CylinderGeometry(0.26, 0.32, 0.12, 28);
-        const collar = new THREE.Mesh(collarGeo, titaniumMaterial);
-        neckGroup.add(collar);
-
-        const neckBallGeo = new THREE.SphereGeometry(0.22, 24, 20);
-        const neckBall = new THREE.Mesh(neckBallGeo, titaniumMaterial);
-        neckBall.position.y = 0.16;
-        neckGroup.add(neckBall);
-
-        // =========================================================
-        // 4. ГОЛОВА СВЕТИЛЬНИКА
-        // =========================================================
-        const headPivot = new THREE.Group();
-        headPivot.position.set(0, 0.32, 0);
-        neckGroup.add(headPivot);
-
-        const headGeo = createRoundedBoxGeometry(1.3, 0.94, 0.96, 0.14, 5);
-        const headMesh = new THREE.Mesh(headGeo, bodyMaterial);
-        headMesh.position.set(0, 0.44, 0);
-        headMesh.castShadow = true;
-        headPivot.add(headMesh);
-
-        const facePlateGeo = createRoundedBoxGeometry(1.04, 0.7, 0.08, 0.09, 4);
-        const facePlate = new THREE.Mesh(facePlateGeo, facePlateMaterial);
-        facePlate.position.set(0, 0.44, 0.48);
-        headPivot.add(facePlate);
-
-        // Глаза-линзы
-        const eyeGeo = new THREE.SphereGeometry(0.125, 32, 24);
-        const eyeLeft = new THREE.Mesh(eyeGeo, eyeMaterial);
-        eyeLeft.position.set(-0.22, 0.47, 0.52);
-        eyeLeft.scale.set(1, 1.15, 0.55);
-        headPivot.add(eyeLeft);
-
-        const eyeRight = new THREE.Mesh(eyeGeo, eyeMaterial);
-        eyeRight.position.set(0.22, 0.47, 0.52);
-        eyeRight.scale.set(1, 1.15, 0.55);
-        headPivot.add(eyeRight);
-
-        // Боковые разъемы на висках
-        const earRingGeo = new THREE.TorusGeometry(0.15, 0.02, 16, 32);
-        const earLeft = new THREE.Mesh(earRingGeo, titaniumMaterial);
-        earLeft.position.set(-0.66, 0.44, 0);
-        earLeft.rotation.y = Math.PI / 2;
-        headPivot.add(earLeft);
-
-        const earRight = new THREE.Mesh(earRingGeo, titaniumMaterial);
-        earRight.position.set(0.66, 0.44, 0);
-        earRight.rotation.y = Math.PI / 2;
-        headPivot.add(earRight);
-
-        // =========================================================
-        // 5. НЕЙТРАЛЬНЫЙ СТУДИЙНЫЙ СВЕТ
-        // =========================================================
-        const ambientLight = new THREE.AmbientLight(0xffffff, 2.2);
-        scene.add(ambientLight);
-
-        const frontKey = new THREE.DirectionalLight(0xffffff, 3.8);
-        frontKey.position.set(3, 4, 6);
-        scene.add(frontKey);
-
-        const fillCool = new THREE.DirectionalLight(0xcfd8dc, 2.2);
-        fillCool.position.set(-4, 2.5, 4);
-        scene.add(fillCool);
-
-        const topRim = new THREE.DirectionalLight(0xffffff, 3.2);
-        topRim.position.set(0, 6, 1.5);
-        scene.add(topRim);
-
-        const backRim = new THREE.DirectionalLight(0x94a3b8, 2.0);
-        backRim.position.set(0, 2, -4);
-        scene.add(backRim);
-
-        // =========================================================
-        // 6. СЛЕЖЕНИЕ ЗА КУРСОРОМ И АНИМАЦИЯ
-        // =========================================================
-        const targetHead = { x: -0.12, y: 0.22, z: 0.08 };
-
-        const handleMouseMove = (e: MouseEvent) => {
-            const rect = currentMount.getBoundingClientRect();
-            const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-            const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-
-            targetHead.y = THREE.MathUtils.clamp(nx * 0.65, -0.6, 0.6);
-            targetHead.x = THREE.MathUtils.clamp(-ny * 0.45 - 0.1, -0.35, 0.3);
-            targetHead.z = THREE.MathUtils.clamp(-nx * 0.18 + 0.06, -0.12, 0.18);
-        };
-
-        window.addEventListener("mousemove", handleMouseMove);
-
-        let animationFrameId: number;
-        const clock = new THREE.Clock();
-
-        const animate = () => {
-            animationFrameId = requestAnimationFrame(animate);
-            const time = clock.getElapsedTime();
-
-            headPivot.rotation.y += (targetHead.y - headPivot.rotation.y) * 0.08;
-            headPivot.rotation.x += (targetHead.x - headPivot.rotation.x) * 0.08;
-            headPivot.rotation.z += (targetHead.z - headPivot.rotation.z) * 0.08;
-
-            lamp.position.y = -0.4 + Math.sin(time * 1.6) * 0.018;
-
-            const blink = time % 4.8;
-            if (blink > 4.65) {
-                eyeLeft.scale.y = 0.06;
-                eyeRight.scale.y = 0.06;
-            } else {
-                eyeLeft.scale.y = 1.15;
-                eyeRight.scale.y = 1.15;
-            }
-
-            renderer.render(scene, camera);
-        };
-        animate();
-
-        const handleResize = () => {
-            if (!currentMount) return;
-            const w = currentMount.clientWidth;
-            const h = currentMount.clientHeight;
-            if (w === 0 || h === 0) return;
-            camera.aspect = w / h;
-            camera.updateProjectionMatrix();
-            renderer.setSize(w, h, false);
-        };
-
-        const ro = new ResizeObserver(() => handleResize());
-        ro.observe(currentMount);
-        handleResize();
-
-        return () => {
-            window.removeEventListener("mousemove", handleMouseMove);
-            ro.disconnect();
-            cancelAnimationFrame(animationFrameId);
-            if (currentMount.contains(renderer.domElement)) {
-                currentMount.removeChild(renderer.domElement);
-            }
-            renderer.dispose();
-            basePlateGeo.dispose();
-            ringGeo.dispose();
-            baseConeGeo.dispose();
-            bodyGeo.dispose();
-            bodyLightGeo.dispose();
-            collarGeo.dispose();
-            neckBallGeo.dispose();
-            headGeo.dispose();
-            facePlateGeo.dispose();
-            eyeGeo.dispose();
-            earRingGeo.dispose();
-        };
-    }, []);
+    const [visualRef, inView] = useInView<HTMLDivElement>(0.4);
+    const Icon = d.icon;
+    const Mockup = d.CardMockup;
 
     return (
-        <div
-            ref={mountRef}
-            className="w-full h-full flex items-center justify-center relative  cursor-grab active:cursor-grabbing overflow-visible"
-        />
-    );
-}
+        <article className="group flex h-full flex-col rounded-[28px] border border-neutral-200/80 bg-white p-2 transition-all duration-500 hover:border-neutral-300 hover:shadow-[0_30px_60px_-25px_rgba(0,0,0,0.25)]">
+            {/* Настоящая 3D-сцена: её можно крутить (не ссылка) */}
+            <div ref={visualRef} className="relative h-[340px] overflow-hidden rounded-[22px] bg-neutral-950">
+                <div aria-hidden className="absolute inset-0" style={gridLines("center")} />
+                <div
+                    aria-hidden
+                    className={`absolute left-1/2 top-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 blur-[90px] transition-opacity duration-700 group-hover:opacity-100 ${d.glow}`}
+                />
 
-// =========================================================================
-// ДАННЫЕ РЕАЛЬНЫХ КЕЙСОВ
-// =========================================================================
-interface ThreeCaseItem {
-    id: string;
-    directionNum: string;
-    directionTitle: string;
-    caseTitle: string;
-    client: string;
-    badge: string;
-    description: string;
-    metrics: { label: string; value: string }[];
-    deliverables: string[];
-    techStack: string[];
-    imageUrl: string;
-}
+                <Mockup active={inView} />
 
-const THREE_CASES: ThreeCaseItem[] = [
-    {
-        id: "case-arch",
-        directionNum: "01",
-        directionTitle: "Architectural 3D",
-        caseTitle: "Жилой комплекс «Baytik Hills Residence»",
-        client: "Девелоперская группа",
-        badge: "Архитектурный рендеринг & Видеооблёт",
-        description:
-            "Создание полного пакета визуализации жилого комплекса по чертежам DWG: дневной и закатный свет, ландшафтный дизайн, подземный паркинг и 60-секундный 4K-видеоролик для отдела продаж.",
-        metrics: [
-            { label: "Разрешение", value: "4K UHD" },
-            { label: "Срок проекта", value: "12 дней" },
-            { label: "Бронь на старте", value: "+42%" },
-        ],
-        deliverables: [
-            "16 ракурсов экстерьера с дневным и ночным светом",
-            "Интерьер лобби и видовых пентхаусов 1:1 по чертежам",
-            "Синематик-видеоролик с плавными облётами камеры",
-        ],
-        techStack: ["3ds Max", "Corona Renderer", "AutoCAD", "Photoshop"],
-        imageUrl:
-            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-    },
-    {
-        id: "case-web3d",
-        directionNum: "02",
-        directionTitle: "Web 3D Design",
-        caseTitle: "3D-конфигуратор аудиосистемы «Aura Horizon»",
-        client: "Hi-Fi Audio Brand",
-        badge: "Интерактивный WebGL прямо на сайте",
-        description:
-            "Разработка веб-конфигуратора колонок и наушников: свободное вращение на 360°, смена отделки (орех, полированный алюминий, матовый графит) и интерактивная взрыв-схема компонентов.",
-        metrics: [
-            { label: "Вес GLB модели", value: "1.9 MB" },
-            { label: "Частота кадров", value: "60 FPS" },
-            { label: "Глубина сессии", value: "3.4x" },
-        ],
-        deliverables: [
-            "Плавная 3D-сцена на Three.js с поддержкой тач-жестов",
-            "Оптимизация полигонов сжатием Google Draco",
-            "Прямая связь со страницей оформления заказа",
-        ],
-        techStack: ["Three.js", "React / Next.js", "Blender", "Draco GLTF"],
-        imageUrl:
-            "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1200&q=80",
-    },
-    {
-        id: "case-product",
-        directionNum: "03",
-        directionTitle: "3D Product Visualization",
-        caseTitle: "Хронограф «Apex Chrono Titanium»",
-        client: "Премиальный часовой бренд",
-        badge: "Студийный PBR-рендеринг для каталога",
-        description:
-            "Рекламная визуализация титанового корпуса без затрат на студию: макро-съемка сапфирового стекла, чистые кадры на прозрачном фоне (Alpha) и наглядный послойный разбор часового механизма.",
-        metrics: [
-            { label: "Разрешение", value: "8000×6000" },
-            { label: "Готовых кадров", value: "24 ракурса" },
-            { label: "Экономия на фото", value: "~60%" },
-        ],
-        deliverables: [
-            "Кадры на прозрачном фоне (PNG) под любую верстку",
-            "Послойная взрыв-схема механизма (Exploded View)",
-            "Исходные файлы сцены (.blend) и 4K PBR-карты",
-        ],
-        techStack: ["Blender 4.2", "Cycles", "Substance Painter", "PBR 4K"],
-        imageUrl:
-            "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80",
-    },
-];
-
-export default function ThreeDesignPage() {
-    const tr = useTr();
-    return (
-        <main className="max-w-[1544px] mx-auto px-6 sm:px-10 pt-28 pb-32 space-y-28 bg-white text-content font-sans ">
-
-            {/* Навигация */}
-            <div className="flex items-center justify-between border-b border-line/80 pb-6">
-                <Link
-                    href="/#solutions"
-                    className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-content-muted hover:text-content transition-colors group"
-                >
-                    <ArrowLeft size={13} className="group-hover:-translate-x-1 transition-transform" />
-                    <span>{tr("Solutions // 03")}</span>
-                </Link>
-
-                <div className="flex items-center gap-2 font-mono text-[11px] text-content-muted uppercase tracking-wider">
-                    <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                    <span>{tr("ARCHVIZ • WEB 3D • PRODUCT VISUALS")}</span>
+                <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between p-4">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white backdrop-blur">
+                        <Icon size={16} aria-hidden="true" />
+                    </span>
+                    <span className="font-mono text-[11px] font-semibold tabular-nums tracking-widest text-neutral-500">{d.num}</span>
                 </div>
             </div>
 
-            {/* ========================================================= */}
-            {/* 1-Й ЭКРАН: Главный блок (Хиро) с роботом-светильником    */}
-            {/* ========================================================= */}
-            <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pt-2">
+            {/* Текст — ссылка на страницу услуги */}
+            <Link
+                href={`${THREE_BASE}/${d.slug}`}
+                className="flex flex-1 flex-col rounded-[22px] p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/70 focus-visible:ring-offset-2 sm:p-7"
+            >
+                <h3 className="text-[26px] font-semibold leading-[1.1] tracking-[-0.035em] text-neutral-950 sm:text-[30px]">{tr(d.title)}</h3>
 
-                {/* Левая колонка */}
-                <div className="lg:col-span-6 space-y-6">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-muted border border-line text-neutral-700 font-mono text-[11.5px] uppercase tracking-wider">
-                        <span>{tr("3D DIGITAL STUDIO")}</span>
-                        <span>•</span>
-                        <span className="font-bold text-content">BLENDER, THREE.JS & CORONA</span>
-                    </div>
+                <p className="mt-3 max-w-[52ch] text-[16px] leading-relaxed text-neutral-600 sm:text-[17px]">{tr(d.description)}</p>
 
-                    <h1 className="text-4xl sm:text-6xl font-black uppercase tracking-tight text-content leading-[1.02]">
-                        {tr("3D визуализация и Web 3D.")}
-                    </h1>
-
-                    <p className="text-content-secondary text-[16.8px] sm:text-[18.9px] leading-relaxed font-normal">
-                        {tr("Создаем убедительный 3D-контент по трем ключевым направлениям: архитектурные рендеры зданий и интерьеров, интерактивные трехмерные модели для браузера и студийную визуализацию предметов без затрат на физическую съемку.")}
-                    </p>
-
-                    <div className="flex flex-wrap gap-4 pt-2 font-mono text-[12.6px] text-content-secondary">
-                        <div className="px-3.5 py-1.5 rounded-xl bg-neutral-50 border border-line">
-                            {tr("КАЧЕСТВО:")} <span className="font-bold text-sky-600">4K Ultra-HD & 60 FPS</span>
-                        </div>
-                        <div className="px-3.5 py-1.5 rounded-xl bg-neutral-50 border border-line">
-                            {tr("ДОГОВОР:")} <span className="font-bold text-content">{tr("FIXED PRICE")}</span>
-                        </div>
-                    </div>
-
-                    <div className="pt-2">
-                        <Link
-                            href="/contacts"
-                            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-ink hover:bg-ink-strong text-white font-mono text-[12.6px] uppercase tracking-wider font-bold transition-all shadow-md active:scale-95"
-                        >
-                            <span>{tr("Обсудить 3D-проект")}</span>
-                            <ArrowUpRight size={15} />
-                        </Link>
-                    </div>
-                </div>
-
-                {/* Правая колонка: чистый 3D робот-светильник без фона и без срезов */}
-                <div className="lg:col-span-6 flex items-center justify-center relative min-h-[480px] sm:min-h-[560px]">
-                    <div className="w-full h-[480px] sm:h-[560px] relative">
-                        <RobotLampCanvas />
-                    </div>
-                </div>
-
-            </section>
-
-            {/* ========================================================= */}
-            {/* 2-Й ЭКРАН: 02 / НАШИ 3 НАПРАВЛЕНИЯ                        */}
-            {/* ========================================================= */}
-            <ThreeDirectionsSection />
-
-            {/* ========================================================= */}
-            {/* СЕКЦИЯ: РЕАЛЬНЫЕ КЕЙСЫ ПО 3 НАПРАВЛЕНИЯМ                  */}
-            {/* ========================================================= */}
-            <section className="space-y-12 pt-6">
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-line/80 pb-6">
-                    <div className="space-y-3 max-w-2xl">
-                        <div className="font-mono text-xs uppercase tracking-widest text-content-subtle font-semibold">
-                            {tr("РЕАЛЬНЫЕ РЕЗУЛЬТАТЫ")}
-                        </div>
-                        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-content leading-[1.15]">
-                            {tr("Кейсы по каждому направлению")}
-                        </h2>
-                        <p className="text-content-muted text-sm sm:text-base leading-relaxed">
-                            {tr("Показываем, как архитектурные рендеры, WebGL-конфигураторы и предметная визуализация решают бизнес-задачи наших клиентов.")}
-                        </p>
-                    </div>
-
-                    <div className="font-mono text-xs text-content-muted bg-neutral-50 border border-line px-4 py-2 rounded-xl shrink-0">
-                        {tr("STATUS:")} <span className="text-accent font-bold">{tr("100% PRODUCTION READY")}</span>
-                    </div>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    {THREE_CASES.map((item) => (
-                        <div
-                            key={item.id}
-                            className="rounded-panel bg-neutral-50/70 border border-line/90 overflow-hidden flex flex-col justify-between hover:border-line-strong transition-all duration-300 shadow-sm group hover:shadow-md"
-                        >
-                            <div className="space-y-5">
-                                <div className="relative w-full h-56 sm:h-64 overflow-hidden bg-neutral-900 border-b border-line/80">
-                                    <Image
-                                        src={item.imageUrl}
-                                        alt={tr(item.caseTitle)}
-                                        fill
-                                        unoptimized
-                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                                        sizes="(max-width: 1024px) 100vw, 33vw"
-                                    />
-                                    <div className="absolute top-4 left-4 flex items-center gap-2">
-                                        <span className="font-mono text-[10.5px] uppercase tracking-wider px-2.5 py-1 rounded-lg bg-ink/80 text-white font-bold backdrop-blur-xs">
-                                            {tr(item.directionTitle)}
-                                        </span>
-                                    </div>
-                                    <div className="absolute bottom-3 right-4 font-mono text-[10px] text-white/90 bg-ink/70 px-2 py-0.5 rounded backdrop-blur-xs">
-                                        {tr(item.badge)}
-                                    </div>
+                <div className="mt-auto pt-6">
+                    <div className="flex items-center justify-between gap-4 border-t border-neutral-200/80 pt-5">
+                        <dl className="flex flex-wrap gap-x-8 gap-y-3">
+                            {[
+                                { label: "Стоимость", value: d.price },
+                                { label: "Срок", value: d.term },
+                            ].map((f) => (
+                                <div key={f.label}>
+                                    <dt className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-400">{tr(f.label)}</dt>
+                                    <dd className="mt-1 whitespace-nowrap text-[17px] font-semibold tracking-tight text-neutral-950 sm:text-[19px]">{tr(f.value)}</dd>
                                 </div>
+                            ))}
+                        </dl>
+                        <span
+                            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 transition-all duration-500 ${EASE} group-hover:rotate-45 group-hover:border-neutral-950 group-hover:bg-neutral-950 group-hover:text-white`}
+                        >
+                            <ArrowUpRight size={18} aria-hidden="true" />
+                        </span>
+                    </div>
+                </div>
+            </Link>
+        </article>
+    );
+}
 
-                                <div className="p-6 sm:p-7 pt-1 space-y-4">
-                                    <div>
-                                        <span className="text-xs font-mono text-content-subtle uppercase tracking-wider font-semibold">
-                                            {tr(item.client)}
+function ServiceCards() {
+    return (
+        <div className="grid grid-cols-1 items-stretch gap-5 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {THREE_SERVICES.map((d, i) => (
+                <Reveal key={d.slug} delay={i * 100} className={`h-full ${i === 2 ? "md:col-span-2 xl:col-span-1" : ""}`}>
+                    <ServiceCard d={d} />
+                </Reveal>
+            ))}
+        </div>
+    );
+}
+
+// ============================================================
+// 02 — ЧТО ВХОДИТ В РАБОТУ
+// ============================================================
+function IncludesSection() {
+    const tr = useTr();
+
+    return (
+        <ul className="border-b border-neutral-200">
+            {THREE_SERVICES.map((d) => {
+                const Icon = d.icon;
+                return (
+                    <li key={d.slug}>
+                        <Reveal>
+                            <div className="grid gap-8 border-t border-neutral-200 py-10 sm:py-14 lg:grid-cols-12 lg:gap-12">
+                                {/* Слева: услуга */}
+                                <div className="lg:col-span-4">
+                                    <div className="flex items-center gap-3">
+                                        <span className="font-mono text-[12px] font-semibold tabular-nums text-neutral-400">{d.num}</span>
+                                        <span className="h-px w-8 bg-neutral-300" />
+                                        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-neutral-950 text-white">
+                                            <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
                                         </span>
-                                        <h3 className="text-xl font-bold tracking-tight text-content mt-1 leading-snug">
-                                            {tr(item.caseTitle)}
-                                        </h3>
                                     </div>
-
-                                    <p className="text-content-secondary text-sm leading-relaxed">
-                                        {tr(item.description)}
-                                    </p>
-
-                                    <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-white border border-line/80 text-center font-mono">
-                                        {item.metrics.map((m, idx) => (
-                                            <div key={idx} className="space-y-0.5">
-                                                <div className="text-[13px] font-bold text-content">
-                                                    {tr(m.value)}
-                                                </div>
-                                                <div className="text-[9px] text-content-subtle uppercase leading-tight">
-                                                    {tr(m.label)}
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-
-                                    <div className="space-y-2 pt-2">
-                                        <span className="font-mono text-[11px] text-content-subtle uppercase tracking-wider font-semibold block">
-                                            {tr("Результат:")}
+                                    <h3 className="mt-6 text-[28px] font-semibold leading-[1.08] tracking-[-0.04em] text-neutral-950 sm:text-[36px]">{tr(d.title)}</h3>
+                                    <div className="mt-4 flex flex-wrap gap-2">
+                                        <span className="inline-flex rounded-full bg-neutral-100 px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                                            {tr(d.format)}
                                         </span>
-                                        <ul className="space-y-1.5 text-xs text-content-secondary">
-                                            {item.deliverables.map((del, dIdx) => (
-                                                <li key={dIdx} className="flex items-start gap-2">
-                                                    <CheckCircle2
-                                                        size={14}
-                                                        className="text-accent mt-0.5 shrink-0"
-                                                    />
-                                                    <span className="leading-tight">{tr(del)}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
+                                        <span className="inline-flex rounded-full bg-[#E7F8EE] px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#058447]">
+                                            {tr(d.price)}
+                                        </span>
                                     </div>
-                                </div>
-                            </div>
-
-                            <div className="p-6 sm:p-7 pt-0 border-t border-line/60 mt-4 space-y-4">
-                                <div className="flex flex-wrap gap-1.5 pt-3">
-                                    {item.techStack.map((tech, tIdx) => (
-                                        <span
-                                            key={tIdx}
-                                            className="font-mono text-[10px] px-2 py-0.5 rounded bg-white border border-line text-content-secondary"
+                                    <div className="mt-6">
+                                        <Link
+                                            href={`${THREE_BASE}/${d.slug}`}
+                                            className="group/more inline-flex items-center gap-2 rounded-full text-[15px] font-semibold text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/70 focus-visible:ring-offset-2"
                                         >
-                                            {tr(tech)}
-                                        </span>
-                                    ))}
+                                            <span className="border-b border-neutral-300 pb-0.5 transition-colors duration-300 group-hover/more:border-neutral-950">
+                                                {tr("Подробнее об услуге")}
+                                            </span>
+                                            <ArrowUpRight
+                                                size={16}
+                                                className={`transition-transform duration-500 ${EASE} group-hover/more:-translate-y-0.5 group-hover/more:translate-x-0.5`}
+                                                aria-hidden="true"
+                                            />
+                                        </Link>
+                                    </div>
                                 </div>
 
-                                <Link
-                                    href="/contacts"
-                                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-neutral-900 hover:bg-ink-strong text-white font-mono text-xs font-semibold uppercase tracking-wider transition-all active:scale-[0.98]"
-                                >
-                                    <span>{tr("Заказать такой же")}</span>
-                                    <ArrowUpRight size={14} />
-                                </Link>
+                                {/* Справа: что входит */}
+                                <ul className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:col-span-8 lg:pt-2">
+                                    {d.includes.map((item) => (
+                                        <li key={item} className="flex items-start gap-3 text-[16px] leading-snug text-neutral-700 sm:text-[18px]">
+                                            <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#E7F8EE] text-[#058447]">
+                                                <Check size={13} strokeWidth={3} aria-hidden="true" />
+                                            </span>
+                                            {tr(item)}
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
+                        </Reveal>
+                    </li>
+                );
+            })}
+        </ul>
+    );
+}
+
+// ============================================================
+// 03 — ПОЧЕМУ 3D: карточки
+// ============================================================
+interface ExtraBlock {
+    icon: React.ElementType;
+    title: string;
+    text: string;
+    Visual: React.ComponentType<VisualProps>;
+    span: string;
+    dark: boolean;
+}
+
+const EXTRA_BLOCKS: ExtraBlock[] = [
+    {
+        icon: Rotate3d,
+        title: "Интерактив прямо в браузере",
+        text: "Посетитель сам вращает модель, рассматривает детали и меняет цвета — без приложений и плагинов. Попробуйте покрутить куб.",
+        Visual: DragCube,
+        span: "lg:col-span-12",
+        dark: true,
+    },
+    {
+        icon: Sparkles,
+        title: "Фотореализм без съёмки",
+        text: "Изображения, которые сложно отличить от фото, — без студии и образца товара.",
+        Visual: ModelToRenderVisual,
+        span: "lg:col-span-6",
+        dark: false,
+    },
+    {
+        icon: Download,
+        title: "Готовые форматы",
+        text: "Изображения, видео и 3D-модели для сайта, маркетплейсов и рекламы.",
+        Visual: FormatsVisual,
+        span: "lg:col-span-6",
+        dark: false,
+    },
+];
+
+function ExtraCard({ item }: { item: ExtraBlock }) {
+    const tr = useTr();
+    const [visualRef, inView] = useInView<HTMLDivElement>(0.4);
+    const { icon: Icon, title, text, Visual, dark } = item;
+
+    // Тёмная широкая карточка: текст слева, визуал справа
+    if (dark) {
+        return (
+            <article className="relative h-full overflow-hidden rounded-[28px] bg-neutral-950 p-2 text-white">
+                <div className="grid items-stretch gap-2 lg:grid-cols-12">
+                    <div className="flex flex-col justify-between gap-10 p-5 sm:p-8 lg:col-span-5">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-emerald-400">
+                            <Icon size={19} strokeWidth={2} aria-hidden="true" />
+                        </span>
+                        <div className="space-y-3">
+                            <h3 className="text-[28px] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-[36px]">{tr(title)}</h3>
+                            <p className="max-w-md text-[16px] leading-relaxed text-neutral-400 sm:text-[17px]">{tr(text)}</p>
                         </div>
-                    ))}
+                    </div>
+                    <div
+                        ref={visualRef}
+                        className="relative flex min-h-[300px] items-center justify-center overflow-hidden rounded-[22px] border border-white/10 bg-white/[0.03] px-4 py-10 sm:min-h-[340px] lg:col-span-7"
+                    >
+                        <div aria-hidden className="absolute inset-0" style={gridLines("50% 50%")} />
+                        <div aria-hidden className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/25 blur-[100px]" />
+                        <div aria-hidden="true" className="relative flex w-full justify-center">
+                            <Visual active={inView} />
+                        </div>
+                    </div>
                 </div>
+            </article>
+        );
+    }
+
+    // Светлая карточка: визуал сверху, текст снизу
+    return (
+        <article className="group flex h-full flex-col rounded-[28px] border border-neutral-200/80 bg-neutral-50/70 p-2 transition-colors duration-300 hover:border-neutral-300">
+            <div ref={visualRef} className="relative flex h-[270px] items-center justify-center overflow-hidden rounded-[22px] border border-neutral-200/70 bg-white sm:h-[300px]">
+                <div aria-hidden className="absolute inset-0" style={DOT_PATTERN} />
+                <div aria-hidden="true" className="relative">
+                    <Visual active={inView} />
+                </div>
+            </div>
+            <div className="flex flex-1 items-end justify-between gap-6 p-5 sm:p-7">
+                <div className="max-w-md space-y-1.5">
+                    <h3 className="text-2xl font-semibold tracking-[-0.03em] text-neutral-950 sm:text-[28px]">{tr(title)}</h3>
+                    <p className="text-[15px] leading-relaxed text-neutral-500 sm:text-base">{tr(text)}</p>
+                </div>
+                <span
+                    className={`hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-emerald-600 transition-transform duration-500 ${EASE} group-hover:-rotate-12 sm:flex`}
+                >
+                    <Icon size={19} strokeWidth={2} aria-hidden="true" />
+                </span>
+            </div>
+        </article>
+    );
+}
+
+function ExtraBlocks() {
+    return (
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12">
+            {EXTRA_BLOCKS.map((item, i) => (
+                <Reveal key={item.title} delay={i === 2 ? 100 : 0} className={item.span}>
+                    <ExtraCard item={item} />
+                </Reveal>
+            ))}
+        </div>
+    );
+}
+
+// ============================================================
+// СТРАНИЦА
+// ============================================================
+export default function ThreeInteractivePage() {
+    const tr = useTr();
+
+    return (
+        <main className="mx-auto max-w-[1544px] space-y-28 overflow-x-clip bg-white px-5 pb-32 pt-28 font-sans text-neutral-900 sm:space-y-40 sm:px-10">
+            {/* 01 / НАШИ УСЛУГИ */}
+            <section className="space-y-14 sm:space-y-20">
+                <Reveal>
+                    <SectionHeader num="01" label="Наши услуги" title="3D Interactive" muted="сайты, товары и интерьеры" />
+                </Reveal>
+
+                <ServiceCards />
             </section>
 
-            {/* ========================================================= */}
-            {/* 3-Й ЭКРАН: 03 / ПРЕИМУЩЕСТВА                               */}
-            {/* ========================================================= */}
-            <section className="space-y-10 pt-4">
-                <div className="space-y-3 max-w-3xl">
-                    <div className="font-mono text-xs uppercase tracking-widest text-content-subtle font-semibold">
-                        {tr("03 / ПРЕИМУЩЕСТВА")}
-                    </div>
-                    <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-content leading-[1.12]">
-                        {tr("Что вы получаете")}
-                    </h2>
-                </div>
+            {/* 02 / ЧТО ВХОДИТ В РАБОТУ */}
+            <section className="space-y-14 sm:space-y-16">
+                <Reveal>
+                    <SectionHeader num="02" label="Что входит в работу" title="Понятный объём работ" muted="в каждой услуге" />
+                </Reveal>
+                <IncludesSection />
+            </section>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
-                    <div className="rounded-3xl bg-neutral-50/70 border border-line/80 p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6 hover:border-line-strong transition-all">
-                        <div className="space-y-3 flex-1 min-w-[200px]">
-                            <div className="w-11 h-11 rounded-2xl bg-sky-50 border border-sky-100/80 flex items-center justify-center text-sky-600">
-                                <Sparkles size={22} strokeWidth={2} />
-                            </div>
-                            <h3 className="text-xl font-bold tracking-tight text-content">
-                                {tr("Премиальный фотореализм")}
-                            </h3>
-                            <p className="text-content-muted text-[16.2px] leading-relaxed">
-                                {tr("Любые ракурсы, сложные фактуры и идеальная инсоляция без необходимости реальной фотосъемки.")}
+            {/* 03 / ПОЧЕМУ 3D */}
+            <section className="space-y-14 sm:space-y-20">
+                <Reveal>
+                    <SectionHeader num="03" label="Почему 3D" title="Покажите больше," muted="чем на фото" />
+                </Reveal>
+                <ExtraBlocks />
+            </section>
+
+            {/* 04 / ГАРАНТИИ */}
+            <section className="space-y-14 sm:space-y-16">
+                <Reveal>
+                    <SectionHeader num="04" label="Наши гарантии" />
+                </Reveal>
+
+                <div className="border-b border-neutral-200">
+                    <Reveal>
+                        <div className="group grid grid-cols-12 items-start gap-4 border-t border-neutral-200 py-10 sm:gap-6 sm:py-14">
+                            <p className="col-span-12 text-[32px] font-semibold leading-[1.05] tracking-[-0.045em] text-neutral-950 sm:col-span-10 sm:text-5xl lg:text-[64px]">
+                                {tr("Гарантия качества")}{" "}
+                                <span className="text-neutral-300 transition-colors duration-500 group-hover:text-neutral-500">{tr("или 100% возврат средств")}</span>
                             </p>
-                        </div>
-                        <div className="relative w-full sm:w-[300px] h-[152px] flex items-center justify-center gap-3  shrink-0">
-                            <div className="p-3.5 rounded-2xl bg-white border border-line/90 shadow-sm flex flex-col items-center justify-center text-center space-y-1.5 w-[136px] shrink-0 z-10">
-                                <div className="relative w-[60px] h-[60px] rounded-full border-4 border-sky-500 flex items-center justify-center font-extrabold text-[17px] text-sky-600">
-                                    4K
-                                </div>
-                                <span className="text-[10px] font-mono text-neutral-700 leading-tight font-bold">
-                                    {tr("Ultra-HD Stills")}
+                            <div className="col-span-2 hidden justify-end pt-2 sm:flex">
+                                <span
+                                    className={`flex h-14 w-14 items-center justify-center rounded-full border border-neutral-200 text-neutral-950 transition-all duration-500 ${EASE} group-hover:-rotate-12 group-hover:border-neutral-950 group-hover:bg-neutral-950 group-hover:text-white`}
+                                >
+                                    <BadgeCheck size={22} strokeWidth={1.8} aria-hidden="true" />
                                 </span>
                             </div>
-                            <div className="w-[152px] h-[118px] rounded-xl bg-white border border-line/90 shadow-2xs p-2.5 flex flex-col justify-between -ml-3.5">
-                                <div className="flex items-center gap-1 border-b border-neutral-100 pb-1">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-highlight" />
-                                    <span className="w-1.5 h-1.5 rounded-full bg-highlight" />
-                                    <span className="w-1.5 h-1.5 rounded-full bg-highlight" />
-                                </div>
-                                <div className="space-y-1.5 my-auto">
-                                    <div className="text-[10px] font-mono font-bold text-neutral-800">{tr("Raytraced PBR")}</div>
-                                    <div className="h-1.5 w-full bg-sky-100 rounded-full overflow-hidden">
-                                        <div className="h-full bg-sky-500 w-full" />
-                                    </div>
-                                    <span className="text-[8px] font-mono text-content-subtle block">{tr("Alpha Transparency")}</span>
-                                </div>
-                            </div>
                         </div>
-                    </div>
-
-                    <div className="rounded-3xl bg-neutral-50/70 border border-line/80 p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6 hover:border-line-strong transition-all">
-                        <div className="space-y-3 flex-1 min-w-[200px]">
-                            <div className="w-11 h-11 rounded-2xl bg-purple-50 border border-purple-100/80 flex items-center justify-center text-purple-600">
-                                <Eye size={22} strokeWidth={2} />
-                            </div>
-                            <h3 className="text-xl font-bold tracking-tight text-content">
-                                {tr("Интерактивный опыт 360°")}
-                            </h3>
-                            <p className="text-content-muted text-[16.2px] leading-relaxed">
-                                {tr("Возможность покрутить здание или товар прямо в браузере в разы увеличивает глубину просмотра и продажи.")}
-                            </p>
-                        </div>
-                        <div className="relative w-full sm:w-[300px] h-[152px] flex items-center justify-center  shrink-0">
-                            <div className="w-full max-w-[268px] p-3.5 rounded-2xl bg-white border border-line/90 shadow-sm space-y-2">
-                                <div className="flex items-center justify-between text-[11px] font-mono">
-                                    <span className="text-content-muted">{tr("Interaction Rate:")}</span>
-                                    <span className="text-accent font-bold">{tr("+68% Avg")}</span>
-                                </div>
-                                <div className="p-2 rounded-xl bg-neutral-50 border border-line flex items-center justify-between text-[12px] font-bold">
-                                    <span>{tr("Глубина взаимодействия")}</span>
-                                    <span className="font-mono text-content">{tr("3.8x выше")}</span>
-                                </div>
-                                <div className="text-[9px] font-mono text-content-subtle text-center">
-                                    {tr("Мгновенный отклик на смартфонах и ПК")}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="rounded-3xl bg-neutral-50/70 border border-line/80 p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6 hover:border-line-strong transition-all">
-                        <div className="space-y-3 flex-1 min-w-[200px]">
-                            <div className="w-11 h-11 rounded-2xl bg-accent-soft border border-accent-soft/80 flex items-center justify-center text-accent">
-                                <Cpu size={22} strokeWidth={2} />
-                            </div>
-                            <h3 className="text-xl font-bold tracking-tight text-content">
-                                {tr("Оптимизация под веб")}
-                            </h3>
-                            <p className="text-content-muted text-[16.2px] leading-relaxed">
-                                {tr("Сжатие Draco и чистая топология позволяют открывать 3D-модели за 1-2 секунды даже на смартфонах.")}
-                            </p>
-                        </div>
-                        <div className="relative w-full sm:w-[300px] h-[152px] flex items-center justify-center  shrink-0">
-                            <div className="w-full max-w-[268px] p-4 rounded-2xl bg-white border border-line/90 shadow-sm space-y-2.5">
-                                <div className="flex items-center justify-between font-mono text-xs">
-                                    <span className="text-content-muted">{tr("WebGL Frame Rate:")}</span>
-                                    <span className="font-bold text-accent">{tr("60 FPS Locked")}</span>
-                                </div>
-                                <div className="w-full bg-surface-muted h-2 rounded-full overflow-hidden">
-                                    <div className="bg-accent h-full w-[95%]" />
-                                </div>
-                                <div className="flex justify-between text-[10px] font-mono text-content-subtle">
-                                    <span>{tr("Draco: 1.5–2.5 MB")}</span>
-                                    <span>{tr("Draw Calls: Optimized")}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="rounded-3xl bg-neutral-50/70 border border-line/80 p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6 hover:border-line-strong transition-all">
-                        <div className="space-y-3 flex-1 min-w-[200px]">
-                            <div className="w-11 h-11 rounded-2xl bg-surface-muted border border-line flex items-center justify-center text-neutral-800">
-                                <Shapes size={22} strokeWidth={2} />
-                            </div>
-                            <h3 className="text-xl font-bold tracking-tight text-content">
-                                {tr("Все исходники ваши")}
-                            </h3>
-                            <p className="text-content-muted text-[16.2px] leading-relaxed">
-                                {tr("Передаем исходные проекты, настроенные сцены и коммерческие лицензии без скрытых условий.")}
-                            </p>
-                        </div>
-                        <div className="relative w-full sm:w-[300px] h-[152px] flex items-center justify-center  shrink-0">
-                            <div className="w-full max-w-[258px] p-4 rounded-2xl bg-[#111827] text-white shadow-lg space-y-2">
-                                {[
-                                    ".BLEND / .MAX исходники",
-                                    "GLTF 2.0 / GLB веб-форматы",
-                                    "4K PBR текстурные карты",
-                                    "Полные авторские права",
-                                ].map((item, idx) => (
-                                    <div key={idx} className="flex items-center justify-between text-[12.6px]">
-                                        <div className="flex items-center gap-2">
-                                            <div className="w-3.5 h-3.5 rounded-full bg-accent/20 text-accent-bright flex items-center justify-center">
-                                                <Check size={9} strokeWidth={3} />
-                                            </div>
-                                            <span className="text-neutral-300 font-medium">{tr(item)}</span>
-                                        </div>
-                                        {idx === 3 && (
-                                            <span className="px-2 py-0.5 rounded bg-accent/20 text-accent-bright font-bold text-[9.5px]">
-                                                100%
-                                            </span>
-                                        )}
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
+                    </Reveal>
                 </div>
             </section>
 
-            {/* ========================================================= */}
-            {/* 4-Й ЭКРАН: 04 / ПРОЦЕСС — ЭТАПЫ РАБОТЫ                    */}
-            {/* ========================================================= */}
-            <section className="space-y-8 pt-4">
-                <div className="space-y-3 max-w-3xl">
-                    <div className="flex items-center gap-2.5">
-                        <span className="px-2.5 py-0.5 rounded-full bg-surface-muted text-content-secondary font-mono text-xs font-semibold">
-                            04
-                        </span>
-                        <span className="text-base sm:text-lg font-bold text-content tracking-tight">
-                            {tr("Процесс разработки")}
-                        </span>
-                    </div>
-                    <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-content leading-[1.12]">
-                        {tr("От чертежей до рендера и внедрения.")}
-                    </h2>
-                </div>
+            {/* ФИНАЛЬНЫЙ CTA */}
+            <Reveal>
+                <section className="relative overflow-hidden rounded-[32px] bg-neutral-950 px-6 py-10 text-white sm:px-12 sm:py-12">
+                    <div aria-hidden className="absolute inset-0" style={gridLines("top right")} />
 
-                <div className="rounded-panel bg-white border border-line/90 shadow-[0_10px_35px_rgba(0,0,0,0.02)] p-8 sm:p-12 divide-y divide-neutral-100">
-                    <div className="pb-8 space-y-1.5">
-                        <div className="flex items-center gap-3">
-                            <span className="font-mono text-sm text-content-subtle font-semibold">01</span>
-                            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-content">
-                                {tr("Анализ чертежей, планов и референсов")}
-                            </h3>
+                    <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+                        <div className="max-w-3xl space-y-3">
+                            <h2 className="text-[32px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl lg:text-[56px]">{tr("Обсудим ваш 3D-проект")}</h2>
+                            <p className="max-w-md text-[15px] leading-relaxed text-neutral-400 sm:text-base">{tr("Расскажите о задаче — предложим решение и рассчитаем стоимость.")}</p>
                         </div>
-                        <p className="text-content-muted text-[15.4px] sm:text-[16.5px] leading-relaxed pl-7">
-                            {tr("Изучаем архитектурные файлы (DWG, BIM), габариты изделий или референсы товаров и фиксируем требования к детализации.")}
-                        </p>
-                    </div>
 
-                    <div className="py-8 space-y-1.5">
-                        <div className="flex items-center gap-3">
-                            <span className="font-mono text-sm text-content-subtle font-semibold">02</span>
-                            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-content">
-                                {tr("Высокоточное полигональное моделирование")}
-                            </h3>
-                        </div>
-                        <p className="text-content-muted text-[15.4px] sm:text-[16.5px] leading-relaxed pl-7">
-                            {tr("Строим точную геометрию зданий или предметов с правильной топологией без артефактов и самопересечений.")}
-                        </p>
-                    </div>
-
-                    <div className="py-8 space-y-1.5">
-                        <div className="flex items-center gap-3">
-                            <span className="font-mono text-sm text-content-subtle font-semibold">03</span>
-                            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-content">
-                                {tr("PBR-материалы, солнце и студийное освещение")}
-                            </h3>
-                        </div>
-                        <p className="text-content-muted text-[15.4px] sm:text-[16.5px] leading-relaxed pl-7">
-                            {tr("Настраиваем физические карты бетона, стекла, дерева, металла и ткани с физически достоверным светом и тенями.")}
-                        </p>
-                    </div>
-
-                    <div className="py-8 space-y-1.5">
-                        <div className="flex items-center gap-3">
-                            <span className="font-mono text-sm text-content-subtle font-semibold">04</span>
-                            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-content">
-                                {tr("Финальный рендеринг или интеграция в код сайта")}
-                            </h3>
-                        </div>
-                        <p className="text-content-muted text-[15.4px] sm:text-[16.5px] leading-relaxed pl-7">
-                            {tr("Просчитываем Ultra-HD кадры и синематик-видео либо интегрируем 3D-сцену в браузер на Three.js с логикой кастомизатора.")}
-                        </p>
-                    </div>
-
-                    <div className="pt-8 space-y-1.5">
-                        <div className="flex items-center gap-3">
-                            <span className="font-mono text-sm text-accent font-semibold">05</span>
-                            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-content">
-                                {tr("Передача полного пакета файлов")}
-                            </h3>
-                        </div>
-                        <p className="text-content-muted text-[15.4px] sm:text-[16.5px] leading-relaxed pl-7">
-                            {tr("Предоставляем готовые 4K-рендеры, оптимизированные GLTF-модели и оригинальные файлы проектов со всеми текстурами.")}
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            {/* ========================================================= */}
-            {/* 5-Й ЭКРАН: 05 / НАШИ ГАРАНТИИ                            */}
-            {/* ========================================================= */}
-            <section className="space-y-10 pt-4">
-                <div className="flex items-center gap-2.5">
-                    <span className="px-2.5 py-0.5 rounded-full bg-surface-muted text-content-secondary font-mono text-xs font-semibold">
-                        05
-                    </span>
-                    <span className="text-base sm:text-lg font-bold text-content tracking-tight">
-                        {tr("Наши гарантии")}
-                    </span>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 divide-y md:divide-y-0 md:divide-x divide-line/80">
-                    <div className="group pt-6 md:pt-0 md:pr-8 transition-transform duration-300">
-                        <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-black tracking-tight text-content leading-[1.12]">
-                            {tr("100% реализм.")} <br />
-                            <span className="text-content-subtle font-bold group-hover:text-content-secondary transition-colors">
-                                {tr("Доводим геометрию и свет до идеала по брифу.")}
+                        <Link
+                            href="/contacts"
+                            className="group inline-flex w-full shrink-0 items-center justify-between gap-4 rounded-full bg-white py-2 pl-7 pr-2 font-mono text-sm font-bold uppercase tracking-wider text-neutral-950 transition-all duration-300 hover:bg-neutral-100 active:scale-95 sm:w-auto sm:justify-center"
+                        >
+                            <span>{tr("Обсудить 3D-проект")}</span>
+                            <span className={`flex h-11 w-11 items-center justify-center rounded-full bg-neutral-950 text-white transition-transform duration-500 ${EASE} group-hover:rotate-45`}>
+                                <ArrowUpRight size={18} aria-hidden="true" />
                             </span>
-                        </h3>
+                        </Link>
                     </div>
-
-                    <div className="group pt-8 md:pt-0 md:px-8 transition-transform duration-300">
-                        <h3 className="text-2xl sm:text-3xl lg:text-[32px] font-black tracking-tight text-content leading-[1.14]">
-                            {tr("Все исходники")} <br className="hidden lg:inline" />
-                            {tr("остаются у вас.")} <br />
-                            <span className="text-content-subtle font-bold group-hover:text-content-secondary transition-colors">
-                                {tr("Полная коммерческая свобода без роялти.")}
-                            </span>
-                        </h3>
-                    </div>
-
-                    <div className="group pt-8 md:pt-0 md:pl-8 transition-transform duration-300">
-                        <h3 className="text-2xl sm:text-3xl lg:text-[28px] font-black tracking-tight text-content leading-[1.18]">
-                            {tr("Фиксированная цена")} <br className="hidden lg:inline" />
-                            {tr("в договоре —")} <br />
-                            <span className="text-content-subtle font-bold group-hover:text-content-secondary transition-colors">
-                                {tr("стоимость не изменится в ходе работы.")}
-                            </span>
-                        </h3>
-                    </div>
-                </div>
-            </section>
-
-            {/* ========================================================= */}
-            {/* 6-Й ЭКРАН: Финальный CTA                                 */}
-            {/* ========================================================= */}
-            <section className="bg-ink text-white rounded-panel p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl">
-                <div className="space-y-2 text-center lg:text-left">
-                    <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                        {tr("Запустим 3D-проект с гарантией по договору")}
-                    </h2>
-                    <p className="text-content-subtle text-xs sm:text-sm">
-                        {tr("Архитектура, WebGL или предметный рендеринг: фиксируем срок, бюджет и передаем все исходники.")}
-                    </p>
-                </div>
-
-                <Link
-                    href="/contacts"
-                    className="group inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-white hover:bg-surface-muted text-content font-mono text-sm font-bold uppercase tracking-wider transition-all duration-200 shadow-md hover:shadow-lg active:scale-95 shrink-0"
-                >
-                    <span>{tr("Обсудить 3D")}</span>
-                    <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
-            </section>
-
+                </section>
+            </Reveal>
         </main>
     );
 }

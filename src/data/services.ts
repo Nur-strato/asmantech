@@ -63,7 +63,7 @@ export const SERVICES: ServiceItem[] = [
     {
         id: "3d-design",
         indexStr: "03",
-        title: "3D Design",
+        title: "3D Interactive",
         badge: "Ultra Design",
         description:
             "Инновационный 3D-дизайн и реалистичная графика, не имеющие аналогов в Кыргызстане.",
@@ -102,7 +102,7 @@ export const SERVICES: ServiceItem[] = [
     {
         id: "security-audit",
         indexStr: "05",
-        title: "Security & Quality Audit",
+        title: "Audits",
         badge: "Code Audit",
         description:
             "Аудит безопасности и качества кода для выявления критических ошибок и повышения надёжности сайтов и приложений.",

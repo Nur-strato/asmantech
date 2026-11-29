@@ -1,950 +1,1045 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import {
-    ArrowLeft,
     ArrowUpRight,
-    Search,
-    Gauge,
-    FileCode2,
-    TrendingUp,
-    ShieldCheck,
+    BadgeCheck,
     Check,
-    Info,
-    Flame,
-    Globe2,
-    Loader2,
-    Layers,
-    Cpu,
-    Target,
+    FileSearch,
+    Settings2,
+    TrendingUp,
+    Rocket,
+    ArrowUp,
+    Hourglass,
+    Activity,
+    FileText,
 } from "lucide-react";
 import { useTr } from "@/i18n/tr";
 
-// --- КОМПОНЕНТ ДЛЯ 2-ГО ЭКРАНА (МОКАПЫ УСТРОЙСТВ ДЛЯ SEO) ---
-function SeoDevicePairMockup({ type }: { type: "tech" | "content" | "local" }) {
+// ============================================================
+// ДЕКОРАТИВНЫЕ ФОНЫ (как на странице web-dev)
+// ============================================================
+const EASE = "ease-[cubic-bezier(0.16,1,0.3,1)]";
+
+const gridLines = (maskAt: string): React.CSSProperties => ({
+    backgroundImage:
+        "linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px)",
+    backgroundSize: "48px 48px",
+    maskImage: `radial-gradient(ellipse at ${maskAt}, black 10%, transparent 70%)`,
+    WebkitMaskImage: `radial-gradient(ellipse at ${maskAt}, black 10%, transparent 70%)`,
+});
+
+const prefersReducedMotion = () =>
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ============================================================
+// ХУКИ
+// ============================================================
+
+// Срабатывает один раз, когда элемент появился в зоне видимости
+function useInView<T extends Element>(threshold = 0.35) {
+    const ref = useRef<T>(null);
+    const [inView, setInView] = useState(false);
+    useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        const io = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setInView(true);
+                    io.disconnect();
+                }
+            },
+            { threshold }
+        );
+        io.observe(el);
+        return () => io.disconnect();
+    }, [threshold]);
+    return [ref, inView] as const;
+}
+
+// Плавный счётчик от 0 до target
+function useCountUp(target: number, run: boolean, duration = 1500) {
+    const [value, setValue] = useState(0);
+    useEffect(() => {
+        if (!run) return;
+        if (prefersReducedMotion()) {
+            setValue(target);
+            return;
+        }
+        let raf = 0;
+        const start = performance.now();
+        const tick = (now: number) => {
+            const p = Math.min(1, (now - start) / duration);
+            setValue(Math.round(target * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+        return () => cancelAnimationFrame(raf);
+    }, [run, target, duration]);
+    return value;
+}
+
+// ============================================================
+// АНИМАЦИЯ ПОЯВЛЕНИЯ ПРИ СКРОЛЛЕ
+// ============================================================
+function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
+    const [ref, shown] = useInView<HTMLDivElement>(0.12);
+    return (
+        <div
+            ref={ref}
+            style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
+            className={`transition-[opacity,transform] duration-1000 ${EASE} motion-reduce:transition-none ${
+                shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 motion-reduce:opacity-100 motion-reduce:translate-y-0"
+            } ${className}`}
+        >
+            {children}
+        </div>
+    );
+}
+
+// ============================================================
+// ОКНО БРАУЗЕРА ДЛЯ МОКАПОВ
+// ============================================================
+function BrowserFrame({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+    return (
+        <div className="w-full overflow-hidden rounded-t-[14px] border-2 border-b-0 border-[#2A2A2A] bg-[#1A1A1A] shadow-2xl">
+            <div className="flex items-center gap-1.5 px-3 py-2">
+                <span className="h-2 w-2 rounded-full bg-white/15" />
+                <span className="h-2 w-2 rounded-full bg-white/15" />
+                <span className="h-2 w-2 rounded-full bg-white/15" />
+                <span className="ml-2 flex-1 truncate rounded-md bg-white/[0.06] px-2 py-0.5 font-mono text-[8.5px] text-neutral-400">
+                    yoursite.com
+                </span>
+            </div>
+            <div className={dark ? "bg-[#0A0D14] text-white" : "bg-white text-neutral-900"}>{children}</div>
+        </div>
+    );
+}
+
+// ============================================================
+// МОКАПЫ НАПРАВЛЕНИЙ (оживают при появлении на экране)
+// ============================================================
+type MockupProps = { active: boolean };
+
+// 01 — SEO-АУДИТ: оценка сайта и найденные проблемы
+function AuditMockup({ active }: MockupProps) {
     const tr = useTr();
-    if (type === "tech") {
-        return (
-            <div className="relative w-full h-[220px] sm:h-[240px] flex items-end justify-center  pt-2">
-                <div className="relative w-[78%] sm:w-[74%] aspect-[16/10] mr-[14%] flex flex-col items-center">
-                    <div className="w-full h-full bg-[#1A1A1A] rounded-t-[14px] p-1.5 sm:p-2 border-[2px] border-[#2A2A2A] shadow-xl flex flex-col overflow-hidden">
-                        <div className="w-1.5 h-1.5 rounded-full bg-neutral-800 mx-auto mb-1 shrink-0" />
-                        <div className="flex-1 rounded-md bg-ink-strong p-3 text-white overflow-hidden flex flex-col justify-between border border-neutral-800">
-                            <div className="flex items-center justify-between border-b border-neutral-800 pb-1.5 text-[8px] sm:text-[9px] font-mono text-content-subtle">
-                                <span className="font-bold text-accent-bright">{tr("PAGESPEED CORE")}</span>
-                                <span className="text-accent-bright">{tr("PERFORMANCE 100%")}</span>
-                            </div>
-                            <div className="grid grid-cols-12 gap-2 items-center my-auto">
-                                <div className="col-span-7 space-y-1">
-                                    <span className="text-[7px] font-mono text-blue-400 uppercase tracking-wider">
-                                        {tr("VITALS PASSED")}
-                                    </span>
-                                    <h4 className="font-bold text-[10px] sm:text-xs text-white leading-tight">
-                                        {tr("LCP: 0.8s • CLS: 0.00")}
-                                    </h4>
-                                    <p className="text-[7px] sm:text-[8px] text-content-subtle line-clamp-2">
-                                        {tr("Критический CSS внедрен, бандлы минифицированы, чистый SSR.")}
-                                    </p>
-                                </div>
-                                <div className="col-span-5 h-14 sm:h-16 rounded bg-neutral-900 border border-neutral-800 flex flex-col items-center justify-center">
-                                    <span className="text-accent-bright font-mono font-black text-sm sm:text-base">100</span>
-                                    <span className="text-[6px] font-mono text-content-subtle">{tr("MOBILE AUDIT")}</span>
-                                </div>
-                            </div>
-                            <div className="text-[6px] text-content-muted font-mono">{tr("01 // CORE WEB VITALS")}</div>
-                        </div>
-                    </div>
-                    <div className="w-[108%] h-2 bg-gradient-to-b from-[#D1D5DB] via-[#9CA3AF] to-[#6B7280] rounded-b-md shadow-md flex justify-center">
-                        <div className="w-12 h-1 bg-[#4B5563] rounded-b-sm" />
-                    </div>
-                </div>
-
-                <div className="absolute right-2 sm:right-4 bottom-0 w-[82px] sm:w-[94px] aspect-[9/19] bg-[#161616] rounded-3xl p-1 border-[2px] border-[#383838] shadow-[0_20px_40px_rgba(0,0,0,0.35)] z-20 flex flex-col">
-                    <div className="w-5 h-1.5 bg-black rounded-full mx-auto my-0.5 shrink-0" />
-                    <div className="flex-1 rounded-2xl bg-ink-strong p-2 text-white overflow-hidden flex flex-col justify-between border border-neutral-800">
-                        <div className="text-[6px] font-mono text-accent-bright flex justify-between">
-                            <span>{tr("CWV")}</span>
-                            <span>{tr("PASS")}</span>
-                        </div>
-                        <div className="space-y-1 my-auto text-center">
-                            <div className="w-8 h-8 rounded-full border-2 border-accent mx-auto flex items-center justify-center font-mono font-bold text-[10px] text-accent-bright">
-                                99
-                            </div>
-                            <span className="text-[6.5px] font-mono block text-neutral-300">{tr("Fast Render")}</span>
-                        </div>
-                        <div className="w-6 h-0.5 bg-neutral-600 rounded-full mx-auto" />
-                    </div>
-                </div>
-            </div>
-        );
-    }
-
-    if (type === "content") {
-        return (
-            <div className="relative w-full h-[220px] sm:h-[240px] flex items-end justify-center  pt-2">
-                <div className="relative w-[78%] sm:w-[74%] aspect-[16/10] mr-[14%] flex flex-col items-center">
-                    <div className="w-full h-full bg-[#1A1A1A] rounded-t-[14px] p-1.5 sm:p-2 border-[2px] border-[#2A2A2A] shadow-xl flex flex-col overflow-hidden">
-                        <div className="w-1.5 h-1.5 rounded-full bg-neutral-800 mx-auto mb-1 shrink-0" />
-                        <div className="flex-1 rounded-md bg-[#FAF8F5] p-3 text-content overflow-hidden flex flex-col justify-between border border-line/50">
-                            <div className="flex items-center justify-between border-b border-line/60 pb-1.5 text-[8px] sm:text-[9px] font-sans text-content-muted">
-                                <span className="font-bold text-content">{tr("Google SERP")}</span>
-                                <div className="flex gap-1.5 text-blue-600 font-mono">
-                                    <span>{tr("TOP-1")}</span>
-                                    <span>{tr("TOP-3")}</span>
-                                </div>
-                            </div>
-                            <div className="space-y-1 my-auto">
-                                <span className="text-[7px] font-mono text-accent uppercase tracking-wider font-semibold">
-                                    {tr("ORGANIC TRAFFIC +340%")}
-                                </span>
-                                <div className="p-1.5 rounded bg-white border border-line space-y-0.5">
-                                    <div className="text-[8.5px] font-bold text-blue-700 leading-tight">
-                                        {tr("Разработка CRM систем в Бишкеке | Vital Tech")}
-                                    </div>
-                                    <div className="text-[6.5px] text-content-muted line-clamp-1">
-                                        {tr("https://vitaltech.kg/solutions/crm • Проектирование и запуск веб-платформ...")}
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="text-[6px] text-content-subtle font-mono">{tr("02 // SEMANTIC CORE")}</div>
-                        </div>
-                    </div>
-                    <div className="w-[108%] h-2 bg-gradient-to-b from-[#D1D5DB] via-[#9CA3AF] to-[#6B7280] rounded-b-md shadow-md flex justify-center">
-                        <div className="w-12 h-1 bg-[#4B5563] rounded-b-sm" />
-                    </div>
-                </div>
-
-                <div className="absolute right-2 sm:right-4 bottom-0 w-[82px] sm:w-[94px] aspect-[9/19] bg-[#161616] rounded-3xl p-1 border-[2px] border-[#383838] shadow-[0_20px_40px_rgba(0,0,0,0.35)] z-20 flex flex-col">
-                    <div className="w-5 h-1.5 bg-black rounded-full mx-auto my-0.5 shrink-0" />
-                    <div className="flex-1 rounded-2xl bg-[#FAF8F5] p-2 text-content overflow-hidden flex flex-col justify-between border border-line">
-                        <div className="text-[6px] font-bold text-blue-600 flex justify-between">
-                            <span>{tr("SERP #1")}</span>
-                            <span>★ 5.0</span>
-                        </div>
-                        <div className="space-y-1 my-auto">
-                            <div className="h-2 w-full bg-blue-600 rounded-xs" />
-                            <div className="h-1.5 w-4/5 bg-neutral-300 rounded-xs" />
-                            <div className="h-1.5 w-3/5 bg-neutral-200 rounded-xs" />
-                        </div>
-                        <div className="w-6 h-0.5 bg-neutral-900 rounded-full mx-auto" />
-                    </div>
-                </div>
-            </div>
-        );
-    }
+    const score = useCountUp(62, active);
 
     return (
-        <div className="relative w-full h-[220px] sm:h-[240px] flex items-end justify-center  pt-2">
-            <div className="relative w-[78%] sm:w-[74%] aspect-[16/10] mr-[14%] flex flex-col items-center">
-                <div className="w-full h-full bg-[#1A1A1A] rounded-t-[14px] p-1.5 sm:p-2 border-[2px] border-[#2A2A2A] shadow-xl flex flex-col overflow-hidden">
-                    <div className="w-1.5 h-1.5 rounded-full bg-neutral-800 mx-auto mb-1 shrink-0" />
-                    <div className="flex-1 rounded-md bg-[#0E1726] p-3 text-white overflow-hidden flex flex-col justify-between">
-                        <div className="flex items-center justify-between border-b border-white/10 pb-1.5 text-[8px] sm:text-[9px] font-mono text-neutral-300">
-                            <span className="font-bold text-blue-400">{tr("GEO INTENT")}</span>
-                            <span className="text-accent-bright">{tr("GOOGLE MAPS VERIFIED")}</span>
-                        </div>
-                        <div className="space-y-1.5 my-auto">
-                            <div className="flex justify-between items-baseline">
-                                <h4 className="font-bold text-[10px] sm:text-xs">{tr("Локальное присутствие")}</h4>
-                                <span className="text-[8px] text-accent-bright font-mono">{tr("Карты & 2GIS")}</span>
+        <BrowserFrame>
+            <div className="space-y-3 p-3.5">
+                <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-bold tracking-tight">{tr("Аудит сайта")}</span>
+                    <span className="font-mono text-[8.5px] text-neutral-400">{tr("153 проверки")}</span>
+                </div>
+
+                <div className="grid grid-cols-5 items-center gap-3">
+                    <div className="relative col-span-2 grid place-items-center">
+                        <svg viewBox="0 0 64 64" className="h-[74px] w-[74px] -rotate-90">
+                            <circle cx="32" cy="32" r="26" fill="none" stroke="#F1F1F1" strokeWidth="7" />
+                            <circle
+                                cx="32"
+                                cy="32"
+                                r="26"
+                                fill="none"
+                                stroke="#F59E0B"
+                                strokeWidth="7"
+                                strokeLinecap="round"
+                                pathLength={100}
+                                strokeDasharray="100"
+                                strokeDashoffset={100 - score}
+                            />
+                        </svg>
+                        <div className="absolute inset-0 grid place-items-center">
+                            <div className="text-center leading-none">
+                                <div className="text-[19px] font-bold tabular-nums">{score}</div>
+                                <div className="mt-0.5 text-[6.5px] text-neutral-400">{tr("из 100")}</div>
                             </div>
-                            <div className="p-1.5 rounded bg-white/5 border border-white/10 text-[7px] space-y-1">
-                                <div className="text-neutral-300 font-medium">{tr("Bishkek, Kyrgyzstan • Точный гео-таргет")}</div>
-                                <div className="text-[6.5px] text-content-subtle">{tr("Микроразметка LocalBusiness + Schema.org")}</div>
-                            </div>
                         </div>
-                        <div className="text-[6px] text-content-subtle font-mono">{tr("03 // REGIONAL RANKING")}</div>
+                    </div>
+
+                    <div className="col-span-3 space-y-1.5">
+                        {[
+                            { label: "Ошибки", value: 14, dot: "bg-red-500" },
+                            { label: "Предупреждения", value: 27, dot: "bg-amber-400" },
+                            { label: "В порядке", value: 112, dot: "bg-emerald-500" },
+                        ].map((r) => (
+                            <div key={r.label} className="flex items-center gap-1.5 rounded-md bg-neutral-50 px-2 py-1 ring-1 ring-neutral-100">
+                                <span className={`h-1.5 w-1.5 rounded-full ${r.dot}`} />
+                                <span className="flex-1 text-[8.5px] text-neutral-600">{tr(r.label)}</span>
+                                <span className="text-[9px] font-bold tabular-nums">{r.value}</span>
+                            </div>
+                        ))}
                     </div>
                 </div>
-                <div className="w-[108%] h-2 bg-gradient-to-b from-[#D1D5DB] via-[#9CA3AF] to-[#6B7280] rounded-b-md shadow-md flex justify-center">
-                    <div className="w-12 h-1 bg-[#4B5563] rounded-b-sm" />
+
+                <div className="space-y-1.5 pb-1">
+                    {[
+                        { label: "Скорость", w: 58, c: "bg-amber-400" },
+                        { label: "Мета-теги", w: 36, c: "bg-red-500" },
+                        { label: "Индексация", w: 84, c: "bg-emerald-500" },
+                    ].map((b, i) => (
+                        <div key={b.label} className="flex items-center gap-2">
+                            <span className="w-[58px] shrink-0 text-[8px] text-neutral-500">{tr(b.label)}</span>
+                            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-100">
+                                <span
+                                    className={`block h-full origin-left rounded-full ${b.c} transition-transform duration-700 ${EASE} motion-reduce:transition-none`}
+                                    style={{
+                                        width: `${b.w}%`,
+                                        transform: active ? "scaleX(1)" : "scaleX(0)",
+                                        transitionDelay: active ? `${300 + i * 120}ms` : "0ms",
+                                    }}
+                                />
+                            </span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </BrowserFrame>
+    );
+}
+
+// 02 — ПОЛНАЯ SEO-ОПТИМИЗАЦИЯ: чек-лист настройки
+const SETUP_ITEMS = ["robots.txt и sitemap.xml", "Мета-теги и заголовки", "Микроразметка Schema", "Скорость загрузки", "Мобильная версия"];
+
+function SetupMockup({ active }: MockupProps) {
+    const tr = useTr();
+    return (
+        <BrowserFrame>
+            <div className="space-y-2.5 p-3.5">
+                <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-bold tracking-tight">{tr("SEO-настройка")}</span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[8px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
+                        <span className="h-1 w-1 rounded-full bg-emerald-500" />
+                        {tr("Индексация: OK")}
+                    </span>
+                </div>
+
+                <ul className="space-y-1.5">
+                    {SETUP_ITEMS.map((item, i) => (
+                        <li key={item} className="flex items-center gap-2 rounded-md bg-neutral-50 px-2 py-1.5 ring-1 ring-neutral-100">
+                            <span
+                                className={`grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full bg-emerald-500 text-white transition-all duration-500 ${EASE} motion-reduce:transition-none ${
+                                    active ? "scale-100 opacity-100" : "scale-50 opacity-0"
+                                }`}
+                                style={{ transitionDelay: active ? `${200 + i * 140}ms` : "0ms" }}
+                            >
+                                <Check size={8} strokeWidth={3.5} />
+                            </span>
+                            <span className="flex-1 text-[9px] font-medium text-neutral-700">{tr(item)}</span>
+                        </li>
+                    ))}
+                </ul>
+
+                <div className="flex items-center justify-between border-t border-neutral-100 pb-1 pt-2">
+                    <span className="text-[8.5px] text-neutral-500">{tr("Страниц в индексе Google")}</span>
+                    <span className="text-[11px] font-bold tabular-nums">128</span>
+                </div>
+            </div>
+        </BrowserFrame>
+    );
+}
+
+// 03 — SEO-ПРОДВИЖЕНИЕ: рост трафика и позиций
+const TRAFFIC_PATH = "M0 70 C 20 66, 35 62, 50 58 S 80 50, 100 44 S 135 34, 150 28 S 185 14, 200 8";
+
+function GrowthMockup({ active }: MockupProps) {
+    const tr = useTr();
+    return (
+        <BrowserFrame dark>
+            <div className="space-y-2.5 p-3.5">
+                <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-bold tracking-tight">{tr("Органический трафик")}</span>
+                    <span className="rounded-full bg-sky-400/15 px-2 py-0.5 text-[8px] font-semibold text-sky-300">{tr("Каждый месяц")}</span>
+                </div>
+
+                <div className="relative h-[70px] rounded-md bg-white/[0.04] ring-1 ring-white/10">
+                    <svg viewBox="0 0 200 78" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+                        <defs>
+                            <linearGradient id="seo-growth-fill" x1="0" x2="0" y1="0" y2="1">
+                                <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.35" />
+                                <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
+                            </linearGradient>
+                        </defs>
+                        <path
+                            d={`${TRAFFIC_PATH} L200 78 L0 78 Z`}
+                            fill="url(#seo-growth-fill)"
+                            className={`transition-opacity duration-1000 ${active ? "opacity-100" : "opacity-0"}`}
+                            style={{ transitionDelay: active ? "600ms" : "0ms" }}
+                        />
+                        <path
+                            d={TRAFFIC_PATH}
+                            fill="none"
+                            stroke="#38BDF8"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            vectorEffect="non-scaling-stroke"
+                            pathLength={100}
+                            strokeDasharray="100"
+                            strokeDashoffset={active ? 0 : 100}
+                            className={`transition-[stroke-dashoffset] duration-[1600ms] ${EASE} motion-reduce:transition-none`}
+                        />
+                    </svg>
+                </div>
+
+                <div className="space-y-1 pb-1">
+                    {[
+                        { pos: 3, up: 9 },
+                        { pos: 5, up: 12 },
+                        { pos: 8, up: 4 },
+                    ].map((k, i) => (
+                        <div key={i} className="flex items-center gap-2 rounded-md bg-white/[0.04] px-2 py-1 ring-1 ring-white/10">
+                            <span className="h-[3px] flex-1 rounded-full bg-white/15" />
+                            <span className="text-[9px] font-bold tabular-nums">#{k.pos}</span>
+                            <span className="inline-flex items-center gap-0.5 text-[8px] font-semibold text-emerald-400 tabular-nums">
+                                <ArrowUp size={8} strokeWidth={3} />
+                                {k.up}
+                            </span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </BrowserFrame>
+    );
+}
+
+// 04 — SEO-ПРОДВИЖЕНИЕ MAX: оптимизация + контент + внешние работы
+const MAX_BARS = [30, 42, 38, 55, 62, 74, 88];
+
+function MaxMockup({ active }: MockupProps) {
+    const tr = useTr();
+    return (
+        <BrowserFrame dark>
+            <div className="space-y-2.5 p-3.5">
+                <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-bold tracking-tight">{tr("Продвижение")}</span>
+                    <span className="rounded-full bg-purple-500 px-2 py-0.5 text-[8px] font-bold tracking-wider text-white">MAX</span>
+                </div>
+
+                <div className="grid grid-cols-3 gap-1.5">
+                    {[
+                        { label: "Оптимизация", value: "24" },
+                        { label: "Статей", value: "12" },
+                        { label: "Ссылок", value: "40" },
+                    ].map((k) => (
+                        <div key={k.label} className="rounded-md bg-white/[0.04] p-1.5 ring-1 ring-white/10">
+                            <div className="truncate text-[7px] text-neutral-400">{tr(k.label)}</div>
+                            <div className="text-[12px] font-bold tabular-nums">{k.value}</div>
+                        </div>
+                    ))}
+                </div>
+
+                <div className="flex h-[44px] items-end gap-1 rounded-md bg-white/[0.04] p-1.5 ring-1 ring-white/10">
+                    {MAX_BARS.map((h, i) => (
+                        <span
+                            key={i}
+                            className={`flex-1 origin-bottom rounded-[2px] transition-transform duration-700 ${EASE} motion-reduce:transition-none ${
+                                i === MAX_BARS.length - 1 ? "bg-emerald-400" : "bg-purple-500"
+                            }`}
+                            style={{
+                                height: `${h}%`,
+                                transform: active ? "scaleY(1)" : "scaleY(0)",
+                                transitionDelay: active ? `${150 + i * 90}ms` : "0ms",
+                            }}
+                        />
+                    ))}
+                </div>
+
+                <div className="space-y-1 pb-1">
+                    {[
+                        { text: "Статья опубликована", dot: "bg-purple-400" },
+                        { text: "Получена внешняя ссылка", dot: "bg-emerald-400" },
+                    ].map((n) => (
+                        <div key={n.text} className="flex items-center gap-1.5 rounded-md bg-white/[0.04] px-2 py-1 ring-1 ring-white/10">
+                            <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${n.dot}`} />
+                            <span className="truncate text-[8.5px] text-neutral-300">{tr(n.text)}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </BrowserFrame>
+    );
+}
+
+// ============================================================
+// ДАННЫЕ
+// ============================================================
+/* Адреса страниц услуг: /solutions/seo-opt/<slug> (роуты — seo-opt/<slug>/page.tsx) */
+const SEO_BASE = "/solutions/seo-opt";
+
+interface SeoDirection {
+    num: string;
+    slug: string;
+    title: string;
+    description: string;
+    format: string;
+    price: string;
+    term: string;
+    icon: React.ElementType;
+    glow: string;
+    Mockup: React.ComponentType<MockupProps>;
+    badge?: string;
+    includes: string[];
+}
+
+const DIRECTIONS: SeoDirection[] = [
+    {
+        num: "01",
+        slug: "seo-audit",
+        title: "SEO-аудит",
+        description: "Анализ сайта, выявление технических ошибок и оценка потенциала поискового продвижения.",
+        format: "Разовая работа",
+        price: "7 900 сом",
+        term: "24 часа",
+        icon: FileSearch,
+        glow: "bg-amber-500/30",
+        Mockup: AuditMockup,
+        includes: [
+            "Анализ технического состояния сайта.",
+            "Проверка индексации Google.",
+            "Анализ конкурентов.",
+            "Поиск ошибок SEO.",
+            "Отчёт с рекомендациями.",
+        ],
+    },
+    {
+        num: "02",
+        slug: "seo-optimization",
+        title: "Полная SEO-оптимизация",
+        description: "Комплексная разовая настройка сайта для корректной индексации и повышения видимости в Google.",
+        format: "Разовая работа",
+        price: "39 000 сом",
+        term: "10 рабочих дней",
+        icon: Settings2,
+        glow: "bg-emerald-500/35",
+        Mockup: SetupMockup,
+        includes: [
+            "Настройка метатегов.",
+            "Оптимизация заголовков.",
+            "Настройка Sitemap.xml и Robots.txt.",
+            "Оптимизация скорости загрузки.",
+            "Настройка Google Search Console.",
+            "Настройка Google Analytics 4.",
+            "Оптимизация структуры страниц.",
+        ],
+    },
+    {
+        num: "03",
+        slug: "seo-promotion",
+        title: "SEO-продвижение",
+        description: "Ежемесячная работа над позициями сайта, органическим трафиком и улучшением поисковой видимости.",
+        format: "Ежемесячно",
+        price: "19 000 сом/мес.",
+        term: "Ежемесячно",
+        icon: TrendingUp,
+        glow: "bg-sky-500/35",
+        Mockup: GrowthMockup,
+        includes: [
+            "Подбор ключевых запросов.",
+            "Регулярная оптимизация страниц.",
+            "Работа с контентом.",
+            "Мониторинг позиций.",
+            "Анализ конкурентов.",
+            "Ежемесячный отчёт.",
+        ],
+    },
+    {
+        num: "04",
+        slug: "seo-promotion-max",
+        title: "SEO-продвижение",
+        badge: "MAX",
+        description: "Расширенное ежемесячное продвижение с углублённой оптимизацией, развитием контента и внешними SEO-работами.",
+        format: "Ежемесячно",
+        price: "34 900 сом/мес.",
+        term: "Ежемесячно",
+        icon: Rocket,
+        glow: "bg-purple-500/40",
+        Mockup: MaxMockup,
+        includes: [
+            "Всё из стандартного продвижения.",
+            "Расширенная работа с семантикой.",
+            "Создание и оптимизация SEO-контента.",
+            "Внешняя оптимизация и работа со ссылками.",
+            "Расширенный анализ конкурентов.",
+            "Приоритетная работа над точками роста.",
+        ],
+    },
+];
+
+// ============================================================
+// ЗАГОЛОВОК РАЗДЕЛА (крупная подпись: номер + название)
+// ============================================================
+function SectionHeader({ num, label, children }: { num: string; label: string; children?: React.ReactNode }) {
+    const tr = useTr();
+    return (
+        <div className="max-w-4xl space-y-6">
+            <div className="flex items-center gap-3 sm:gap-4">
+                <span className="inline-flex h-9 min-w-9 items-center justify-center rounded-full bg-neutral-950 px-3 font-mono text-[14px] font-semibold tabular-nums text-white sm:h-10 sm:min-w-10 sm:text-[15px]">
+                    {num}
+                </span>
+                <span className="text-[18px] font-semibold tracking-[-0.02em] text-neutral-900 sm:text-[22px]">{tr(label)}</span>
+                <span className="hidden h-px w-16 bg-neutral-300 sm:block" />
+            </div>
+            {children && (
+                <h2 className="text-[38px] font-semibold leading-[1.02] tracking-[-0.045em] text-neutral-950 sm:text-6xl lg:text-[72px]">
+                    {children}
+                </h2>
+            )}
+        </div>
+    );
+}
+
+// ============================================================
+// 01 — НАПРАВЛЕНИЯ: 4 КАРТОЧКИ (2 × 2)
+// ============================================================
+function DirectionCard({ d }: { d: SeoDirection }) {
+    const tr = useTr();
+    const [visualRef, inView] = useInView<HTMLDivElement>(0.4);
+    const Icon = d.icon;
+    const Mockup = d.Mockup;
+
+    return (
+        <Link
+            href={`${SEO_BASE}/${d.slug}`}
+            className={`group flex h-full flex-col rounded-[28px] border border-neutral-200/80 bg-white p-2 transition-all duration-500 ${EASE} hover:-translate-y-1 hover:border-neutral-300 hover:shadow-[0_30px_60px_-25px_rgba(0,0,0,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/70 focus-visible:ring-offset-2 motion-reduce:hover:translate-y-0`}
+        >
+            {/* Визуал */}
+            <div ref={visualRef} className="relative h-[300px] overflow-hidden rounded-[22px] bg-neutral-950">
+                <div aria-hidden className="absolute inset-0" style={gridLines("center")} />
+                <div
+                    aria-hidden
+                    className={`absolute left-1/2 top-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 blur-[90px] transition-opacity duration-700 group-hover:opacity-100 ${d.glow}`}
+                />
+
+                <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between p-4">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white backdrop-blur">
+                        <Icon size={16} />
+                    </span>
+                    <span className="font-mono text-[11px] font-semibold tabular-nums tracking-widest text-neutral-500">{d.num}</span>
+                </div>
+
+                <div className="absolute inset-x-0 bottom-0 flex justify-center px-6">
+                    <div
+                        className={`w-full max-w-[340px] origin-bottom scale-[0.8] sm:scale-100 transition-transform duration-700 ${EASE} lg:group-hover:-translate-y-1.5 lg:group-hover:scale-[1.03]`}
+                    >
+                        <Mockup active={inView} />
+                    </div>
                 </div>
             </div>
 
-            <div className="absolute right-2 sm:right-4 bottom-0 w-[82px] sm:w-[94px] aspect-[9/19] bg-[#161616] rounded-3xl p-1 border-[2px] border-[#383838] shadow-[0_20px_40px_rgba(0,0,0,0.35)] z-20 flex flex-col">
-                <div className="w-5 h-1.5 bg-black rounded-full mx-auto my-0.5 shrink-0" />
-                <div className="flex-1 rounded-2xl bg-[#0E1726] p-2 text-white overflow-hidden flex flex-col justify-between">
-                    <div className="text-[6px] font-mono text-blue-400 flex justify-between">
-                        <span>{tr("MAPS")}</span>
-                        <span className="text-accent-bright">{tr("#1 PIN")}</span>
+            {/* Текст */}
+            <div className="flex flex-1 flex-col p-5 sm:p-7">
+                <h3 className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[26px] font-semibold leading-[1.1] tracking-[-0.035em] text-neutral-950 sm:text-[32px]">
+                    {tr(d.title)}
+                    {d.badge && (
+                        <span className="rounded-full bg-neutral-950 px-2.5 py-1 font-mono text-[12px] font-bold tracking-wider text-white">
+                            {d.badge}
+                        </span>
+                    )}
+                </h3>
+
+                <p className="mt-3 max-w-[52ch] text-[16px] leading-relaxed text-neutral-600 sm:text-[17px]">{tr(d.description)}</p>
+
+                <div className="mt-auto pt-6">
+                    <div className="flex items-center justify-between gap-4 border-t border-neutral-200/80 pt-5">
+                        <dl className="flex flex-wrap gap-x-8 gap-y-3">
+                            {[
+                                { label: "Стоимость", value: d.price },
+                                { label: "Срок", value: d.term },
+                            ].map((f) => (
+                                <div key={f.label}>
+                                    <dt className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-400">{tr(f.label)}</dt>
+                                    <dd className="mt-1 whitespace-nowrap text-[17px] font-semibold tracking-tight text-neutral-950 sm:text-[19px]">{tr(f.value)}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                        <span className="flex items-center gap-3">
+                            <span className="hidden text-[14px] font-semibold text-neutral-500 transition-colors duration-300 group-hover:text-neutral-950 sm:inline">
+                                {tr("Подробнее")}
+                            </span>
+                            <span
+                                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 transition-all duration-500 ${EASE} group-hover:rotate-45 group-hover:border-neutral-950 group-hover:bg-neutral-950 group-hover:text-white`}
+                            >
+                                <ArrowUpRight size={18} />
+                            </span>
+                        </span>
                     </div>
-                    <div className="space-y-1.5 my-auto text-center">
-                        <div className="w-6 h-6 rounded-full bg-blue-500/20 border border-blue-400/40 mx-auto flex items-center justify-center text-[8px]">
-                            📍
-                        </div>
-                        <div className="text-[6px] text-neutral-300 font-mono">
-                            {tr("Geo-Audience")}
-                        </div>
+                </div>
+            </div>
+        </Link>
+    );
+}
+
+function DirectionsCards() {
+    return (
+        <div className="grid grid-cols-1 items-stretch gap-5 sm:gap-6 md:grid-cols-2">
+            {DIRECTIONS.map((d, i) => (
+                <Reveal key={d.num} delay={(i % 2) * 100} className="h-full">
+                    <DirectionCard d={d} />
+                </Reveal>
+            ))}
+        </div>
+    );
+}
+
+// ============================================================
+// 02 — ЧТО ВХОДИТ В РАБОТУ
+// ============================================================
+function IncludesSection() {
+    const tr = useTr();
+
+    return (
+        <ul className="border-b border-neutral-200">
+            {DIRECTIONS.map((d) => {
+                const Icon = d.icon;
+                return (
+                    <li key={d.num}>
+                        <Reveal>
+                            <div className="grid gap-8 border-t border-neutral-200 py-10 sm:py-14 lg:grid-cols-12 lg:gap-12">
+                                {/* Слева: направление */}
+                                <div className="lg:col-span-4">
+                                    <div className="flex items-center gap-3">
+                                        <span className="font-mono text-[12px] font-semibold tabular-nums text-neutral-400">{d.num}</span>
+                                        <span className="h-px w-8 bg-neutral-300" />
+                                        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-neutral-950 text-white">
+                                            <Icon size={19} strokeWidth={1.8} />
+                                        </span>
+                                    </div>
+                                    <h3 className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[28px] font-semibold leading-[1.08] tracking-[-0.04em] text-neutral-950 sm:text-[36px]">
+                                        {tr(d.title)}
+                                        {d.badge && (
+                                            <span className="rounded-full bg-neutral-950 px-2.5 py-1 font-mono text-[12px] font-bold tracking-wider text-white">
+                                                {d.badge}
+                                            </span>
+                                        )}
+                                    </h3>
+                                    <span className="mt-4 inline-flex rounded-full bg-neutral-100 px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                                        {tr(d.format)}
+                                    </span>
+                                    <div className="mt-6">
+                                        <Link
+                                            href={`${SEO_BASE}/${d.slug}`}
+                                            className="group/more inline-flex items-center gap-2 rounded-full text-[15px] font-semibold text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/70 focus-visible:ring-offset-2"
+                                        >
+                                            <span className="border-b border-neutral-300 pb-0.5 transition-colors duration-300 group-hover/more:border-neutral-950">
+                                                {tr("Подробнее об услуге")}
+                                            </span>
+                                            <ArrowUpRight
+                                                size={16}
+                                                className={`transition-transform duration-500 ${EASE} group-hover/more:-translate-y-0.5 group-hover/more:translate-x-0.5`}
+                                                aria-hidden="true"
+                                            />
+                                        </Link>
+                                    </div>
+                                </div>
+
+                                {/* Справа: что входит */}
+                                <ul className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:col-span-8 lg:pt-2">
+                                    {d.includes.map((item, i) => {
+                                        // «Всё из стандартного продвижения» у MAX — выделяем как основу пакета
+                                        const base = d.badge && i === 0;
+                                        return (
+                                            <li
+                                                key={item}
+                                                className={`flex items-start gap-3 text-[16px] leading-snug sm:text-[18px] ${
+                                                    base ? "font-semibold text-neutral-950 sm:col-span-2" : "text-neutral-700"
+                                                }`}
+                                            >
+                                                <span
+                                                    className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full ${
+                                                        base ? "bg-neutral-950 text-white" : "bg-[#E7F8EE] text-[#058447]"
+                                                    }`}
+                                                >
+                                                    <Check size={13} strokeWidth={3} />
+                                                </span>
+                                                {tr(item)}
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            </div>
+                        </Reveal>
+                    </li>
+                );
+            })}
+        </ul>
+    );
+}
+
+// ============================================================
+// 03 — РЕЗУЛЬТАТ И ОТЧЁТНОСТЬ: визуалы
+// ============================================================
+const DOT_PATTERN: React.CSSProperties = {
+    backgroundImage: "radial-gradient(circle, rgba(0,0,0,0.07) 1px, transparent 1px)",
+    backgroundSize: "16px 16px",
+};
+
+// Сроки: медленный старт → первые изменения → заметный результат
+const TIMELINE_PATH = "M10 120 C 70 119, 110 116, 150 108 S 230 88, 270 66 S 350 22, 390 12";
+
+function TimelineVisual({ active }: MockupProps) {
+    const tr = useTr();
+    const points = [
+        { x: 10, y: 120, label: "Старт", note: "", accent: false },
+        { x: 150, y: 108, label: "Через несколько недель", note: "Первые изменения", accent: false },
+        { x: 390, y: 12, label: "Через несколько месяцев", note: "Заметные результаты", accent: true },
+    ];
+
+    return (
+        <div className="relative w-full max-w-[560px] px-2">
+            <svg viewBox="0 0 400 132" className="w-full overflow-visible" aria-hidden>
+                <defs>
+                    <linearGradient id="seo-time-grad" x1="0" x2="1" y1="0" y2="0">
+                        <stop offset="0%" stopColor="#34D399" stopOpacity="0.25" />
+                        <stop offset="100%" stopColor="#34D399" />
+                    </linearGradient>
+                </defs>
+                <line x1="10" y1="124" x2="390" y2="124" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+                <path
+                    d={TIMELINE_PATH}
+                    fill="none"
+                    stroke="url(#seo-time-grad)"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    pathLength={100}
+                    strokeDasharray="100"
+                    strokeDashoffset={active ? 0 : 100}
+                    className={`transition-[stroke-dashoffset] duration-[1800ms] ${EASE} motion-reduce:transition-none`}
+                />
+                {points.map((p, i) => (
+                    <circle
+                        key={p.label}
+                        cx={p.x}
+                        cy={p.y}
+                        r={p.accent ? 6 : 4.5}
+                        fill={p.accent ? "#34D399" : "#0A0A0A"}
+                        stroke={p.accent ? "rgba(52,211,153,0.35)" : "rgba(255,255,255,0.7)"}
+                        strokeWidth={p.accent ? 6 : 2}
+                        className={`transition-opacity duration-500 ${active ? "opacity-100" : "opacity-0"}`}
+                        style={{ transitionDelay: active ? `${300 + i * 600}ms` : "0ms" }}
+                    />
+                ))}
+            </svg>
+
+            <div className="mt-5 grid grid-cols-3 gap-3">
+                {points.map((p, i) => (
+                    <div
+                        key={p.label}
+                        className={`transition-all duration-700 ${EASE} ${i === 1 ? "text-center" : i === 2 ? "text-right" : ""} ${
+                            active ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+                        }`}
+                        style={{ transitionDelay: active ? `${300 + i * 600}ms` : "0ms" }}
+                    >
+                        <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-500">{tr(p.label)}</div>
+                        {p.note && (
+                            <div className={`mt-1 text-[13px] font-semibold sm:text-[14px] ${p.accent ? "text-emerald-400" : "text-white"}`}>
+                                {tr(p.note)}
+                            </div>
+                        )}
                     </div>
-                    <div className="w-6 h-0.5 bg-white/40 rounded-full mx-auto" />
+                ))}
+            </div>
+        </div>
+    );
+}
+
+// Аналитика: трафик, позиции, динамика
+const ANALYTICS_BARS = [34, 40, 37, 48, 55, 61, 70, 78];
+
+function AnalyticsVisual({ active }: MockupProps) {
+    const tr = useTr();
+    return (
+        <div className="w-[300px] rounded-[18px] bg-white p-4 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)] ring-1 ring-neutral-200 sm:w-[340px]">
+            <div className="flex items-center justify-between">
+                <span className="text-[12px] font-bold tracking-tight">{tr("Поисковый трафик")}</span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
+                    <span className="h-1 w-1 rounded-full bg-emerald-500" />
+                    {tr("Онлайн")}
+                </span>
+            </div>
+            <div className="mt-3 flex h-[78px] items-end gap-1.5">
+                {ANALYTICS_BARS.map((h, i) => (
+                    <span
+                        key={i}
+                        className={`flex-1 origin-bottom rounded-t-[4px] transition-transform duration-700 ${EASE} motion-reduce:transition-none ${
+                            i === ANALYTICS_BARS.length - 1 ? "bg-[#058447]" : "bg-[#058447]/20"
+                        }`}
+                        style={{
+                            height: `${h}%`,
+                            transform: active ? "scaleY(1)" : "scaleY(0)",
+                            transitionDelay: active ? `${150 + i * 80}ms` : "0ms",
+                        }}
+                    />
+                ))}
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+                {[
+                    { label: "Позиции", icon: TrendingUp },
+                    { label: "Динамика", icon: ArrowUp },
+                ].map(({ label, icon: I }) => (
+                    <div key={label} className="flex items-center gap-2 rounded-lg bg-neutral-50 px-2.5 py-2 ring-1 ring-neutral-100">
+                        <I size={13} strokeWidth={2.5} className="text-[#058447]" />
+                        <span className="text-[11px] font-semibold text-neutral-700">{tr(label)}</span>
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+}
+
+// Отчётность: стопка ежемесячных отчётов
+function ReportVisual({ active }: MockupProps) {
+    const tr = useTr();
+    return (
+        <div className="relative h-[200px] w-[260px] sm:w-[290px]">
+            {/* листы предыдущих месяцев */}
+            <div className="absolute inset-x-6 top-0 h-[180px] rotate-[-5deg] rounded-[14px] bg-white ring-1 ring-neutral-200 transition-transform duration-700 group-hover:rotate-[-8deg]" />
+            <div className="absolute inset-x-3 top-1 h-[180px] rotate-[3deg] rounded-[14px] bg-white ring-1 ring-neutral-200 transition-transform duration-700 group-hover:rotate-[6deg]" />
+
+            {/* текущий отчёт */}
+            <div className="absolute inset-x-0 top-3 rounded-[14px] bg-white p-4 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.3)] ring-1 ring-neutral-200">
+                <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-[12px] font-bold tracking-tight">
+                        <FileText size={14} className="text-[#058447]" />
+                        {tr("Отчёт за месяц")}
+                    </span>
+                    <span className="rounded bg-neutral-950 px-1.5 py-0.5 font-mono text-[8.5px] font-bold text-white">PDF</span>
+                </div>
+                <ul className="mt-3 space-y-2">
+                    {["Проделанная работа", "Позиции и трафик", "Достигнутые результаты"].map((t, i) => (
+                        <li key={t} className="flex items-center gap-2">
+                            <span
+                                className={`grid h-4 w-4 shrink-0 place-items-center rounded-full bg-[#058447] text-white transition-all duration-500 ${EASE} motion-reduce:transition-none ${
+                                    active ? "scale-100 opacity-100" : "scale-50 opacity-0"
+                                }`}
+                                style={{ transitionDelay: active ? `${250 + i * 180}ms` : "0ms" }}
+                            >
+                                <Check size={9} strokeWidth={3.5} />
+                            </span>
+                            <span className="text-[11.5px] font-medium text-neutral-700">{tr(t)}</span>
+                        </li>
+                    ))}
+                </ul>
+                <div className="mt-3 space-y-1.5 border-t border-neutral-100 pt-3">
+                    <div className="h-1.5 w-full rounded-full bg-neutral-100" />
+                    <div className="h-1.5 w-2/3 rounded-full bg-neutral-100" />
                 </div>
             </div>
         </div>
     );
 }
 
-// --- НАПРАВЛЕНИЯ SEO-РАЗРАБОТКИ ---
-interface SeoDirection {
-    num: string;
-    type: "tech" | "content" | "local";
-    title: string;
-    description: string;
-    timeline: string;
-    express: string;
+// ============================================================
+// 03 — РЕЗУЛЬТАТ И ОТЧЁТНОСТЬ: карточки
+// ============================================================
+interface ExtraBlock {
     icon: React.ElementType;
-    iconBg: string;
-    iconColor: string;
-    examples: string[];
+    title: string;
+    text: string;
+    Visual: React.ComponentType<MockupProps>;
+    span: string;
+    dark: boolean;
 }
 
-const SEO_DIRECTIONS: SeoDirection[] = [
+const EXTRA_BLOCKS: ExtraBlock[] = [
     {
-        num: "01",
-        type: "tech",
-        title: "Техническое SEO и Core Web Vitals",
-        description: "Ускорение сайта до 95+ баллов, устранение технических барьеров для роботов.",
-        timeline: "до 7 дней",
-        express: "3 дня",
-        icon: Gauge,
-        iconBg: "bg-accent-soft/80 border-accent-soft/70",
-        iconColor: "text-accent",
-        examples: [
-            "Оптимизация LCP, CLS, INP под стандарты Google",
-            "Настройка robots.txt, sitemap.xml, canonical",
-            "Устранение 404 ошибок и дублей страниц",
-        ],
+        icon: Hourglass,
+        title: "Сроки достижения результатов",
+        text: "SEO — долгосрочная работа. Первые изменения могут появиться через несколько недель, а заметные результаты продвижения обычно требуют нескольких месяцев.",
+        Visual: TimelineVisual,
+        span: "lg:col-span-12",
+        dark: true,
     },
     {
-        num: "02",
-        type: "content",
-        title: "Семантическое ядро и структура",
-        description: "Охват целевых поисковых запросов и проектирование посадочных страниц.",
-        timeline: "14 дней",
-        express: "7 дней",
-        icon: Search,
-        iconBg: "bg-blue-50/80 border-blue-100/70",
-        iconColor: "text-blue-500",
-        examples: [
-            "Сбор низко- и среднечастотных ключевых фраз",
-            "Кластеризация семантики и LSI-копирайтинг",
-            "Оптимизация метатегов (Title, Description, H1-H3)",
-        ],
+        icon: Activity,
+        title: "Прозрачная аналитика",
+        text: "Отслеживание поискового трафика, позиций и динамики продвижения.",
+        Visual: AnalyticsVisual,
+        span: "lg:col-span-6",
+        dark: false,
     },
     {
-        num: "03",
-        type: "local",
-        title: "Комплексный вывод в ТОП и локальное SEO",
-        description: "Доминирование по целевому региону, микроразметка Schema.org и карты.",
-        timeline: "до 28 дней",
-        express: "14 дней",
-        icon: Globe2,
-        iconBg: "bg-purple-50/80 border-purple-100/70",
-        iconColor: "text-purple-500",
-        examples: [
-            "Микроразметка Schema.org (JSON-LD Rich Snippets)",
-            "Регистрация и оптимизация в Google Maps и 2GIS",
-            "Анализ конкурентов и стратегия белых обратных ссылок",
-        ],
+        icon: FileText,
+        title: "Ежемесячная отчётность",
+        text: "Клиент получает отчёт о проделанной работе и достигнутых результатах.",
+        Visual: ReportVisual,
+        span: "lg:col-span-6",
+        dark: false,
     },
 ];
 
-export default function SeoOptimizationPage() {
+function ExtraCard({ item }: { item: ExtraBlock }) {
     const tr = useTr();
-    const [viewMode, setViewMode] = useState<"preview" | "info">("preview");
-    const [isRebooting, setIsRebooting] = useState(false);
-    const [bootText, setBootText] = useState("INFO");
+    const [visualRef, inView] = useInView<HTMLDivElement>(0.4);
+    const { icon: Icon, title, text, Visual, dark } = item;
 
-    const switchModeWithBoot = (target: "preview" | "info") => {
-        if (viewMode === target || isRebooting) return;
+    // Тёмная широкая карточка: текст слева, визуал справа
+    if (dark) {
+        return (
+            <article className="relative h-full overflow-hidden rounded-[28px] bg-neutral-950 p-2 text-white">
+                <div className="grid items-stretch gap-2 lg:grid-cols-12">
+                    <div className="flex flex-col justify-between gap-10 p-5 sm:p-8 lg:col-span-5">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-emerald-400">
+                            <Icon size={19} strokeWidth={2} />
+                        </span>
+                        <div className="space-y-3">
+                            <h3 className="text-[28px] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-[36px]">{tr(title)}</h3>
+                            <p className="max-w-md text-[16px] leading-relaxed text-neutral-400 sm:text-[17px]">{tr(text)}</p>
+                        </div>
+                    </div>
+                    <div
+                        ref={visualRef}
+                        className="relative flex min-h-[280px] items-center justify-center overflow-hidden rounded-[22px] border border-white/10 bg-white/[0.03] px-4 py-10 sm:min-h-[320px] lg:col-span-7"
+                    >
+                        <div aria-hidden className="absolute inset-0" style={gridLines("70% 30%")} />
+                        <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-emerald-500/25 blur-[100px]" />
+                        <div className="relative w-full flex justify-center">
+                            <Visual active={inView} />
+                        </div>
+                    </div>
+                </div>
+            </article>
+        );
+    }
 
-        setBootText(target === "info" ? "INFO" : "AUDIT");
-        setIsRebooting(true);
-
-        setTimeout(() => {
-            setViewMode(target);
-        }, 450);
-
-        setTimeout(() => {
-            setIsRebooting(false);
-        }, 900);
-    };
-
+    // Светлая карточка: визуал сверху, текст снизу
     return (
-        <main className="max-w-[1544px] mx-auto px-6 sm:px-10 pt-28 pb-32 space-y-28 bg-white text-content font-sans ">
-
-            {/* Навигация */}
-            <div className="flex items-center justify-between border-b border-line/80 pb-6">
-                <Link
-                    href="/#solutions"
-                    className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-content-muted hover:text-content transition-colors group"
-                >
-                    <ArrowLeft size={13} className="group-hover:-translate-x-1 transition-transform" />
-                    <span>{tr("Solutions // 06")}</span>
-                </Link>
-
-                <div className="flex items-center gap-2 font-mono text-[11px] text-content-muted uppercase tracking-wider">
-                    <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                    <span>{tr("ALGORITHM READY")}</span>
+        <article className="group flex h-full flex-col rounded-[28px] border border-neutral-200/80 bg-neutral-50/70 p-2 transition-colors duration-300 hover:border-neutral-300">
+            <div
+                ref={visualRef}
+                className="relative flex h-[270px] items-center justify-center overflow-hidden rounded-[22px] border border-neutral-200/70 bg-white sm:h-[300px]"
+            >
+                <div aria-hidden className="absolute inset-0" style={DOT_PATTERN} />
+                <div className="relative">
+                    <Visual active={inView} />
                 </div>
             </div>
-
-            {/* ========================================================= */}
-            {/* 1-Й ЭКРАН: Слева описание, справа интерактивный ноутбук  */}
-            {/* ========================================================= */}
-            <section className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center pt-2">
-
-                {/* Левая колонка */}
-                <div className="lg:col-span-5 space-y-6">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-muted border border-line text-neutral-700 font-mono text-[11.5px] uppercase tracking-wider">
-                        <span>{tr("SEARCH OPTIMIZATION")}</span>
-                        <span>•</span>
-                        <span className="font-bold text-content">{tr("WHITE-HAT ONLY")}</span>
-                    </div>
-
-                    <h1 className="text-4xl sm:text-6xl font-black uppercase tracking-tight text-content leading-[1.02]">
-                        {tr("Сайты для топа.")}
-                    </h1>
-
-                    <p className="text-content-secondary text-[16.8px] sm:text-[18.9px] leading-relaxed font-normal">
-                        {tr("Превращаем ресурс в лидогенератор за счет чистой технической базы и семантики. Никаких серых накруток: загрузка за 0.8с, расширенные сниппеты и реальные заявки из Google.")}
-                    </p>
-
-                    <div className="flex flex-wrap gap-4 pt-2 font-mono text-[12.6px] text-content-secondary">
-                        <div className="px-3.5 py-1.5 rounded-xl bg-neutral-50 border border-line">
-                            {tr("PAGESPEED:")} <span className="font-bold text-accent">95–100</span>
-                        </div>
-                        <div className="px-3.5 py-1.5 rounded-xl bg-neutral-50 border border-line">
-                            {tr("ДОГОВОР:")} <span className="font-bold text-content">{tr("FIXED PRICE")}</span>
-                        </div>
-                    </div>
-
-                    <div className="pt-2">
-                        <Link
-                            href="/contacts"
-                            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-ink hover:bg-ink-strong text-white font-mono text-[12.6px] uppercase tracking-wider font-bold transition-all shadow-md active:scale-95"
-                        >
-                            <span>{tr("Заказать аудит")}</span>
-                            <ArrowUpRight size={15} />
-                        </Link>
-                    </div>
+            <div className="flex flex-1 items-end justify-between gap-6 p-5 sm:p-7">
+                <div className="max-w-md space-y-1.5">
+                    <h3 className="text-2xl font-semibold tracking-[-0.03em] text-neutral-950 sm:text-[28px]">{tr(title)}</h3>
+                    <p className="text-[15px] leading-relaxed text-neutral-500 sm:text-base">{tr(text)}</p>
                 </div>
+                <span
+                    className={`hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-emerald-600 transition-transform duration-500 ${EASE} group-hover:-rotate-12 sm:flex`}
+                >
+                    <Icon size={19} strokeWidth={2} />
+                </span>
+            </div>
+        </article>
+    );
+}
 
-                {/* Правая колонка: ноутбук с переключением AUDIT / INFO */}
-                <div className="lg:col-span-7 flex flex-col items-center">
+function ExtraBlocks() {
+    return (
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12">
+            {EXTRA_BLOCKS.map((item, i) => (
+                <Reveal key={item.title} delay={i === 2 ? 100 : 0} className={item.span}>
+                    <ExtraCard item={item} />
+                </Reveal>
+            ))}
+        </div>
+    );
+}
 
-                    <div className="inline-flex items-center gap-2 mb-5 p-2 rounded-2xl bg-surface-muted/90 border border-line font-mono text-[12.6px] shadow-2xs">
-                        <button
-                            type="button"
-                            onClick={() => switchModeWithBoot("preview")}
-                            className={`px-5 py-2.5 rounded-xl font-bold whitespace-nowrap transition-all duration-200 cursor-pointer ${
-                                viewMode === "preview" && !isRebooting
-                                    ? "bg-white text-content shadow-sm scale-[1.02]"
-                                    : "text-content-muted hover:text-content"
-                            }`}
-                        >
-                            {tr("AUDIT PANEL")}
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => switchModeWithBoot("info")}
-                            className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl font-bold whitespace-nowrap transition-all duration-200 cursor-pointer ${
-                                viewMode === "info" && !isRebooting
-                                    ? "bg-ink text-white shadow-sm scale-[1.02]"
-                                    : "text-content-muted hover:text-content"
-                            }`}
-                        >
-                            <Info size={14} />
-                            <span>{tr("Info")}</span>
-                        </button>
-                    </div>
+// ============================================================
+// СТРАНИЦА
+// ============================================================
+export default function SeoPage() {
+    const tr = useTr();
 
-                    <div className="relative w-full max-w-[690px] aspect-[16/10] bg-neutral-900 rounded-3xl p-2.5 sm:p-3.5 border border-neutral-700/80 shadow-[0_30px_70px_rgba(0,0,0,0.22)] flex flex-col ">
+    return (
+        <main className="mx-auto max-w-[1544px] space-y-28 overflow-x-clip bg-white px-5 pb-32 pt-28 font-sans text-neutral-900 sm:space-y-40 sm:px-10">
 
-                        <div className="h-4 flex items-center justify-between px-2 shrink-0">
-                            <span className="text-[9.5px] font-mono text-content-muted uppercase tracking-wider">
-                                {tr("search-console.audit.live")}
-                            </span>
-                            <div className="w-2 h-2 rounded-full bg-neutral-800" />
-                            <span className="text-[9.5px] font-mono text-content-muted">
-                                {isRebooting ? "ANALYZING..." : "LIVE"}
-                            </span>
-                        </div>
+            {/* 01 / НАПРАВЛЕНИЯ */}
+            <section className="space-y-14 sm:space-y-20">
+                <Reveal>
+                    <SectionHeader num="01" label="Наши направления">
+                        {tr("SEO-оптимизация")} <span className="block text-neutral-300">{tr("от аудита до продвижения")}</span>
+                    </SectionHeader>
+                </Reveal>
 
-                        <div className="relative flex-1 rounded-[16px] bg-ink-strong overflow-hidden shadow-inner flex flex-col justify-between">
-
-                            {/* Экран гаснет: спиннер + надпись */}
-                            <div
-                                className={`absolute inset-0 bg-ink-strong z-30 flex flex-col items-center justify-center gap-4 transition-opacity duration-300 pointer-events-none ${
-                                    isRebooting ? "opacity-100" : "opacity-0"
-                                }`}
-                            >
-                                <div className="text-2xl sm:text-3xl font-black font-mono tracking-[0.25em] text-white">
-                                    {tr(bootText)}
-                                </div>
-                                <Loader2 size={26} className="text-content-subtle animate-spin" />
-                            </div>
-
-                            {/* ВИД 1: AUDIT PANEL */}
-                            <div
-                                className={`absolute inset-0 bg-white text-content p-6 sm:p-8 flex flex-col justify-between transition-opacity duration-300 ${
-                                    viewMode === "preview" && !isRebooting
-                                        ? "opacity-100 z-10 pointer-events-auto"
-                                        : "opacity-0 z-0 pointer-events-none"
-                                }`}
-                            >
-                                <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
-                                    <div className="flex items-center gap-2 font-bold text-sm tracking-tight text-content">
-                                        <span className="w-2.5 h-2.5 rounded-full bg-accent" />
-                                        <span>{tr("SEARCH PERFORMANCE")}</span>
-                                    </div>
-                                    <span className="font-mono text-[10.5px] uppercase text-content-subtle">
-                                        {tr("Google Search Console Index")}
-                                    </span>
-                                </div>
-
-                                <div className="space-y-3 py-4">
-                                    <span className="inline-block px-2.5 py-0.5 rounded-md bg-accent-soft font-mono text-[10.5px] text-accent font-bold uppercase border border-emerald-200">
-                                        {tr("98/100 Core Web Vitals")}
-                                    </span>
-                                    <h3 className="text-xl sm:text-2xl font-black tracking-tight text-content">
-                                        {tr("Органический рост без рисков")}
-                                    </h3>
-                                    <p className="text-content-muted text-[12.6px] sm:text-[14.7px] max-w-md leading-relaxed">
-                                        {tr("Полная адаптивность, структурированные данные Schema.org и максимальная скорость рендеринга.")}
-                                    </p>
-                                </div>
-
-                                <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-neutral-100 font-mono text-[10.5px]">
-                                    {["JSON-LD", "Semantic HTML5", "SSR Indexing"].map((b, i) => (
-                                        <span key={i} className="px-2 py-0.5 rounded bg-neutral-50 border border-line text-neutral-700">
-                                            {tr(b)}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-
-                            {/* ВИД 2: OKHO INFO */}
-                            <div
-                                className={`absolute inset-0 bg-white text-content flex flex-col justify-between transition-opacity duration-300 ${
-                                    viewMode === "info" && !isRebooting
-                                        ? "opacity-100 z-10 pointer-events-auto"
-                                        : "opacity-0 z-0 pointer-events-none"
-                                }`}
-                            >
-                                <div className="h-10 bg-neutral-50 border-b border-line px-4 sm:px-6 flex items-center justify-between shrink-0">
-                                    <span className="text-[11.5px] font-mono font-bold text-neutral-700">
-                                        {tr("SEO // Выполняемый комплекс работ")}
-                                    </span>
-                                    <button
-                                        type="button"
-                                        onClick={() => switchModeWithBoot("preview")}
-                                        className="text-[13px] font-mono font-bold text-content-secondary hover:text-content transition-colors cursor-pointer"
-                                    >
-                                        {tr("Назад ✕")}
-                                    </button>
-                                </div>
-
-                                <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-4 scrollbar-thin scrollbar-thumb-neutral-300 scrollbar-track-transparent">
-                                    <div>
-                                        <div className="flex items-baseline gap-2.5">
-                                            <span className="font-mono text-[15px] font-bold text-content-subtle">01</span>
-                                            <h4 className="text-[17px] font-bold text-content leading-snug">
-                                                {tr("Комплексный технический аудит кода")}
-                                            </h4>
-                                        </div>
-                                        <p className="text-[14px] text-content-muted leading-relaxed mt-0.5 pl-7">
-                                            {tr("Устранение битых ссылок, дублей страниц, циклических редиректов и настройка заголовков безопасности.")}
-                                        </p>
-                                    </div>
-
-                                    <div>
-                                        <div className="flex items-baseline gap-2.5">
-                                            <span className="font-mono text-[15px] font-bold text-content-subtle">02</span>
-                                            <h4 className="text-[17px] font-bold text-content leading-snug">
-                                                {tr("Максимизация Core Web Vitals")}
-                                            </h4>
-                                        </div>
-                                        <p className="text-[14px] text-content-muted leading-relaxed mt-0.5 pl-7">
-                                            {tr("Достижение «зеленой зоны» PageSpeed (LCP < 1.2s, нулевой сдвиг макета CLS и моментальный интерактивный отклик INP).")}
-                                        </p>
-                                    </div>
-
-                                    <div>
-                                        <div className="flex items-baseline gap-2.5">
-                                            <span className="font-mono text-[15px] font-bold text-content-subtle">03</span>
-                                            <h4 className="text-[17px] font-bold text-content leading-snug">
-                                                {tr("Внедрение микроразметки Schema.org")}
-                                            </h4>
-                                        </div>
-                                        <p className="text-[14px] text-content-muted leading-relaxed mt-0.5 pl-7">
-                                            {tr("Настройка расширенных сниппетов (Rich Snippets) в поисковой выдаче: рейтинг, хлебные крошки, цены и блоки FAQ.")}
-                                        </p>
-                                    </div>
-
-                                    <div>
-                                        <div className="flex items-baseline gap-2.5">
-                                            <span className="font-mono text-[15px] font-bold text-content-subtle">04</span>
-                                            <h4 className="text-[17px] font-bold text-content leading-snug">
-                                                {tr("Сбор и кластеризация коммерческой семантики")}
-                                            </h4>
-                                        </div>
-                                        <p className="text-[14px] text-content-muted leading-relaxed mt-0.5 pl-7">
-                                            {tr("Отбор конверсионных ключевых запросов с привязкой к конкретным страницам каталога и услуг.")}
-                                        </p>
-                                    </div>
-
-                                    <div>
-                                        <div className="flex items-baseline gap-2.5">
-                                            <span className="font-mono text-[15px] font-bold text-content-subtle">05</span>
-                                            <h4 className="text-[17px] font-bold text-content leading-snug">
-                                                {tr("Оптимизация локального поиска (Local SEO)")}
-                                            </h4>
-                                        </div>
-                                        <p className="text-[14px] text-content-muted leading-relaxed mt-0.5 pl-7">
-                                            {tr("Оформление профилей Google My Business, Яндекс Бизнес и 2GIS для попадания в первые позиции на картах.")}
-                                        </p>
-                                    </div>
-
-                                    <div>
-                                        <div className="flex items-baseline gap-2.5">
-                                            <span className="font-mono text-[15px] font-bold text-content-subtle">06</span>
-                                            <h4 className="text-[17px] font-bold text-content leading-snug">
-                                                {tr("Глубокая веб-аналитика и трекинг конверсий")}
-                                            </h4>
-                                        </div>
-                                        <p className="text-[14px] text-content-muted leading-relaxed mt-0.5 pl-7">
-                                            {tr("Подключение Google Search Console и GA4 с фиксацией целей: нажатий на WhatsApp, отправки заявок и прямых звонков.")}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <div className="h-1.5 w-16 bg-neutral-700 rounded-b-md mx-auto mt-1" />
-                    </div>
-
-                    <div className="w-[85%] h-2 bg-gradient-to-b from-neutral-300 to-neutral-400 rounded-b-xl shadow-md" />
-                </div>
-
+                <DirectionsCards />
             </section>
 
-            {/* ========================================================= */}
-            {/* 2-Й ЭКРАН: 02 / НАШИ НАПРАВЛЕНИЯ                          */}
-            {/* ========================================================= */}
-            <section className="space-y-12 pt-4">
-
-                <div className="space-y-3 max-w-3xl">
-                    <div className="font-mono text-xs uppercase tracking-widest text-content-subtle font-semibold">
-                        {tr("02 / НАШИ НАПРАВЛЕНИЯ")}
-                    </div>
-                    <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-content leading-[1.15]">
-                        {tr("Комплексный рост")} <br />
-                        {tr("видимости в поисковиках")}
-                    </h2>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch">
-                    {SEO_DIRECTIONS.map((item) => {
-                        const Icon = item.icon;
-                        return (
-                            <div
-                                key={item.num}
-                                className="bg-neutral-50/70 hover:bg-neutral-50 rounded-panel border border-line/80 p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.01)] hover:border-line-strong"
-                            >
-                                <div className="space-y-5">
-                                    <div className="flex items-center justify-between">
-                                        <div className={`w-12 h-12 rounded-[18px] border flex items-center justify-center ${item.iconBg} ${item.iconColor}`}>
-                                            <Icon size={22} strokeWidth={2} />
-                                        </div>
-                                        <span className="font-mono text-xs font-bold text-content-subtle">
-                                            {tr(item.num)}
-                                        </span>
-                                    </div>
-
-                                    <div className="space-y-1.5">
-                                        <h3 className="text-2xl font-bold tracking-tight text-content">
-                                            {tr(item.title)}
-                                        </h3>
-                                        <p className="text-content-muted text-[16.2px] leading-relaxed min-h-[46px]">
-                                            {tr(item.description)}
-                                        </p>
-                                    </div>
-
-                                    <div className="p-3.5 rounded-xl bg-white border border-line/80 flex items-center justify-between text-[13.2px] font-mono">
-                                        <span className="text-content-subtle">{tr("Срок:")}</span>
-                                        <span className="font-bold text-content">
-                                            {tr(item.timeline)} <span className="font-normal text-content-muted">{tr("(срочно:")} {tr(item.express)})</span>
-                                        </span>
-                                    </div>
-
-                                    <div className="pt-2">
-                                        <div className="rounded-2xl bg-white border border-line/90 shadow-xs p-3 overflow-hidden">
-                                            <SeoDevicePairMockup type={item.type} />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="pt-6 border-t border-line/70 space-y-3 mt-6">
-                                    <span className="font-mono text-xs text-content-subtle uppercase tracking-wider font-semibold block">
-                                        {tr("Примеры задач:")}
-                                    </span>
-                                    <ul className="space-y-2 text-[14.5px] sm:text-[15.8px] text-content-secondary">
-                                        {item.examples.map((ex, idx) => (
-                                            <li key={idx} className="flex items-start gap-2.5">
-                                                <span className="w-1.5 h-1.5 rounded-full bg-blue-500/60 mt-2 shrink-0" />
-                                                <span className="leading-snug">{tr(ex)}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            </div>
-                        );
-                    })}
-                </div>
-
-                <div className="p-5 rounded-2xl bg-neutral-50/70 border border-line/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[14.5px] font-mono">
-                    <div className="flex items-center gap-2.5 text-neutral-800">
-                        <Flame size={18} className="text-amber-500 shrink-0" />
-                        <span>{tr("Срочный технический аудит: базовый срез — 3 дня, внедрение структуры — 7 дней, полный запуск — 14 дней")}</span>
-                    </div>
-                    <span className="font-bold text-content bg-white border border-line px-3.5 py-1.5 rounded-xl w-fit shadow-xs shrink-0">
-                        {tr("+20% К СТОИМОСТИ")}
-                    </span>
-                </div>
+            {/* 02 / ЧТО ВХОДИТ В РАБОТУ */}
+            <section className="space-y-14 sm:space-y-16">
+                <Reveal>
+                    <SectionHeader num="02" label="Что входит в работу">
+                        {tr("Понятный объём работ")} <span className="block text-neutral-300">{tr("в каждом направлении")}</span>
+                    </SectionHeader>
+                </Reveal>
+                <IncludesSection />
             </section>
 
-            {/* ========================================================= */}
-            {/* 3-Й ЭКРАН: 03 / ПРЕИМУЩЕСТВА                               */}
-            {/* ========================================================= */}
-            <section className="space-y-10 pt-4">
+            {/* 03 / РЕЗУЛЬТАТ И ОТЧЁТНОСТЬ */}
+            <section className="space-y-14 sm:space-y-20">
+                <Reveal>
+                    <SectionHeader num="03" label="Результат и отчётность">
+                        {tr("Прозрачно")} <span className="block text-neutral-300">{tr("на каждом этапе")}</span>
+                    </SectionHeader>
+                </Reveal>
+                <ExtraBlocks />
+            </section>
 
-                <div className="space-y-3 max-w-3xl">
-                    <div className="font-mono text-xs uppercase tracking-widest text-content-subtle font-semibold">
-                        {tr("03 / ПРЕИМУЩЕСТВА")}
-                    </div>
-                    <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-content leading-[1.12]">
-                        {tr("Что вы получаете")}
-                    </h2>
-                </div>
+            {/* 04 / ГАРАНТИИ */}
+            <section className="space-y-14 sm:space-y-16">
+                <Reveal>
+                    <SectionHeader num="04" label="Наши гарантии" />
+                </Reveal>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
-
-                    {/* КАРТОЧКА 1: Мгновенный отклик */}
-                    <div className="rounded-3xl bg-neutral-50/70 border border-line/80 p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6 hover:border-line-strong transition-all">
-                        <div className="space-y-3 flex-1 min-w-[200px]">
-                            <div className="w-11 h-11 rounded-2xl bg-accent-soft border border-accent-soft/80 flex items-center justify-center text-accent">
-                                <Gauge size={22} strokeWidth={2} />
-                            </div>
-                            <h3 className="text-xl font-bold tracking-tight text-content">
-                                {tr("Скорость загрузки")}
-                            </h3>
-                            <p className="text-content-muted text-[16.2px] leading-relaxed">
-                                {tr("Страницы открываются быстрее 1 секунды, снижая показатель отказов.")}
+                <div className="border-b border-neutral-200">
+                    <Reveal>
+                        <div className="group grid grid-cols-12 items-start gap-4 border-t border-neutral-200 py-10 sm:gap-6 sm:py-14">
+                            <p className="col-span-12 text-[32px] font-semibold leading-[1.05] tracking-[-0.045em] text-neutral-950 sm:col-span-10 sm:text-5xl lg:text-[64px]">
+                                {tr("Гарантия качества")}{" "}
+                                <span className="text-neutral-300 transition-colors duration-500 group-hover:text-neutral-500">
+                                    {tr("или 100% возврат средств")}
+                                </span>
                             </p>
-                        </div>
-
-                        <div className="relative w-full sm:w-[300px] h-[152px] flex items-center justify-center gap-3  shrink-0">
-                            <div className="p-3.5 rounded-2xl bg-white border border-line/90 shadow-sm flex flex-col items-center justify-center text-center space-y-1.5 w-[136px] shrink-0 z-10">
-                                <div className="relative w-[60px] h-[60px] rounded-full border-4 border-accent flex items-center justify-center font-extrabold text-[17px] text-accent">
-                                    100
-                                </div>
-                                <span className="text-[10px] font-mono text-neutral-700 leading-tight font-bold">
-                                    {tr("Google PageSpeed")}
+                            <div className="col-span-2 hidden justify-end pt-2 sm:flex">
+                                <span
+                                    className={`flex h-14 w-14 items-center justify-center rounded-full border border-neutral-200 text-neutral-950 transition-all duration-500 ${EASE} group-hover:-rotate-12 group-hover:border-neutral-950 group-hover:bg-neutral-950 group-hover:text-white`}
+                                >
+                                    <BadgeCheck size={22} strokeWidth={1.8} />
                                 </span>
                             </div>
-
-                            <div className="w-[152px] h-[118px] rounded-xl bg-white border border-line/90 shadow-2xs p-2.5 flex flex-col justify-between -ml-3.5">
-                                <div className="flex items-center gap-1 border-b border-neutral-100 pb-1">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-accent-bright" />
-                                    <span className="w-1.5 h-1.5 rounded-full bg-accent-bright" />
-                                    <span className="w-1.5 h-1.5 rounded-full bg-accent-bright" />
-                                </div>
-                                <div className="h-17 flex items-end">
-                                    <svg viewBox="0 0 100 40" className="w-full h-full text-accent">
-                                        <path
-                                            d="M0,35 Q20,25 45,10 T90,5 T100,4 L100,40 L0,40 Z"
-                                            fill="rgba(16, 185, 129, 0.12)"
-                                        />
-                                        <path
-                                            d="M0,35 Q20,25 45,10 T90,5 T100,4"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            strokeWidth="2.5"
-                                            strokeLinecap="round"
-                                        />
-                                    </svg>
-                                </div>
-                            </div>
                         </div>
-                    </div>
+                    </Reveal>
+                </div>
+            </section>
 
-                    {/* КАРТОЧКА 2: Высокая кликабельность (CTR) */}
-                    <div className="rounded-3xl bg-neutral-50/70 border border-line/80 p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6 hover:border-line-strong transition-all">
-                        <div className="space-y-3 flex-1 min-w-[200px]">
-                            <div className="w-11 h-11 rounded-2xl bg-accent-soft border border-accent-soft/80 flex items-center justify-center text-accent">
-                                <Target size={22} strokeWidth={2} />
-                            </div>
-                            <h3 className="text-xl font-bold tracking-tight text-content">
-                                {tr("Выделение в выдаче")}
-                            </h3>
-                            <p className="text-content-muted text-[16.2px] leading-relaxed">
-                                {tr("Расширенные сниппеты привлекают больше кликов, чем обычные ссылки.")}
+            {/* ФИНАЛЬНЫЙ CTA */}
+            <Reveal>
+                <section className="relative overflow-hidden rounded-[32px] bg-neutral-950 px-6 py-10 text-white sm:px-12 sm:py-12">
+                    <div aria-hidden className="absolute inset-0" style={gridLines("top right")} />
+
+                    <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+                        <div className="max-w-3xl space-y-3">
+                            <h2 className="text-[32px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl lg:text-[56px]">
+                                {tr("Обсудим SEO для вашего сайта")}
+                            </h2>
+                            <p className="max-w-md text-[15px] leading-relaxed text-neutral-400 sm:text-base">
+                                {tr("Начнём с аудита и покажем, что можно улучшить.")}
                             </p>
                         </div>
 
-                        <div className="relative w-full sm:w-[300px] h-[152px] flex items-center justify-center
-                         shrink-0">
-                            <div className="w-full max-w-[268px] p-3.5 rounded-2xl bg-white border border-line/90 shadow-sm space-y-1.5">
-                                <div className="flex items-center gap-1 text-[9px] font-mono text-accent">
-                                    <span>★★★★★ 5.0</span>
-                                    <span className="text-content-subtle">{tr("• 48 отзывов")}</span>
-                                </div>
-                                <div className="text-[12px] font-bold text-blue-600 leading-tight">
-                                    {tr("Разработка сайтов и CRM — Vital Tech")}
-                                </div>
-                                <div className="text-[9.5px] text-content-muted leading-tight">
-                                    {tr("Гарантия 30 дней. Исходный код ваш. Срок от 3 дней.")}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* КАРТОЧКА 3: Целевые лиды */}
-                    <div className="rounded-3xl bg-neutral-50/70 border border-line/80 p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6 hover:border-line-strong transition-all">
-                        <div className="space-y-3 flex-1 min-w-[200px]">
-                            <div className="w-11 h-11 rounded-2xl bg-accent-soft border border-accent-soft/80 flex items-center justify-center text-accent">
-                                <TrendingUp size={22} strokeWidth={2} />
-                            </div>
-                            <h3 className="text-xl font-bold tracking-tight text-content">
-                                {tr("Поток горячих заявок")}
-                            </h3>
-                            <p className="text-content-muted text-[16.2px] leading-relaxed">
-                                {tr("Пользователи находят вас сами в момент готовности заказать.")}
-                            </p>
-                        </div>
-
-                        <div className="relative w-full sm:w-[300px] h-[152px] flex items-center justify-center  shrink-0">
-                            <div className="w-full max-w-[268px] p-4 rounded-2xl bg-white border border-line/90 shadow-sm space-y-2.5">
-                                <div className="flex items-center justify-between font-mono text-xs">
-                                    <span className="text-content-muted">{tr("Органика:")}</span>
-                                    <span className="font-bold text-accent">{tr("+184% MoM")}</span>
-                                </div>
-                                <div className="w-full bg-surface-muted h-2 rounded-full overflow-hidden">
-                                    <div className="bg-accent h-full w-[78%] rounded-full" />
-                                </div>
-                                <div className="flex justify-between text-[10px] font-mono text-content-subtle">
-                                    <span>{tr("CTR: 8.4%")}</span>
-                                    <span>{tr("Лиды: Высокий чек")}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* КАРТОЧКА 4: Белые методы */}
-                    <div className="rounded-3xl bg-neutral-50/70 border border-line/80 p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6 hover:border-line-strong transition-all">
-                        <div className="space-y-3 flex-1 min-w-[200px]">
-                            <div className="w-11 h-11 rounded-2xl bg-accent-soft border border-accent-soft/80 flex items-center justify-center text-accent">
-                                <ShieldCheck size={22} strokeWidth={2} />
-                            </div>
-                            <h3 className="text-xl font-bold tracking-tight text-content">
-                                {tr("Защита от санкций")}
-                            </h3>
-                            <p className="text-content-muted text-[16.2px] leading-relaxed">
-                                {tr("Работаем только по официальным рекомендациям Google Search.")}
-                            </p>
-                        </div>
-
-                        <div className="relative w-full sm:w-[300px] h-[152px] flex items-center justify-center  shrink-0">
-                            <div className="w-full max-w-[258px] p-4 rounded-2xl bg-[#111827] text-white shadow-lg space-y-2">
-                                {[
-                                    "Чистый код",
-                                    "Без накруток",
-                                    "Canonical теги",
-                                    "SSL безопасность",
-                                ].map((item, idx) => (
-                                    <div key={idx} className="flex items-center justify-between text-[12.6px]">
-                                        <div className="flex items-center gap-2">
-                                            <div className="w-3.5 h-3.5 rounded-full bg-accent/20 text-accent-bright flex items-center justify-center">
-                                                <Check size={9} strokeWidth={3} />
-                                            </div>
-                                            <span className="text-neutral-300 font-medium">{tr(item)}</span>
-                                        </div>
-                                        {idx === 3 && (
-                                            <span className="px-2 py-0.5 rounded bg-accent/20 text-accent-bright font-bold text-[9.5px]">
-                                                100%
-                                            </span>
-                                        )}
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </section>
-
-            {/* ========================================================= */}
-            {/* 4-Й ЭКРАН: 04 / ПРОЦЕСС — НА ВСЮ ШИРИНУ                    */}
-            {/* ========================================================= */}
-            <section className="space-y-8 pt-4">
-                <div className="space-y-3 max-w-3xl">
-                    <div className="flex items-center gap-2.5">
-                        <span className="px-2.5 py-0.5 rounded-full bg-surface-muted text-content-secondary font-mono text-xs font-semibold">
-                            04
-                        </span>
-                        <span className="text-base sm:text-lg font-bold text-content tracking-tight">
-                            {tr("Процесс — как всё происходит")}
-                        </span>
-                    </div>
-                    <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-content leading-[1.12]">
-                        {tr("От аудита до первых позиций.")}
-                    </h2>
-                </div>
-
-                <div className="rounded-panel bg-white border border-line/90 shadow-[0_10px_35px_rgba(0,0,0,0.02)] p-8 sm:p-12 divide-y divide-neutral-100">
-
-                    {/* 01 Анализируем */}
-                    <div className="pb-8 space-y-1.5">
-                        <div className="flex items-center gap-3">
-                            <span className="font-mono text-sm text-content-subtle font-semibold">01</span>
-                            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-content">
-                                {tr("Анализируем")}
-                            </h3>
-                        </div>
-                        <p className="text-content-muted text-[15.4px] sm:text-[16.5px] leading-relaxed pl-7">
-                            {tr("Проводим глубокий технический аудит и исследуем конкурентов в вашей нише.")}
-                        </p>
-                    </div>
-
-                    {/* 02 Собираем семантику */}
-                    <div className="py-8 space-y-1.5">
-                        <div className="flex items-center gap-3">
-                            <span className="font-mono text-sm text-content-subtle font-semibold">02</span>
-                            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-content">
-                                {tr("Собираем ядро")}
-                            </h3>
-                        </div>
-                        <p className="text-content-muted text-[15.4px] sm:text-[16.5px] leading-relaxed pl-7">
-                            {tr("Формируем список реальных поисковых запросов и проектируем структуру страниц.")}
-                        </p>
-                    </div>
-
-                    {/* 03 Внедряем */}
-                    <div className="py-8 space-y-1.5">
-                        <div className="flex items-center gap-3">
-                            <span className="font-mono text-sm text-content-subtle font-semibold">03</span>
-                            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-content">
-                                {tr("Внедряем код")}
-                            </h3>
-                        </div>
-                        <p className="text-content-muted text-[15.4px] sm:text-[16.5px] leading-relaxed pl-7">
-                            {tr("Ускоряем загрузку, добавляем микроразметку Schema.org и настраиваем метатеги.")}
-                        </p>
-                    </div>
-
-                    {/* 04 Индексируем */}
-                    <div className="py-8 space-y-1.5">
-                        <div className="flex items-center gap-3">
-                            <span className="font-mono text-sm text-content-subtle font-semibold">04</span>
-                            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-content">
-                                {tr("Индексируем")}
-                            </h3>
-                        </div>
-                        <p className="text-content-muted text-[15.4px] sm:text-[16.5px] leading-relaxed pl-7">
-                            {tr("Отправляем карты в Google Search Console и Яндекс Вебмастер для быстрой переиндексации.")}
-                        </p>
-                    </div>
-
-                    {/* 05 Контролируем */}
-                    <div className="pt-8 space-y-1.5">
-                        <div className="flex items-center gap-3">
-                            <span className="font-mono text-sm text-accent font-semibold">05</span>
-                            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-content">
-                                {tr("Контролируем")}
-                            </h3>
-                        </div>
-                        <p className="text-content-muted text-[15.4px] sm:text-[16.5px] leading-relaxed pl-7">
-                            {tr("30 дней отслеживаем позиции и передаем детальный отчет с графиками трафика.")}
-                        </p>
-                    </div>
-
-                </div>
-            </section>
-
-            {/* ========================================================= */}
-            {/* 5-Й ЭКРАН: 05 / НАШИ ГАРАНТИИ (ГОРИЗОНТАЛЬНЫЙ ТЕКСТ)        */}
-            {/* ========================================================= */}
-            <section className="space-y-10 pt-4">
-                <div className="flex items-center gap-2.5">
-                    <span className="px-2.5 py-0.5 rounded-full bg-surface-muted text-content-secondary font-mono text-xs font-semibold">
-                        05
-                    </span>
-                    <span className="text-base sm:text-lg font-bold text-content tracking-tight">
-                        {tr("Наши гарантии")}
-                    </span>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 divide-y md:divide-y-0 md:divide-x divide-line/80">
-
-                    {/* 1 */}
-                    <div className="group pt-6 md:pt-0 md:pr-8 transition-transform duration-300">
-                        <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-black tracking-tight text-content leading-[1.12]">
-                            {tr("100% качество.")} <br />
-                            <span className="text-content-subtle font-bold group-hover:text-content-secondary transition-colors">
-                                {tr("или вернем всю сумму")}
+                        <Link
+                            href="/contacts"
+                            className="group inline-flex w-full shrink-0 items-center justify-between gap-4 rounded-full bg-white py-2 pl-7 pr-2 font-mono text-sm font-bold uppercase tracking-wider text-neutral-950 transition-all duration-300 hover:bg-neutral-100 active:scale-95 sm:w-auto sm:justify-center"
+                        >
+                            <span>{tr("Обсудить SEO")}</span>
+                            <span
+                                className={`flex h-11 w-11 items-center justify-center rounded-full bg-neutral-950 text-white transition-transform duration-500 ${EASE} group-hover:rotate-45`}
+                            >
+                                <ArrowUpRight size={18} />
                             </span>
-                        </h3>
+                        </Link>
                     </div>
-
-                    {/* 2 */}
-                    <div className="group pt-8 md:pt-0 md:px-8 transition-transform duration-300">
-                        <h3 className="text-2xl sm:text-3xl lg:text-[32px] font-black tracking-tight text-content leading-[1.14]">
-                            {tr("Только белые")} <br className="hidden lg:inline" />
-                            {tr("методы SEO.")} <br />
-                            <span className="text-content-subtle font-bold group-hover:text-content-secondary transition-colors">
-                                {tr("Без риска фильтров поисковиков.")}
-                            </span>
-                        </h3>
-                    </div>
-
-                    {/* 3 */}
-                    <div className="group pt-8 md:pt-0 md:pl-8 transition-transform duration-300">
-                        <h3 className="text-2xl sm:text-3xl lg:text-[28px] font-black tracking-tight text-content leading-[1.18]">
-                            {tr("Фиксируем стоимость")} <br className="hidden lg:inline" />
-                            {tr("в официальном договоре —")} <br />
-                            <span className="text-content-subtle font-bold group-hover:text-content-secondary transition-colors">
-                                {tr("цена абсолютно не меняется.")}
-                            </span>
-                        </h3>
-                    </div>
-
-                </div>
-            </section>
-
-            {/* ========================================================= */}
-            {/* 6-Й ЭКРАН: Финальный CTA                                 */}
-            {/* ========================================================= */}
-            <section className="bg-ink text-white rounded-panel p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl">
-                <div className="space-y-2 text-center lg:text-left">
-                    <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                        {tr("Выведем сайт в ТОП с гарантией по договору")}
-                    </h2>
-                    <p className="text-content-subtle text-xs sm:text-sm">
-                        {tr("Фиксированная цена, рост показателей Core Web Vitals и соблюдение сроков.")}
-                    </p>
-                </div>
-
-                <Link
-                    href="/contacts"
-                    className="group inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-white hover:bg-surface-muted text-content font-mono text-sm font-bold uppercase tracking-wider transition-all duration-200 shadow-md hover:shadow-lg active:scale-95 shrink-0"
-                >
-                    <span>{tr("Обсудить SEO")}</span>
-                    <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
-            </section>
-
+                </section>
+            </Reveal>
         </main>
     );
 }

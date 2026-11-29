@@ -244,39 +244,39 @@ export function ProQuizSandbox({ isZoomed }: { isZoomed: boolean }) {
                                     <button
                                         type="button"
                                         onClick={() => setActiveAction("find")}
-                                        className={`px-4 py-2 rounded-full text-xs font-bold font-sans transition-all cursor-pointer flex items-center gap-1.5 ${
+                                        className={`px-3 sm:px-4 py-2 rounded-full text-xs font-bold font-sans whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
                                             activeAction === "find"
                                                 ? "bg-blue-600 text-white shadow-md"
                                                 : "text-content-subtle hover:text-white"
                                         }`}
                                     >
-                                        <span>🔍</span>
+                                        <span className="hidden sm:inline">🔍</span>
                                         <span>{t.findPlayers}</span>
                                     </button>
 
                                     <button
                                         type="button"
                                         onClick={handlePredict}
-                                        className={`px-4 py-2 rounded-full text-xs font-bold font-sans transition-all cursor-pointer flex items-center gap-1.5 ${
+                                        className={`px-3 sm:px-4 py-2 rounded-full text-xs font-bold font-sans whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
                                             activeAction === "predict"
                                                 ? "bg-blue-600 text-white shadow-md"
                                                 : "text-content-subtle hover:text-white"
                                         }`}
                                     >
-                                        <span>🎯</span>
+                                        <span className="hidden sm:inline">🎯</span>
                                         <span>{t.predict}</span>
                                     </button>
 
                                     <button
                                         type="button"
                                         onClick={() => setActiveAction("practice")}
-                                        className={`px-4 py-2 rounded-full text-xs font-bold font-sans transition-all cursor-pointer flex items-center gap-1.5 ${
+                                        className={`px-3 sm:px-4 py-2 rounded-full text-xs font-bold font-sans whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
                                             activeAction === "practice"
                                                 ? "bg-purple-600 text-white shadow-md"
                                                 : "text-content-subtle hover:text-white"
                                         }`}
                                     >
-                                        <span>🎓</span>
+                                        <span className="hidden sm:inline">🎓</span>
                                         <span>{t.practice}</span>
                                     </button>
                                 </div>
@@ -295,7 +295,7 @@ export function ProQuizSandbox({ isZoomed }: { isZoomed: boolean }) {
                             <button
                                 type="button"
                                 onClick={() => setActiveTab("league")}
-                                className={`py-3 px-2 rounded-xl text-xs font-bold font-mono tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 border ${
+                                className={`py-3 px-2 rounded-xl text-[10px] sm:text-xs font-bold font-mono tracking-wide sm:tracking-wider whitespace-nowrap transition-all cursor-pointer flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border ${
                                     activeTab === "league"
                                         ? "bg-[#101935] text-white border-[#101935] shadow-md"
                                         : "bg-white text-neutral-700 border-line-strong hover:bg-neutral-50"
@@ -308,7 +308,7 @@ export function ProQuizSandbox({ isZoomed }: { isZoomed: boolean }) {
                             <button
                                 type="button"
                                 onClick={() => setActiveTab("bio")}
-                                className={`py-3 px-2 rounded-xl text-xs font-bold font-mono tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 border ${
+                                className={`py-3 px-2 rounded-xl text-[10px] sm:text-xs font-bold font-mono tracking-wide sm:tracking-wider whitespace-nowrap transition-all cursor-pointer flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border ${
                                     activeTab === "bio"
                                         ? "bg-[#101935] text-white border-[#101935] shadow-md"
                                         : "bg-white text-neutral-700 border-line-strong hover:bg-neutral-50"
@@ -321,7 +321,7 @@ export function ProQuizSandbox({ isZoomed }: { isZoomed: boolean }) {
                             <button
                                 type="button"
                                 onClick={() => setActiveTab("matrix")}
-                                className={`py-3 px-2 rounded-xl text-xs font-bold font-mono tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 border ${
+                                className={`py-3 px-2 rounded-xl text-[10px] sm:text-xs font-bold font-mono tracking-wide sm:tracking-wider whitespace-nowrap transition-all cursor-pointer flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 border ${
                                     activeTab === "matrix"
                                         ? "bg-[#101935] text-white border-[#101935] shadow-md"
                                         : "bg-white text-neutral-700 border-line-strong hover:bg-neutral-50"
