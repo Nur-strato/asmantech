@@ -1,0 +1,51 @@
+# Asman Tech
+
+> Full-cycle IT & product engineering studio based in Bishkek, Kyrgyzstan. We design and build high-speed Next.js websites, native and cross-platform iOS & Android mobile applications, 24/7 AI chatbots (Website, WhatsApp Business API, Instagram Direct, corporate RAG), interactive 3D/WebGL experiences, technical SEO, and OWASP Top 10 security & code audits — under official contract with fixed deadlines and a quality guarantee.
+
+- Website: https://www.asmantech.com
+- Languages: Russian (default), English (`/en`), Kyrgyz (`/kg`) — all core pages, services, and case studies available in all 3 languages
+- Location: Bishkek, Kyrgyzstan (serving Kyrgyzstan, Kazakhstan, Uzbekistan, CIS, and the United States)
+- Phone / WhatsApp: +996 755 275 270 (https://wa.me/996755275270)
+- Telegram: @AsmanTech (https://t.me/AsmanTech)
+- Email: hello@asmantech.com
+- Sitemap: https://www.asmantech.com/sitemap.xml
+
+## Core Pages
+
+- [Home (RU)](https://www.asmantech.com): Overview of services, featured work, process, guarantees, and callback request.
+- [Home (EN)](https://www.asmantech.com/en): English overview of Asman Tech IT services and portfolio.
+- [Home (KY)](https://www.asmantech.com/kg): Kyrgyz overview of Asman Tech IT services and portfolio.
+- [About Us & Team](https://www.asmantech.com/about): Studio profile, Bishkek engineering team, legal transparency, and contacts.
+- [IT Solutions](https://www.asmantech.com/solutions): Full catalog of engineering and infrastructure services.
+- [Portfolio & Case Studies](https://www.asmantech.com/projects): Realized websites, platforms, and interactive live demos.
+- [Quality Guarantees](https://www.asmantech.com/guarantee): 8 contractual quality guarantees, source code handover, and money-back policy.
+- [Special Offers](https://www.asmantech.com/offers): Current promotions and packages.
+- [Career & Partnerships](https://www.asmantech.com/career): Open roles, business partnerships, and ambassador program.
+- [Contacts](https://www.asmantech.com/contacts): Direct contact channels and free project estimation form.
+- [Privacy Policy](https://www.asmantech.com/privacy) & [Terms of Service](https://www.asmantech.com/terms)
+
+## Services & Starting Pricing (KGS)
+
+- [Website Development](https://www.asmantech.com/solutions/web-dev): Landing pages (from 15,000 KGS), corporate websites (from 45,000 KGS), and custom Next.js web platforms (from 100,000 KGS).
+- [Mobile App Development](https://www.asmantech.com/solutions/mobile-apps): Native [iOS (Swift)](https://www.asmantech.com/solutions/mobile-apps/ios) (from 139,000 KGS), native [Android (Kotlin)](https://www.asmantech.com/solutions/mobile-apps/android) (from 139,000 KGS), and [Cross-Platform (React Native / Flutter)](https://www.asmantech.com/solutions/mobile-apps/cross) (from 190,000 KGS).
+- [3D Interactive & Visualization](https://www.asmantech.com/solutions/3d-design): [3D Websites (Three.js/WebGL)](https://www.asmantech.com/solutions/3d-design/3d-websites) (from 59,000 KGS), [3D Product Visualization](https://www.asmantech.com/solutions/3d-design/product-visualization) (from 4,900 KGS), and [Architectural 3D Visualization](https://www.asmantech.com/solutions/3d-design/architectural-visualization) (from 500 KGS/m²).
+- [AI Chatbots & Automation](https://www.asmantech.com/solutions/ai-chatbots): [Website AI Chatbot](https://www.asmantech.com/solutions/ai-chatbots/website) (19,000 KGS setup + monthly plan), [WhatsApp Business API Bot](https://www.asmantech.com/solutions/ai-chatbots/whatsapp) (29,000 KGS setup), [Instagram Direct Bot](https://www.asmantech.com/solutions/ai-chatbots/instagram) (29,000 KGS setup), [AI All-in-One Omnichannel](https://www.asmantech.com/solutions/ai-chatbots/all-in-one) (59,000 KGS setup), and [Corporate RAG Assistant](https://www.asmantech.com/solutions/ai-chatbots/corporate) (79,000 KGS setup).
+- [Technical & Security Audits](https://www.asmantech.com/solutions/security-audit): [Performance Audit](https://www.asmantech.com/solutions/security-audit/performance-audit) (9,900 KGS), [Code Audit](https://www.asmantech.com/solutions/security-audit/code-audit) (11,900 KGS), [UI/UX Audit](https://www.asmantech.com/solutions/security-audit/ui-ux-audit) (11,900 KGS), and [Security Audit (OWASP Top 10)](https://www.asmantech.com/solutions/security-audit/security-audit) (29,900 KGS).
+- [SEO Optimization & Promotion](https://www.asmantech.com/solutions/seo-opt): [Technical SEO Audit](https://www.asmantech.com/solutions/seo-opt/seo-audit) (7,900 KGS), [On-Page SEO Optimization](https://www.asmantech.com/solutions/seo-opt/seo-optimization) (39,000 KGS), [Monthly SEO Promotion](https://www.asmantech.com/solutions/seo-opt/seo-promotion) (19,000 KGS/mo), and [SEO Promotion MAX](https://www.asmantech.com/solutions/seo-opt/seo-promotion-max) (34,900 KGS/mo).
+
+## Infrastructure Services
+
+- [Hosting & VPS Servers](https://www.asmantech.com/solutions/additional/hosting-server): Cloud hosting and VPS setup from 499 KGS/mo with backups, CDN, and CI/CD.
+- [Domains & DNS](https://www.asmantech.com/solutions/additional/domains): International domain registration (.com, .net, .org, .io, .dev) from 1,899 KGS and DNS/email configuration.
+- [Custom Admin Panels & CRM](https://www.asmantech.com/solutions/additional/admin-panel): Tailored dashboards for content, orders, roles, and analytics.
+- [Technical Maintenance](https://www.asmantech.com/solutions/additional/technical-maintenance): Ongoing SLA support, monitoring, security patches, and feature updates.
+
+## Selected Case Studies
+
+- [AUCAHACK](https://www.asmantech.com/projects/aucahack): Academic student hub with schedule planning, tutor evaluations, and GPA forecasting (https://aucahack.com).
+- [Konurat Construction](https://www.asmantech.com/projects/konurat): Corporate website and lead-acquisition platform for a construction & development holding.
+- [ProQuizKG](https://www.asmantech.com/projects/proquiz): Real-time inter-university quiz tournament engine and live scoring platform across 20+ universities.
+- [Alfa Park](https://www.asmantech.com/projects/alfapark): Driver acquisition platform, live earnings calculator, online onboarding, and manager CRM for an official WB Taxi partner.
+- [AUCA Quiz Club](https://www.asmantech.com/projects/quizclub): Tournament hub for the AUCA intellectual league with team registration, standings, and organizer dashboard.
+- [AllQuiz](https://www.asmantech.com/projects/allquiz): Jeopardy-style quiz engine with drag-and-drop board builder, tournament lobbies, and analytics.
+- [Knopka](https://www.asmantech.com/projects/knopka): Lead-generating website with pricing calculator and local technical SEO for a Bishkek accounting firm (https://knopka.kg).

@@ -1,0 +1,87 @@
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Briefcase, Handshake, Megaphone, type LucideIcon } from "lucide-react";
+import { getRouteMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/seo/breadcrumbs";
+import { RouteJsonLd } from "@/components/seo/json-ld";
+import { ThemedPage } from "@/components/home/themed-page";
+import { GlowLink } from "@/components/home/glow-link";
+import { Reveal } from "@/components/home/reveal";
+import { CARD, CONTAINER, CornerCircle, DARK_CARD, DarkCardBackdrop, FOCUS, PrimaryButton, SHEET } from "@/components/home/ui";
+
+type Props = { params: Promise<{ locale: string }> };
+
+// Три направления сотрудничества. id — якорь (/career#vacancies), key — префикс ключей в messages → "Career".
+// Первая карточка выделена тёмной — как первая услуга на главной.
+const SECTIONS: { id: string; key: "vacancies" | "partners" | "ambassadors"; icon: LucideIcon }[] = [
+    { id: "vacancies", key: "vacancies", icon: Briefcase },
+    { id: "partners", key: "partners", icon: Handshake },
+    { id: "ambassadors", key: "ambassadors", icon: Megaphone },
+];
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { locale } = await params;
+    return getRouteMetadata("career", locale);
+}
+
+export default async function CareerPage({ params }: Props) {
+    const { locale } = await params;
+    setRequestLocale(locale);
+    const t = await getTranslations({ locale, namespace: "Career" });
+
+    return (
+        <ThemedPage>
+            <RouteJsonLd routeKey="career" locale={locale} pageType="WebPage" />
+            <Breadcrumbs routeKey="career" locale={locale} />
+            <main className={`${CONTAINER} pt-28 sm:pt-32`}>
+                <div className={`${SHEET} space-y-10 sm:space-y-12`}>
+                    <div>
+                        <h1 className="text-balance text-[44px] font-semibold leading-[0.95] tracking-[-0.055em] text-home-fg sm:text-[64px] lg:text-[80px]">
+                            {t("title")}
+                        </h1>
+                        <p className="mt-4 max-w-[52ch] text-pretty text-[17px] leading-relaxed text-home-muted sm:text-[19px]">{t("lead")}</p>
+                    </div>
+
+                    <ul className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-3">
+                        {SECTIONS.map(({ id, key, icon: Icon }, i) => {
+                            const featured = i === 0;
+                            return (
+                                <li key={id} id={id} className="scroll-mt-28">
+                                    <Reveal delay={i * 80} className="h-full">
+                                        <GlowLink
+                                            href="/contacts"
+                                            dark={featured}
+                                            className={`flex h-full min-h-[260px] flex-col p-6 sm:min-h-[300px] sm:p-8 ${featured ? DARK_CARD : `${CARD} text-home-fg`} ${FOCUS}`}
+                                        >
+                                            {featured && <DarkCardBackdrop />}
+                                            <span className="relative flex items-start justify-between gap-4">
+                                                <Icon size={28} strokeWidth={1.6} aria-hidden="true" className={featured ? "text-white" : "text-home-fg"} />
+                                                <CornerCircle dark={featured} />
+                                            </span>
+                                            <span
+                                                className={`relative mt-auto block pt-12 text-[26px] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-[30px] ${
+                                                    featured ? "text-white" : ""
+                                                }`}
+                                            >
+                                                {t(`${key}Title`)}
+                                            </span>
+                                            <span className={`relative mt-2 block text-[15px] leading-snug sm:text-[16px] ${featured ? "text-neutral-400" : "text-home-muted"}`}>
+                                                {t(`${key}Text`)}
+                                            </span>
+                                        </GlowLink>
+                                    </Reveal>
+                                </li>
+                            );
+                        })}
+                    </ul>
+
+                    <Reveal>
+                        <div className="flex justify-start">
+                            <PrimaryButton href="/contacts">{t("cta")}</PrimaryButton>
+                        </div>
+                    </Reveal>
+                </div>
+            </main>
+        </ThemedPage>
+    );
+}
