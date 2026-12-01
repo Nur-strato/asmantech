@@ -60,7 +60,7 @@ export const PARTNERS_DATA: PartnerData[] = [
             "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
         ],
         logo: (
-            <svg viewBox="0 0 64 64" className="w-14 h-14" fill="none" stroke="#0A1A2F" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+            <svg viewBox="0 0 64 64" className="w-14 h-14" fill="none" stroke="#0A0A0A" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M18 10V52" />
                 <path d="M18 31L38 12" />
                 <path d="M26 23.5L46 52" />
@@ -89,7 +89,7 @@ export const PARTNERS_DATA: PartnerData[] = [
         ],
         logo: (
             <svg viewBox="0 0 64 64" className="w-14 h-14" fill="none">
-                <path d="M16 26C14 34 18 44 26 50M48 26C50 34 46 44 38 50" stroke="#0F172A" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="1 4" />
+                <path d="M16 26C14 34 18 44 26 50M48 26C50 34 46 44 38 50" stroke="#0A0A0A" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="1 4" />
                 <path d="M12 28C11 36 15 47 24 53M52 28C53 36 49 47 40 53" stroke="#B91C1C" strokeWidth="2" strokeLinecap="round" strokeDasharray="3 4" />
                 <path d="M24 16H40V30C40 34.4 36.4 38 32 38C27.6 38 24 34.4 24 30V16Z" fill="#B91C1C" />
                 <path d="M24 20H18C16.9 20 16 20.9 16 22V24C16 27.3 18.7 30 22 30H24V20Z" stroke="#B91C1C" strokeWidth="2" />
@@ -133,7 +133,7 @@ export const PARTNERS_DATA: PartnerData[] = [
                         opacity="0.7"
                     />
                 </svg>
-                <span className="text-[14px] font-sans font-black tracking-tight text-[#0A1A2F] mt-1">
+                <span className="text-[14px] font-sans font-black tracking-tight text-[#0A0A0A] mt-1">
                     Alfa<span className="font-light">Park</span>
                 </span>
             </div>
@@ -159,7 +159,7 @@ export const PARTNERS_DATA: PartnerData[] = [
             <svg viewBox="0 0 64 64" className="w-14 h-14" fill="none">
                 <path
                     d="M20 12V52M20 32L42 12M28 24L44 52"
-                    stroke="#0A1A2F"
+                    stroke="#0A0A0A"
                     strokeWidth="5"
                     strokeLinecap="round"
                     strokeLinejoin="round"

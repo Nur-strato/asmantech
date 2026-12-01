@@ -1,19 +1,20 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import NextLink from "next/link";
 import { useLocale } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { usePathname } from "@/i18n/navigation";
 import { ChevronDown, Check } from "lucide-react";
+import { localizedPath } from "@/lib/seo";
 
 const LOCALES = [
-    { code: "ru", label: "Русский", short: "RU" },
-    { code: "en", label: "English", short: "EN" },
-    { code: "kg", label: "Кыргызча", short: "KG" },
-];
+    { code: "ru", hreflang: "ru", label: "Русский", short: "RU" },
+    { code: "en", hreflang: "en", label: "English", short: "EN" },
+    { code: "kg", hreflang: "ky", label: "Кыргызча", short: "KG" },
+] as const;
 
 export function LocaleSwitcher({ className = "", dark = false }: { className?: string; dark?: boolean }) {
     const locale = useLocale();
-    const router = useRouter();
     const pathname = usePathname();
 
     const [isOpen, setIsOpen] = useState(false);
@@ -33,18 +34,14 @@ export function LocaleSwitcher({ className = "", dark = false }: { className?: s
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
-    const switchLocale = (newLocale: string) => {
-        setIsOpen(false);
-        // Заменяем URL на новый язык без перезагрузки страницы
-        router.replace(pathname, { locale: newLocale });
-    };
-
     return (
         <div className={`relative ${className}`} ref={dropdownRef}>
             {/* Главная кнопка */}
             <button
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
+                aria-expanded={isOpen}
+                aria-haspopup="menu"
                 className={`flex items-center gap-1.5 px-4 py-2.5 rounded-full transition-all duration-200 active:scale-95 cursor-pointer ${
                     dark ? "bg-white/[0.08] text-white hover:bg-white/[0.14]" : "bg-surface-muted hover:bg-neutral-200/80 text-content"
                 }`}
@@ -61,7 +58,7 @@ export function LocaleSwitcher({ className = "", dark = false }: { className?: s
                 />
             </button>
 
-            {/* Выпадающий список */}
+            {/* Выпадающий список с прямыми каноническими <a href> ссылками (без 307-редиректа /ru) */}
             <div
                 className={`absolute right-0 lg:left-1/2 lg:-translate-x-1/2 bottom-full mb-2 lg:bottom-auto lg:top-full lg:mt-2 w-40 bg-white rounded-[20px] shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-neutral-100 p-1.5 transition-all duration-300 z-50 ${
                     isOpen
@@ -70,10 +67,12 @@ export function LocaleSwitcher({ className = "", dark = false }: { className?: s
                 }`}
             >
                 {LOCALES.map((l) => (
-                    <button
+                    <NextLink
                         key={l.code}
-                        type="button"
-                        onClick={() => switchLocale(l.code)}
+                        href={localizedPath(l.code, pathname)}
+                        hrefLang={l.hreflang}
+                        replace
+                        onClick={() => setIsOpen(false)}
                         className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-[15px] transition-colors cursor-pointer ${
                             l.code === locale
                                 ? "bg-surface-muted font-bold text-content"
@@ -82,7 +81,7 @@ export function LocaleSwitcher({ className = "", dark = false }: { className?: s
                     >
                         <span>{l.label}</span>
                         {l.code === locale && <Check size={16} strokeWidth={2.5} className="text-content" />}
-                    </button>
+                    </NextLink>
                 ))}
             </div>
         </div>

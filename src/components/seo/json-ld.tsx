@@ -1,44 +1,432 @@
-export function JsonLd() {
-    const schemaData = {
+import {
+    BRAND,
+    LOCALE_SEO,
+    SEO_ROUTES,
+    SITE_URL,
+    getRouteBreadcrumbs,
+    getRouteServiceInfo,
+    localizedUrl,
+    normalizeLocale,
+    type BreadcrumbItem,
+    type StaticRouteKey,
+} from "@/lib/seo";
+
+const ORG_ID = `${SITE_URL}/#organization`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
+const AREA_SERVED = [
+    { "@type": "Country", name: "Kyrgyzstan" },
+    { "@type": "Country", name: "Kazakhstan" },
+    { "@type": "Country", name: "Uzbekistan" },
+    { "@type": "Country", name: "United States" },
+];
+
+const OFFER_CATALOG_KEYS = [
+    "solutions-web-dev",
+    "solutions-mobile-apps",
+    "solutions-3d-design",
+    "solutions-ai-chatbots",
+    "solutions-security-audit",
+    "solutions-seo-opt",
+] as const;
+
+function serializeJsonLd(data: unknown): string {
+    return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+export function JsonLdScript({ data }: { data: Record<string, unknown> }) {
+    return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }} />;
+}
+
+/**
+ * Базовый граф Schema.org для всего сайта: Organization + WebSite.
+ * Все дочерние сущности (WebPage, BreadcrumbList, Service, CreativeWork) ссылаются сюда через @id.
+ */
+export function SiteJsonLd({ locale: rawLocale }: { locale: string }) {
+    const locale = normalizeLocale(rawLocale);
+    const homeCopy = SEO_ROUTES.home.locales[locale];
+
+    const graph = {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "Asman Tech",
-        "legalName": "Asman Tech IT Agency",
-        "url": "https://www.asmantech.com",
-        "logo": "https://www.asmantech.com/icon.png",
-        "image": "https://www.asmantech.com/og-image.png",
-        "description": "Разработка инновационных веб-платформ, мобильных приложений, Telegram-ботов и систем автоматизации бизнеса под ключ.",
-        "telephone": "+996-XXX-XX-XX-XX", // укажи актуальный рабочий номер
-        "email": "contact@asmantech.com", // укажи актуальную почту
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Bishkek",
-            "addressCountry": "KG",
-        },
-        "priceRange": "$$",
-        "areaServed": [
-            { "@type": "Country", "name": "Kyrgyzstan" },
-            { "@type": "Country", "name": "Kazakhstan" },
-            { "@type": "Country", "name": "United States" },
-        ],
-        "knowsAbout": [
-            "Web Development",
-            "Next.js",
-            "Full-Stack Development",
-            "Process Automation",
-            "Telegram Bot Ecosystem",
-        ],
-        "sameAs": [
-            "https://github.com/Nur-strato",
-            "https://www.instagram.com/asmantech", // укажи ваши соцсети
-            "https://t.me/asmantech",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": ORG_ID,
+                name: BRAND.name,
+                legalName: BRAND.legalName,
+                url: SITE_URL,
+                logo: {
+                    "@type": "ImageObject",
+                    url: `${SITE_URL}${BRAND.logo}`,
+                    width: 512,
+                    height: 512,
+                },
+                image: `${SITE_URL}${BRAND.ogImage}`,
+                description: homeCopy.description,
+                telephone: BRAND.phone,
+                email: BRAND.email,
+                address: {
+                    "@type": "PostalAddress",
+                    addressLocality: BRAND.city,
+                    addressCountry: BRAND.country,
+                },
+                contactPoint: [
+                    {
+                        "@type": "ContactPoint",
+                        telephone: BRAND.phone,
+                        email: BRAND.email,
+                        contactType: "sales",
+                        availableLanguage: ["Russian", "English", "Kyrgyz"],
+                        areaServed: ["KG", "KZ", "UZ", "US"],
+                    },
+                ],
+                areaServed: AREA_SERVED,
+                knowsAbout: [
+                    "Web Development",
+                    "Next.js & React",
+                    "Mobile App Development (iOS & Android)",
+                    "AI Chatbots & Business Automation",
+                    "3D WebGL & Three.js Visualization",
+                    "Technical SEO Optimization",
+                    "Security & Code Audits (OWASP Top 10)",
+                ],
+                hasOfferCatalog: {
+                    "@type": "OfferCatalog",
+                    name: SEO_ROUTES.solutions.locales[locale].crumb,
+                    itemListElement: OFFER_CATALOG_KEYS.map((key) => {
+                        const entry = SEO_ROUTES[key];
+                        const targetLocale = entry.indexedLocales.includes(locale) ? locale : "ru";
+                        return {
+                            "@type": "Offer",
+                            itemOffered: {
+                                "@type": "Service",
+                                name: entry.locales[locale].crumb,
+                                url: localizedUrl(targetLocale, entry.path),
+                            },
+                        };
+                    }),
+                },
+                sameAs: [BRAND.telegram],
+            },
+            {
+                "@type": "WebSite",
+                "@id": WEBSITE_ID,
+                url: SITE_URL,
+                name: BRAND.name,
+                description: homeCopy.description,
+                inLanguage: ["ru", "en", "ky"],
+                publisher: { "@id": ORG_ID },
+            },
         ],
     };
 
+    return <JsonLdScript data={graph} />;
+}
+
+export function BreadcrumbJsonLd({ items }: { items: BreadcrumbItem[] }) {
+    if (items.length === 0) return null;
+    const data = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: items.map((item, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: item.name,
+            item: item.url,
+        })),
+    };
+    return <JsonLdScript data={data} />;
+}
+
+function buildServiceOffer(url: string, priceKgs: number, priceUnit: "flat" | "from" | "monthly" | "per_sqm" = "flat") {
+    if (priceUnit === "monthly") {
+        return {
+            "@type": "Offer",
+            url,
+            availability: "https://schema.org/InStock",
+            priceSpecification: {
+                "@type": "UnitPriceSpecification",
+                price: String(priceKgs),
+                priceCurrency: "KGS",
+                unitCode: "MON",
+                referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+            },
+        };
+    }
+    if (priceUnit === "per_sqm") {
+        return {
+            "@type": "Offer",
+            url,
+            availability: "https://schema.org/InStock",
+            priceSpecification: {
+                "@type": "UnitPriceSpecification",
+                minPrice: String(priceKgs),
+                priceCurrency: "KGS",
+                unitCode: "MTK",
+            },
+        };
+    }
+    if (priceUnit === "from") {
+        return {
+            "@type": "Offer",
+            url,
+            availability: "https://schema.org/InStock",
+            priceSpecification: {
+                "@type": "PriceSpecification",
+                minPrice: String(priceKgs),
+                priceCurrency: "KGS",
+            },
+        };
+    }
+    return {
+        "@type": "Offer",
+        price: String(priceKgs),
+        priceCurrency: "KGS",
+        availability: "https://schema.org/InStock",
+        url,
+    };
+}
+
+export function RouteJsonLd({
+    routeKey,
+    locale: rawLocale,
+    pageType = "WebPage",
+}: {
+    routeKey: StaticRouteKey;
+    locale: string;
+    pageType?: "CollectionPage" | "ContactPage" | "AboutPage" | "WebPage";
+}) {
+    const locale = normalizeLocale(rawLocale);
+    const entry = SEO_ROUTES[routeKey];
+    const copy = entry.locales[locale];
+    const url = localizedUrl(locale, entry.path);
+    const inLanguage = LOCALE_SEO[locale].inLanguage;
+    const breadcrumbs = getRouteBreadcrumbs(routeKey, locale);
+
+    const breadcrumbId = `${url}#breadcrumb`;
+    const serviceId = `${url}#service`;
+    const webPageId = `${url}#webpage`;
+
+    const nodes: Record<string, unknown>[] = [];
+    const hasBreadcrumbs = breadcrumbs.length > 1;
+    const hasService = "serviceCategory" in entry && Boolean(entry.serviceCategory);
+
+    if (hasBreadcrumbs) {
+        nodes.push({
+            "@type": "BreadcrumbList",
+            "@id": breadcrumbId,
+            itemListElement: breadcrumbs.map((item, idx) => ({
+                "@type": "ListItem",
+                position: idx + 1,
+                name: item.name,
+                item: item.url,
+            })),
+        });
+    }
+
+    if (hasService) {
+        const svc = getRouteServiceInfo(routeKey, locale);
+        nodes.push({
+            "@type": "Service",
+            "@id": serviceId,
+            name: svc.name,
+            serviceType: svc.serviceType,
+            description: svc.description,
+            url: svc.url,
+            provider: { "@id": ORG_ID },
+            areaServed: AREA_SERVED,
+            ...(svc.startingPriceKgs ? { offers: buildServiceOffer(svc.url, svc.startingPriceKgs, svc.priceUnit) } : {}),
+        });
+    }
+
+    nodes.push({
+        "@type": pageType,
+        "@id": webPageId,
+        name: copy.title,
+        description: copy.description,
+        url,
+        inLanguage,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": ORG_ID },
+        ...(hasBreadcrumbs ? { breadcrumb: { "@id": breadcrumbId } } : {}),
+        ...(hasService ? { mainEntity: { "@id": serviceId } } : {}),
+    });
+
     return (
-        <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+        <JsonLdScript
+            data={{
+                "@context": "https://schema.org",
+                "@graph": nodes,
+            }}
         />
     );
+}
+
+export function FaqJsonLd({ items }: { items: { q: string; a: string }[] }) {
+    if (!items || items.length === 0) return null;
+    const data = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: items.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: item.a,
+            },
+        })),
+    };
+    return <JsonLdScript data={data} />;
+}
+
+export function ProjectJsonLd({
+    locale: rawLocale,
+    slug,
+    title,
+    description,
+    image,
+    category,
+    year,
+    externalUrl,
+}: {
+    locale: string;
+    slug: string;
+    title: string;
+    description: string;
+    image: string;
+    category: string;
+    year?: string;
+    externalUrl?: string;
+}) {
+    const locale = normalizeLocale(rawLocale);
+    const url = localizedUrl(locale, `/projects/${slug}`);
+    const imageUrl = image.startsWith("http") ? image : `${SITE_URL}${image}`;
+    const breadcrumbId = `${url}#breadcrumb`;
+    const workId = `${url}#work`;
+
+    const breadcrumbs: BreadcrumbItem[] = [
+        { name: SEO_ROUTES.home.locales[locale].crumb, url: localizedUrl(locale, "/") },
+        { name: SEO_ROUTES.projects.locales[locale].crumb, url: localizedUrl(locale, "/projects") },
+        { name: title, url },
+    ];
+
+    const data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "@id": breadcrumbId,
+                itemListElement: breadcrumbs.map((item, idx) => ({
+                    "@type": "ListItem",
+                    position: idx + 1,
+                    name: item.name,
+                    item: item.url,
+                })),
+            },
+            {
+                "@type": "CreativeWork",
+                "@id": workId,
+                name: title,
+                genre: category,
+                description,
+                url,
+                image: imageUrl,
+                inLanguage: LOCALE_SEO[locale].inLanguage,
+                ...(year ? { dateCreated: year } : {}),
+                ...(externalUrl ? { sameAs: externalUrl } : {}),
+                creator: { "@id": ORG_ID },
+                publisher: { "@id": ORG_ID },
+            },
+            {
+                "@type": "WebPage",
+                "@id": `${url}#webpage`,
+                name: title,
+                description,
+                url,
+                inLanguage: LOCALE_SEO[locale].inLanguage,
+                isPartOf: { "@id": WEBSITE_ID },
+                breadcrumb: { "@id": breadcrumbId },
+                mainEntity: { "@id": workId },
+            },
+        ],
+    };
+
+    return <JsonLdScript data={data} />;
+}
+
+export function PartnerJsonLd({
+    locale: rawLocale,
+    slug,
+    name,
+    description,
+    websiteUrl,
+}: {
+    locale: string;
+    slug: string;
+    name: string;
+    description: string;
+    websiteUrl: string;
+}) {
+    const locale = normalizeLocale(rawLocale);
+    const url = localizedUrl(locale, `/partners/${slug}`);
+    const breadcrumbs: BreadcrumbItem[] = [
+        { name: SEO_ROUTES.home.locales[locale].crumb, url: localizedUrl(locale, "/") },
+        { name, url },
+    ];
+
+    const data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                itemListElement: breadcrumbs.map((item, idx) => ({
+                    "@type": "ListItem",
+                    position: idx + 1,
+                    name: item.name,
+                    item: item.url,
+                })),
+            },
+            {
+                "@type": "WebPage",
+                name,
+                description,
+                url,
+                inLanguage: LOCALE_SEO[locale].inLanguage,
+                isPartOf: { "@id": WEBSITE_ID },
+                about: {
+                    "@type": "Organization",
+                    name,
+                    url: websiteUrl,
+                },
+            },
+        ],
+    };
+
+    return <JsonLdScript data={data} />;
+}
+
+export function ItemListJsonLd({
+    name,
+    items,
+}: {
+    name: string;
+    items: { name: string; url: string; image?: string }[];
+}) {
+    if (items.length === 0) return null;
+    const data = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name,
+        numberOfItems: items.length,
+        itemListElement: items.map((item, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: item.name,
+            url: item.url,
+            ...(item.image
+                ? { image: item.image.startsWith("http") ? item.image : `${SITE_URL}${item.image}` }
+                : {}),
+        })),
+    };
+    return <JsonLdScript data={data} />;
 }

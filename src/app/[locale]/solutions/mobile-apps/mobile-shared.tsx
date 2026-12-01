@@ -10,6 +10,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, ArrowUpRight, BellRing, Check, Clock, Menu, Plus, Star, Truck, type LucideIcon } from "lucide-react";
 import { useTr } from "@/i18n/tr";
+import { FaqJsonLd } from "@/components/seo/json-ld";
 
 // ============================================================
 // ДЕКОРАТИВНЫЕ ФОНЫ (как на странице SEO)
@@ -438,6 +439,7 @@ export const VSCODE_THEME: CodeTheme = {
 };
 
 export function CodeBlock({ lines, active, title, theme = XCODE_THEME }: { lines: Tok[][]; active: boolean; title: string; theme?: CodeTheme }) {
+    const tr = useTr();
     return (
         <div className={`w-full max-w-[380px] overflow-hidden rounded-[14px] text-left shadow-[0_30px_60px_-24px_rgba(0,0,0,0.7)] ring-1 ring-white/10 ${theme.bg}`}>
             <div className="flex items-center gap-1.5 border-b border-white/10 px-3.5 py-2.5">
@@ -454,7 +456,7 @@ export function CodeBlock({ lines, active, title, theme = XCODE_THEME }: { lines
                             {ln.length
                                 ? ln.map(([t, k], j) => (
                                       <span key={j} className={theme.tok[k]}>
-                                          {t}
+                                          {k === "s" ? tr(t) : t}
                                       </span>
                                   ))
                                 : " "}
@@ -662,7 +664,7 @@ export function PricingCards({ tiers, accent = IOS_ACCENT, logo }: { tiers: Tier
                             </span>
                             {logo}
                         </div>
-                        <h3 className="relative mt-8 text-[30px] font-semibold leading-none tracking-[-0.04em] sm:text-[36px]">{t.name}</h3>
+                        <h3 className="relative mt-8 text-[30px] font-semibold leading-none tracking-[-0.04em] sm:text-[36px]">{tr(t.name)}</h3>
                         <p className={`relative mt-3 text-[15px] leading-relaxed lg:min-h-[3.25em] ${t.dark ? "text-neutral-400" : "text-neutral-500"}`}>{tr(t.text)}</p>
 
                         <div className={`relative mt-8 border-t pt-6 ${t.dark ? "border-white/10" : "border-neutral-200"}`}>
@@ -723,8 +725,12 @@ export function FaqList({ items, idPrefix }: { items: FaqItem[]; idPrefix: strin
     const tr = useTr();
     const [open, setOpen] = useState<number | null>(0);
 
+    const translatedFaq = items.map((it) => ({ q: tr(it.q), a: tr(it.a) }));
+
     return (
-        <ul className="border-b border-neutral-200">
+        <>
+            <FaqJsonLd items={translatedFaq} />
+            <ul className="border-b border-neutral-200">
             {items.map((it, i) => {
                 const isOpen = open === i;
                 const btnId = `${idPrefix}-q-${i}`;
@@ -773,6 +779,7 @@ export function FaqList({ items, idPrefix }: { items: FaqItem[]; idPrefix: strin
                     </li>
                 );
             })}
-        </ul>
+            </ul>
+        </>
     );
 }

@@ -1,31 +1,8 @@
 /* ============================================================
    ПРОЕКТЫ — один список на весь сайт:
      · /projects             — сетка карточек
-     · /projects/<slug>      — страница проекта с Interactive Demo
+     · /projects/<slug>      — страница кейса с описанием и Interactive Demo
      · главная, SELECTED WORK — проекты с featured: true
-
-   КАК ДОБАВИТЬ ПРОЕКТ С INTERACTIVE DEMO
-   1. Положите файлы в public/projects/<slug>/
-          cover.jpg           — обложка 2000×1700 (у всех карточек одни пропорции)
-          shots/01.jpg, ...   — скриншоты для галереи (необязательно)
-          demo/index.html     — готовый сайт: всё содержимое папки сборки (dist / build / out)
-   2. Скопируйте любую запись в PROJECTS ниже и поменяйте поля:
-          demo: "/projects/<slug>/demo/index.html"
-   Готово: карточка появится на /projects, страница — по адресу /projects/<slug>.
-
-   ЧТОБЫ ГОТОВЫЙ САЙТ ЗАРАБОТАЛ ВНУТРИ ДЕМО
-   · Пути к файлам в сборке должны быть относительными (./assets/app.js), а не /assets/app.js:
-        Vite         — в vite.config: base: "./"
-        Create React — в package.json: "homepage": "."
-        Next.js      — output: "export", basePath: "/projects/<slug>/demo", trailingSlash: true
-        Обычный HTML — ничего не нужно, если ссылки вида "css/style.css", а не "/css/style.css"
-   · В одностраничных приложениях лучше HashRouter (адреса вида #/about):
-     тогда кнопка «Обновить» в демо не уведёт на несуществующую страницу.
-
-   ДРУГИЕ ВИДЫ ДЕМО (поле demo)
-        "/embed/<slug>"        — React-компонент, подключённый в src/app/embed/[project]/page.tsx
-        "https://example.kg"   — уже опубликованный сайт (если он разрешает показ во фрейме)
-   Без поля demo страница проекта покажет обложку и пометку «Демо готовится».
    ============================================================ */
 
 export type ProjectCategory = "websites" | "applications" | "branding";
@@ -38,20 +15,23 @@ export interface Project {
     category: ProjectCategory;
     /** Короткий тип проекта: «Сайт строительной компании» */
     type: string;
-    /** Одна фраза — под карточкой и под заголовком страницы */
+    /** Одна фраза — под карточкой и под заголовком страницы (на русском, переводы в messages/en.json и kg.json) */
     summary: string;
-    /** Абзацы «О проекте» на странице проекта */
-    about?: string[];
+    /** Абзацы «О проекте» (задача, решение, результат) на странице кейса */
+    about: string[];
     /** Обложка: "/projects/<slug>/cover.jpg" или https://images.unsplash.com/... */
     cover: string;
     /** Цвет проекта: свечение, кнопки */
     accent: string;
-    year?: string;
+    year: string;
     /** Что делали: «UX/UI», «Next.js», «Админ-панель» */
-    services?: string[];
+    services: string[];
+    /** Связанная страница услуги для внутренней перелинковки */
+    relatedServiceHref: string;
+    relatedServiceLabel: string;
     /** Живой сайт проекта (кнопка «Открыть сайт» и строка адреса в демо) */
     link?: string;
-    /** Что открывать в Interactive Demo (см. шапку файла) */
+    /** Что открывать в Interactive Demo */
     demo?: string;
     /** Скриншоты: ["/projects/<slug>/shots/01.jpg", ...] */
     shots?: string[];
@@ -60,16 +40,24 @@ export interface Project {
 }
 
 export const PROJECTS: Project[] = [
-    // ── С интерактивным демо (они же на главной) ──────────────────
     {
         slug: "aucahack",
         title: "AUCAHACK",
         category: "applications",
-        type: "AUCA Student Hub",
+        type: "Образовательная платформа для студентов АУЦА",
         summary:
-            "Building an intelligent academic ecosystem where schedule planning, tutor evaluations, and GPA forecasting feel effortless.",
+            "Интеллектуальная академическая платформа для студентов АУЦА: планирование расписания, рейтинг преподавателей и калькулятор GPA.",
+        about: [
+            "Задача: студентам Американского Университета в Центральной Азии требовалась единая цифровая экосистема для подбора курсов, анализа нагрузки по семестрам и прогнозирования академического рейтинга GPA без разрозненных таблиц.",
+            "Решение: команда Asman Tech спроектировала и разработала веб-приложение с конструктором расписания, базой отзывов о курсах и преподавателях, мгновенным расчётом GPA и адаптивным интерфейсом под смартфоны.",
+            "Результат: платформа стала повседневным академическим инструментом студентов, сократив время на составление расписания и упростив навигацию по учебным программам.",
+        ],
         cover: "/projects/aucahack/cover.jpg",
         accent: "#FACC15",
+        year: "2025",
+        services: ["UX/UI", "Next.js", "TypeScript", "Веб-приложение"],
+        relatedServiceHref: "/solutions/web-dev",
+        relatedServiceLabel: "Разработка сайтов",
         link: "https://aucahack.com",
         demo: "/projects/aucahack/demo/index.html",
         featured: true,
@@ -78,11 +66,20 @@ export const PROJECTS: Project[] = [
         slug: "konurat",
         title: "Konurat Construction",
         category: "websites",
-        type: "Сайт Строительной компании",
+        type: "Сайт строительной компании",
         summary:
-            "Architecting a high-end digital presence and enterprise acquisition system for a premier regional development holding.",
+            "Корпоративный сайт и система привлечения клиентов для строительно-девелоперского холдинга с каталогом объектов и заявками.",
+        about: [
+            "Задача: создать статусный цифровой образ для строительной компании Konurat Construction, презентовать жилые и коммерческие объекты и выстроить стабильный поток обращений в отдел продаж.",
+            "Решение: разработали быстрый корпоративный сайт с презентацией проектов, интерактивной структурой каталога, формами консультации и сквозной аналитикой лидов.",
+            "Результат: компания получила современную цифровую витрину, адаптированную под мобильный трафик из рекламы и поисковых систем Google и Яндекса.",
+        ],
         cover: "/projects/konurat/cover.jpg",
         accent: "#22C55E",
+        year: "2025",
+        services: ["UX/UI", "Next.js", "Корпоративный сайт", "SEO-база"],
+        relatedServiceHref: "/solutions/web-dev",
+        relatedServiceLabel: "Разработка сайтов",
         link: "https://Konurat-Construction.kg",
         demo: "/projects/konurat/demo/index.html",
         featured: true,
@@ -91,10 +88,20 @@ export const PROJECTS: Project[] = [
         slug: "proquiz",
         title: "ProQuizKG",
         category: "websites",
-        type: "Сайт для Межвузовской лиги",
-        summary: "Engineering a real-time tournament engine and live scoring synchronization platform across 20+ universities.",
+        type: "Платформа межвузовской лиги",
+        summary:
+            "Турнирная платформа в реальном времени с синхронизацией счёта и личными кабинетами команд для более чем 20 университетов.",
+        about: [
+            "Задача: автоматизировать проведение масштабных межвузовских интеллектуальных турниров в Кыргызстане с одновременным участием десятков команд и мгновенным обновлением таблицы лидеров.",
+            "Решение: спроектировали высоконагруженный бекенд, панель управления раундами для организаторов, личные кабинеты команд и систему подсчёта рейтинговых баллов в реальном времени.",
+            "Результат: платформа успешно обслуживает серии межвузовских сезонов, полностью устранив ручной подсчёт и задержки в публикации результатов.",
+        ],
         cover: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2000&auto=format&fit=crop",
         accent: "#3B82F6",
+        year: "2025",
+        services: ["UX/UI", "Next.js", "FastAPI", "Админ-панель"],
+        relatedServiceHref: "/solutions/additional/admin-panel",
+        relatedServiceLabel: "Админ-панель",
         link: "https://proquiz.kg",
         demo: "/embed/proquiz",
         featured: true,
@@ -105,11 +112,18 @@ export const PROJECTS: Project[] = [
         category: "websites",
         type: "Сайт таксопарка WB Такси",
         summary:
-            "Driver acquisition platform for an official WB Taxi partner — live earnings calculator, online onboarding with document upload, and a manager CRM.",
+            "Платформа привлечения водителей для официального партнёра WB Такси: калькулятор дохода, онлайн-регистрация с документами и CRM.",
+        about: [
+            "Задача: ускорить набор и подключение новых водителей для крупного таксопарка, снизив нагрузку на менеджеров при проверке документов и расчёте условий работы.",
+            "Решение: создали конверсионный сайт с интерактивным калькулятором заработка, пошаговой онлайн-анкетой с загрузкой документов и встроенной CRM-панелью менеджера на Supabase.",
+            "Результат: путь водителя от первого визита до заявки сократился до нескольких минут, а все анкеты и статусы обрабатываются в единой системе.",
+        ],
         cover: "/projects/alfapark/cover.jpg",
         accent: "#EC4899",
         year: "2026",
         services: ["UX/UI", "Next.js", "Supabase", "Админ-панель"],
+        relatedServiceHref: "/solutions/web-dev",
+        relatedServiceLabel: "Разработка сайтов",
         demo: "/projects/alfapark/demo/index.html",
         featured: true,
     },
@@ -119,11 +133,18 @@ export const PROJECTS: Project[] = [
         category: "websites",
         type: "Сайт интеллектуальной лиги АУЦА",
         summary:
-            "Tournament hub for the AUCA intellectual league — team registration with captain selection, stage-by-stage standings, and a hidden organizer dashboard with Excel export.",
+            "Турнирный портал студенческой интеллектуальной лиги: регистрация команд, таблицы по этапам и закрытая панель организатора с экспортом Excel.",
+        about: [
+            "Задача: перевести регистрацию команд, расписание игр и сезонный рейтинг AUCA Quiz Club из разрозненных форм в единый удобный веб-портал.",
+            "Решение: реализовали сайт на Next.js и Prisma с онлайн-регистрацией команд с выбором капитана, поэтапными турнирными таблицами и защищённой админ-панелью с выгрузкой в Excel.",
+            "Результат: организаторы экономят часы ручной подготовки к каждой игре, а участники видят актуальные результаты и расписание в один клик.",
+        ],
         cover: "/projects/quizclub/cover.jpg",
         accent: "#0097B2",
         year: "2026",
         services: ["UX/UI", "Next.js", "Prisma", "Админ-панель"],
+        relatedServiceHref: "/solutions/additional/admin-panel",
+        relatedServiceLabel: "Админ-панель",
         demo: "/projects/quizclub/demo/index.html",
         featured: true,
     },
@@ -133,11 +154,18 @@ export const PROJECTS: Project[] = [
         category: "applications",
         type: "Платформа для квиз-турниров",
         summary:
-            "Jeopardy-style quiz engine for university leagues — a drag-and-drop board builder with a rich question editor, tournament lobbies by access key, analytics, and tiered plans.",
+            "Интерактивный движок для квиз-турниров формата Jeopardy: drag-and-drop конструктор игрового поля, лобби по ключу доступа и аналитика.",
+        about: [
+            "Задача: разработать масштабируемый SaaS-инструмент для проведения командных квизов и викторин в университетах и компаниях с гибкой настройкой раундов и тарифов.",
+            "Решение: создали веб-приложение на Next.js с визуальным drag-and-drop конструктором игровых досок, редактором мультимедийных вопросов, входом в турнирные лобби по коду и аналитикой игр.",
+            "Результат: ведущие собирают и запускают полноценные интерактивные игры за минуты без сторонних презентаций.",
+        ],
         cover: "/projects/allquiz/cover.jpg",
         accent: "#D4AF37",
         year: "2026",
         services: ["UX/UI", "Next.js", "Framer Motion", "Админ-панель"],
+        relatedServiceHref: "/solutions/web-dev",
+        relatedServiceLabel: "Разработка сайтов",
         demo: "/projects/allquiz/demo/index.html",
         featured: true,
     },
@@ -147,69 +175,21 @@ export const PROJECTS: Project[] = [
         category: "websites",
         type: "Сайт бухгалтерской компании",
         summary:
-            "Lead-generating website for a Bishkek accounting firm — dedicated service pages, a pricing calculator that sends quotes to WhatsApp, and local technical SEO.",
+            "Лидогенерирующий сайт бухгалтерской компании в Бишкеке: посадочные страницы услуг, калькулятор тарифов в WhatsApp и локальное SEO.",
+        about: [
+            "Задача: увеличить поток целевых B2B-заявок на бухгалтерский и налоговый аутсорсинг в Бишкеке через органический поиск Google и быстрый расчёт стоимости.",
+            "Решение: разработали сайт на Nuxt 3 с выделенными SEO-страницами под каждую услугу, интерактивным калькулятором стоимости с отправкой расчёта в WhatsApp и глубокой технической SEO-оптимизацией.",
+            "Результат: ускорили загрузку страниц, выстроили чистую поисковую структуру под локальные запросы и упростили получение коммерческого предложения.",
+        ],
         cover: "/projects/knopka/cover.jpg",
         accent: "#46A5AF",
-        services: ["UX/UI", "Nuxt 3", "Tailwind CSS", "Technical SEO"],
+        year: "2025",
+        services: ["UX/UI", "Nuxt 3", "Tailwind CSS", "Техническое SEO"],
+        relatedServiceHref: "/solutions/seo-opt",
+        relatedServiceLabel: "SEO-оптимизация",
         link: "https://knopka.kg",
         demo: "/projects/knopka/demo/index.html",
         featured: true,
-    },
-
-    // ── Без демо (были на /projects раньше) ───────────────────────
-    {
-        slug: "punto-pago",
-        title: "Punto Pago",
-        category: "applications",
-        type: "Мобильное приложение",
-        summary: "Building a connected ecosystem where discovering, learning and buying feels effortless.",
-        cover: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85",
-        accent: "#F97316",
-    },
-    {
-        slug: "lumiere",
-        title: "Lumière Real Estate",
-        category: "websites",
-        type: "Сайт недвижимости",
-        summary: "Architectural visual storytelling and high-converting investment platform for premium residences.",
-        cover: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
-        accent: "#EAB308",
-    },
-    {
-        slug: "aurora",
-        title: "Aurora Banking",
-        category: "applications",
-        type: "Цифровой банк",
-        summary: "Next-generation digital banking experience with biometric security and automated cashflows.",
-        cover: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=85",
-        accent: "#06B6D4",
-    },
-    {
-        slug: "zenith",
-        title: "Zenith Identity",
-        category: "branding",
-        type: "Брендинг",
-        summary: "Complete brand design system, physical stationery, and minimalist digital guidelines.",
-        cover: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=85",
-        accent: "#A3A3A3",
-    },
-    {
-        slug: "strato",
-        title: "Strato Platform",
-        category: "websites",
-        type: "Облачная платформа",
-        summary: "High-load cloud orchestration and developer analytics portal with sub-second response times.",
-        cover: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
-        accent: "#6366F1",
-    },
-    {
-        slug: "kura",
-        title: "Kura Studio",
-        category: "branding",
-        type: "Брендинг и 3D",
-        summary: "Tactile identity, custom typography and 3D product rendering for Scandinavian furniture lab.",
-        cover: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=85",
-        accent: "#D97706",
     },
 ];
 

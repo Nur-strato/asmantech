@@ -140,8 +140,9 @@ export function ChannelLogo({ id, size = 40, ring = "ring-neutral-950" }: { id: 
 // ============================================================
 // ЗАГОЛОВОК РАЗДЕЛА (крупная подпись: номер + название)
 // ============================================================
-export function SectionHeader({ num, label, children }: { num: string; label: string; children?: React.ReactNode }) {
+export function SectionHeader({ num, label, as = "h2", children }: { num: string; label: string; as?: "h1" | "h2"; children?: React.ReactNode }) {
     const tr = useTr();
+    const Heading = as;
     return (
         <div className="max-w-4xl space-y-6">
             <div className="flex items-center gap-3 sm:gap-4">
@@ -152,9 +153,9 @@ export function SectionHeader({ num, label, children }: { num: string; label: st
                 <span className="hidden h-px w-16 bg-neutral-300 sm:block" />
             </div>
             {children && (
-                <h2 className="text-[38px] font-semibold leading-[1.02] tracking-[-0.045em] text-neutral-950 sm:text-6xl lg:text-[72px]">
+                <Heading className="text-[38px] font-semibold leading-[1.02] tracking-[-0.045em] text-neutral-950 sm:text-6xl lg:text-[72px]">
                     {children}
-                </h2>
+                </Heading>
             )}
         </div>
     );

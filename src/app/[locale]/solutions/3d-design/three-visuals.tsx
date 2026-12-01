@@ -7,10 +7,13 @@
    ============================================================ */
 
 import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { Check, Download, FileImage, Film, Hand, Box, RotateCw } from "lucide-react";
 import { useTr } from "@/i18n/tr";
 import { EASE, prefersReducedMotion } from "../seo-opt/shared";
-import { RobotLampCanvas } from "./robot-lamp";
+
+// Ленивая загрузка Three.js для RobotLampCanvas (не раздувает First Load JS на всех 3D-страницах)
+const RobotLampCanvas = dynamic(() => import("./robot-lamp").then((m) => m.RobotLampCanvas), { ssr: false });
 
 export type VisualProps = { active: boolean };
 

@@ -9,6 +9,7 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import { ArrowUpRight, ArrowRight, Check, Plus, X, Loader2, Clock } from "lucide-react";
 import { useTr } from "@/i18n/tr";
+import { FaqJsonLd } from "@/components/seo/json-ld";
 
 // ============================================================
 // ДИЗАЙН-КОНСТАНТЫ
@@ -108,14 +109,17 @@ export function SectionHeader({
                                   title,
                                   muted,
                                   id,
+                                  as = "h2",
                               }: {
     num: string;
     label: string;
     title?: string;
     muted?: string;
     id?: string;
+    as?: "h1" | "h2";
 }) {
     const tr = useTr();
+    const Heading = as;
     return (
         <div className="max-w-4xl space-y-6">
             <div className="flex items-center gap-3 sm:gap-4">
@@ -126,10 +130,15 @@ export function SectionHeader({
                 <span className="hidden h-px w-16 bg-neutral-300 sm:block" />
             </div>
             {title && (
-                <h2 id={id} className="text-[38px] font-semibold leading-[1.02] tracking-[-0.045em] text-neutral-950 sm:text-6xl lg:text-[72px]">
+                <Heading id={id} className="text-[38px] font-semibold leading-[1.02] tracking-[-0.045em] text-neutral-950 sm:text-6xl lg:text-[72px]">
                     {tr(title)}
-                    {muted && <span className="block text-neutral-300">{tr(muted)}</span>}
-                </h2>
+                    {muted && (
+                        <>
+                            {" "}
+                            <span className="block text-neutral-300">{tr(muted)}</span>
+                        </>
+                    )}
+                </Heading>
             )}
         </div>
     );
@@ -503,8 +512,12 @@ export function Faq({ items }: { items: FaqItem[] }) {
     const [open, setOpen] = useState<number | null>(0);
     const baseId = useId();
 
+    const translatedFaq = items.map((it) => ({ q: tr(it.q), a: tr(it.a) }));
+
     return (
-        <ul className="border-b border-neutral-200">
+        <>
+            <FaqJsonLd items={translatedFaq} />
+            <ul className="border-b border-neutral-200">
             {items.map((it, i) => {
                 const isOpen = open === i;
                 const btnId = `${baseId}-q-${i}`;
@@ -553,7 +566,8 @@ export function Faq({ items }: { items: FaqItem[] }) {
                     </li>
                 );
             })}
-        </ul>
+            </ul>
+        </>
     );
 }
 

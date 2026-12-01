@@ -186,6 +186,7 @@ function Deliverables({ a }: { a: AuditService }) {
    СТРАНИЦА
    ============================================================ */
 export function AuditServicePage({ slug }: { slug: AuditSlug }) {
+    const tr = useTr();
     const a = findAudit(slug);
     const days = totalDays(a);
     const [includesTitle, includesMuted] = a.includesTitle;
@@ -201,7 +202,7 @@ export function AuditServicePage({ slug }: { slug: AuditSlug }) {
                 price={a.price}
                 facts={[
                     { label: "Формат", value: a.format },
-                    { label: "Срок", value: workDaysLabel(days) },
+                    { label: "Срок", value: tr(workDaysLabel(days)) },
                 ]}
                 primaryCta={{ label: "Заказать аудит", href: "#request" }}
                 secondaryCta={{ label: "Что входит", href: "#includes" }}
@@ -246,7 +247,7 @@ export function AuditServicePage({ slug }: { slug: AuditSlug }) {
                 <Reveal>
                     <DurationBlock
                         total={days}
-                        unit={`рабочих ${daysWord(days)}`}
+                        unit={tr(`рабочих ${daysWord(days)}`)}
                         note="Срок зависит от размера проекта. Точный срок назовём после брифа."
                         stages={a.stages}
                     />
@@ -271,7 +272,7 @@ export function AuditServicePage({ slug }: { slug: AuditSlug }) {
                     id="request"
                     service={a.slug}
                     serviceTitle={a.title}
-                    title={`Закажите ${a.title}`}
+                    title={`${tr("Закажите")} ${tr(a.title)}`}
                     text="Оставьте заявку — уточним задачу и назовём стоимость и сроки для вашего проекта."
                     points={["Гарантия качества или 100% возврат средств", "Работаем под строгим NDA"]}
                 />

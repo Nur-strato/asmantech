@@ -2,12 +2,9 @@
 
 import { Link } from "@/i18n/navigation";
 import { useState, useEffect } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ArrowUp } from "lucide-react";
 
-// Футер главной: цвета — токены home-* (светлая/тёмная тема)
-
-// Деликатный микро-индикатор без фоновой плашки
 function LiveGlobalIndicator() {
     return (
         <span className="relative flex items-center justify-center h-4 w-4 shrink-0 text-home-subtle">
@@ -18,6 +15,7 @@ function LiveGlobalIndicator() {
                 viewBox="0 0 24 24"
                 stroke="currentColor"
                 strokeWidth="2"
+                aria-hidden="true"
             >
                 <circle cx="12" cy="12" r="10" />
                 <path strokeLinecap="round" strokeLinejoin="round" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
@@ -26,7 +24,7 @@ function LiveGlobalIndicator() {
     );
 }
 
-const FOOTER_LINKS = [
+const COMPANY_LINKS = [
     { key: "solutions", href: "/solutions" },
     { key: "projects", href: "/projects" },
     { key: "guarantee", href: "/guarantee" },
@@ -35,9 +33,55 @@ const FOOTER_LINKS = [
     { key: "contacts", href: "/contacts" },
 ] as const;
 
+const SERVICE_LINKS = [
+    { key: "web-dev", href: "/solutions/web-dev" },
+    { key: "mobile-apps", href: "/solutions/mobile-apps" },
+    { key: "ai-chatbots", href: "/solutions/ai-chatbots" },
+    { key: "3d-design", href: "/solutions/3d-design" },
+    { key: "seo-opt", href: "/solutions/seo-opt" },
+    { key: "security-audit", href: "/solutions/security-audit" },
+] as const;
+
+const EXTRA_LABELS = {
+    ru: {
+        company: "Компания",
+        services: "Услуги",
+        contacts: "Контакты",
+        about: "О компании",
+        privacy: "Политика конфиденциальности",
+        terms: "Пользовательское соглашение",
+        address: "г. Бишкек, Кыргызстан",
+        tagline: "IT-студия полного цикла: сайты, приложения, AI и SEO по договору.",
+    },
+    en: {
+        company: "Company",
+        services: "Services",
+        contacts: "Contacts",
+        about: "About Us",
+        privacy: "Privacy Policy",
+        terms: "Terms of Service",
+        address: "Bishkek, Kyrgyzstan",
+        tagline: "Full-cycle IT studio: websites, mobile apps, AI, and technical SEO under contract.",
+    },
+    kg: {
+        company: "Компания",
+        services: "Кызматтар",
+        contacts: "Байланыш",
+        about: "Компания жөнүндө",
+        privacy: "Купуялуулук саясаты",
+        terms: "Колдонуучу келишими",
+        address: "Бишкек ш., Кыргызстан",
+        tagline: "Толук циклдеги IT-студия: сайттар, тиркемелер, AI жана SEO келишим менен.",
+    },
+} as const;
+
 export function Footer() {
     const t = useTranslations("Footer");
     const tNav = useTranslations("Nav");
+    const tService = useTranslations("ServiceTitles");
+    const rawLocale = useLocale();
+    const locale = rawLocale === "en" || rawLocale === "kg" ? rawLocale : "ru";
+    const labels = EXTRA_LABELS[locale];
     const [time, setTime] = useState<string>("");
 
     useEffect(() => {
@@ -52,7 +96,7 @@ export function Footer() {
             );
         };
         updateTime();
-        const interval = setInterval(updateTime, 1000);
+        const interval = setInterval(updateTime, 30000);
         return () => clearInterval(interval);
     }, []);
 
@@ -61,51 +105,125 @@ export function Footer() {
     };
 
     return (
-        <footer className="w-full pt-8 pb-12 border-t border-home-line/10 select-none">
-            {/* Контейнер в границах сетки max-w-[1412px] */}
-            <div className="w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
-                <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-6">
-
-                    {/* 1. Левая зона: Время чистым текстом и копирайт */}
-                    <div className="md:col-span-3 flex flex-col items-center md:items-start gap-1">
+        <footer data-site-footer className="w-full border-t border-home-line/10 bg-home-bg text-home-fg">
+            <div className="mx-auto w-full max-w-[1320px] px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
+                <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
+                    {/* Бренд и локация */}
+                    <div className="space-y-3 md:col-span-4">
+                        <Link href="/" className="text-[20px] font-bold tracking-[-0.03em] text-home-fg">
+                            Asman Tech
+                        </Link>
+                        <p className="max-w-xs text-[14px] leading-relaxed text-home-muted">{labels.tagline}</p>
                         {time && (
-                            <div className="inline-flex items-center gap-2 text-[14px] font-mono text-home-muted">
+                            <div className="inline-flex items-center gap-2 pt-1 text-[13px] font-mono text-home-muted">
                                 <LiveGlobalIndicator />
-                                <span>{t("bishkek")} {time} (UTC+6)</span>
+                                <span>
+                                    {t("bishkek")} {time} (UTC+6)
+                                </span>
                             </div>
                         )}
-                        <span className="text-[12px] text-home-subtle font-normal">
-                            © {new Date().getFullYear()} Asman Tech. {t("rights")}
-                        </span>
                     </div>
 
-                    {/* 2. Центральная зона: Навигация с реальными роутами */}
-                    <nav className="md:col-span-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-[16px] font-medium text-home-muted">
-                        {FOOTER_LINKS.map((item) => (
-                            <Link
-                                key={item.key}
-                                href={item.href}
-                                className="hover:text-home-fg transition-colors relative py-1 hover:after:w-full after:w-0 after:h-[1.5px] after:bg-home-fg after:absolute after:bottom-0 after:left-0 after:transition-all after:duration-200"
-                            >
-                                {tNav(item.key)}
-                            </Link>
-                        ))}
+                    {/* Навигация */}
+                    <nav aria-label={labels.company} className="space-y-3 md:col-span-2">
+                        <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-home-subtle">
+                            {labels.company}
+                        </div>
+                        <ul className="space-y-2 text-[14.5px] font-medium text-home-muted">
+                            <li>
+                                <Link href="/about" className="transition-colors hover:text-home-fg">
+                                    {labels.about}
+                                </Link>
+                            </li>
+                            {COMPANY_LINKS.map((item) => (
+                                <li key={item.key}>
+                                    <Link href={item.href} className="transition-colors hover:text-home-fg">
+                                        {tNav(item.key)}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
                     </nav>
 
-                    {/* 3. Правая зона: Кнопка наверх */}
-                    <div className="md:col-span-3 flex items-center justify-center md:justify-end">
-                        <button
-                            type="button"
-                            onClick={scrollToTop}
-                            className="group inline-flex items-center gap-2.5 text-[14.5px] font-medium text-home-muted hover:text-home-fg transition-colors cursor-pointer"
-                        >
-                            <span>{t("backToTop")}</span>
-                            <span className="w-8 h-8 rounded-full bg-home-line/[0.06] border border-home-line/10 group-hover:bg-home-line/[0.12] group-hover:border-home-line/20 flex items-center justify-center transition-all duration-200 group-hover:-translate-y-0.5">
-                                <ArrowUp size={14} className="text-home-muted group-hover:text-home-fg transition-colors" />
-                            </span>
-                        </button>
+                    {/* Услуги */}
+                    <nav aria-label={labels.services} className="space-y-3 md:col-span-3">
+                        <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-home-subtle">
+                            {labels.services}
+                        </div>
+                        <ul className="space-y-2 text-[14.5px] font-medium text-home-muted">
+                            {SERVICE_LINKS.map((item) => (
+                                <li key={item.key}>
+                                    <Link href={item.href} className="transition-colors hover:text-home-fg">
+                                        {tService(item.key)}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+
+                    {/* Контакты (NAP) */}
+                    <div className="space-y-3 md:col-span-3">
+                        <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-home-subtle">
+                            {labels.contacts}
+                        </div>
+                        <address className="not-italic space-y-2 text-[14.5px] text-home-muted">
+                            <div>{labels.address}</div>
+                            <div>
+                                <a href="tel:+996755275270" className="font-medium text-home-fg transition-opacity hover:opacity-75">
+                                    +996 755 275 270
+                                </a>
+                            </div>
+                            <div>
+                                <a href="mailto:hello@asmantech.com" className="font-medium text-home-fg transition-opacity hover:opacity-75">
+                                    hello@asmantech.com
+                                </a>
+                            </div>
+                            <div className="flex flex-wrap gap-4 pt-1 text-[13.5px]">
+                                <a
+                                    href="https://t.me/AsmanTech"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="transition-colors hover:text-home-fg"
+                                >
+                                    Telegram
+                                </a>
+                                <a
+                                    href="https://wa.me/996755275270"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="transition-colors hover:text-home-fg"
+                                >
+                                    WhatsApp
+                                </a>
+                            </div>
+                        </address>
+                    </div>
+                </div>
+
+                {/* Нижняя полоса: копирайт, юридические ссылки и «Наверх» */}
+                <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-home-line/10 pt-6 sm:flex-row">
+                    <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12.5px] text-home-subtle sm:justify-start">
+                        <span>
+                            © {new Date().getFullYear()} Asman Tech. {t("rights")}
+                        </span>
+                        <Link href="/privacy" className="transition-colors hover:text-home-fg">
+                            {labels.privacy}
+                        </Link>
+                        <Link href="/terms" className="transition-colors hover:text-home-fg">
+                            {labels.terms}
+                        </Link>
                     </div>
 
+                    <button
+                        type="button"
+                        onClick={scrollToTop}
+                        className="group inline-flex items-center gap-2.5 text-[14px] font-medium text-home-muted transition-colors hover:text-home-fg cursor-pointer"
+                    >
+                        <span>{t("backToTop")}</span>
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full border border-home-line/10 bg-home-line/[0.06] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-home-line/20 group-hover:bg-home-line/[0.12]">
+                            <ArrowUp size={14} className="text-home-muted transition-colors group-hover:text-home-fg" aria-hidden="true" />
+                        </span>
+                    </button>
                 </div>
             </div>
         </footer>

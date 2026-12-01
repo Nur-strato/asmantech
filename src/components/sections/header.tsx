@@ -24,6 +24,9 @@ const CURTAIN_TIMINGS = {
 
 const SCROLL_THRESHOLD = 20;
 
+// Страницы в стиле главной (тема .home): шапка следует их светлой/тёмной теме, в шапке есть переключатель
+const THEMED_PATHS = ["/", "/contacts", "/career", "/offers", "/about", "/privacy", "/terms"];
+
 interface NavItem {
     key: "solutions" | "projects" | "guarantee" | "offers" | "career";
     href: string;
@@ -310,8 +313,9 @@ export function Header() {
 
     const scrolled = useScrollPosition(SCROLL_THRESHOLD);
     const overDark = useDarkSectionBelow(pathname);
-    const homeTheme = useHomeTheme();
-    const isHome = pathname === "/";
+    const homeTheme = useHomeTheme(pathname);
+    // Страницы в стиле главной: светлая/тёмная тема и переключатель в шапке
+    const isHome = THEMED_PATHS.includes(pathname);
 
     useBodyScrollLock(mobileOpen);
 
@@ -450,10 +454,10 @@ export function Header() {
                         : "h-[46px] gap-3.5 rounded-full pl-5 pr-1 text-[16px]"
                 } ${
                     isDark
-                        ? "border border-ink bg-ink text-white shadow-[0_8px_20px_-6px_rgba(15,23,42,0.4)] hover:bg-ink-strong"
+                        ? "border border-ink bg-ink text-white shadow-[0_8px_20px_-6px_rgba(0,0,0,0.4)] hover:bg-ink-strong"
                         : dark
                           ? "border border-white bg-white text-ink hover:bg-white/90"
-                          : "border border-line-strong bg-white text-content shadow-[0_2px_10px_-3px_rgba(15,23,42,0.08)] hover:border-ink hover:shadow-[0_8px_20px_-6px_rgba(15,23,42,0.16)]"
+                          : "border border-line-strong bg-white text-content shadow-[0_2px_10px_-3px_rgba(0,0,0,0.08)] hover:border-ink hover:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.16)]"
                 }`}
             >
                 <span className="tracking-tight">{mobile ? t("contactUs") : tNav("contacts")}</span>
@@ -474,7 +478,7 @@ export function Header() {
 
     // Переключатель светлой/тёмной темы — только на главной
     const renderThemeToggle = (inPanel = false) => {
-        if (!isHome) return null;
+        // Переключатель темы — на всех страницах
         const next = homeTheme === "dark" ? "light" : "dark";
         const onDark = dark && !inPanel;
         return (
@@ -521,8 +525,8 @@ export function Header() {
                             dark
                                 ? `border-white/10 bg-[#0A0A0A]/60 shadow-[0_1px_0_rgba(255,255,255,0.06)_inset] ${scrolled ? "h-[59px] max-w-[1176px] lg:h-[63px]" : "h-[67px] max-w-[1302px] lg:h-[71px]"}`
                                 : scrolled || mobileOpen
-                                ? "h-[59px] max-w-[1176px] border-line bg-white/90 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_18px_50px_-24px_rgba(15,23,42,0.4)] lg:h-[63px]"
-                                : "h-[67px] max-w-[1302px] border-line/70 bg-white/80 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_10px_40px_-28px_rgba(15,23,42,0.3)] lg:h-[71px]"
+                                ? "h-[59px] max-w-[1176px] border-line bg-white/90 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_18px_50px_-24px_rgba(0,0,0,0.4)] lg:h-[63px]"
+                                : "h-[67px] max-w-[1302px] border-line/70 bg-white/80 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_10px_40px_-28px_rgba(0,0,0,0.3)] lg:h-[71px]"
                         }`}
                     >
                         {/* Логотип: при наведении переворачивается в «Главная» */}
@@ -579,7 +583,7 @@ export function Header() {
                                 {/* Скользящая чёрная капсула при наведении с белой копией текста */}
                                 <li aria-hidden="true" className="contents">
                                     <span
-                                        className={`pointer-events-none absolute bottom-1 top-1 z-10 overflow-hidden rounded-full shadow-[0_6px_16px_-8px_rgba(15,23,42,0.6)] ${dark ? "bg-white" : "bg-ink"} ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${
+                                        className={`pointer-events-none absolute bottom-1 top-1 z-10 overflow-hidden rounded-full shadow-[0_6px_16px_-8px_rgba(0,0,0,0.6)] ${dark ? "bg-white" : "bg-ink"} ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${
                                             hoverInstant
                                                 ? "transition-opacity duration-200"
                                                 : "transition-[left,width,opacity] duration-300"
@@ -683,7 +687,7 @@ export function Header() {
                         aria-hidden={!mobileOpen}
                         inert={!mobileOpen}
                         data-lenis-prevent="true"
-                        className={`mt-3 max-h-[calc(100dvh-100px)] origin-top overflow-y-auto overscroll-contain rounded-3xl border border-line bg-white p-3 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.45)] transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none lg:hidden ${
+                        className={`mt-3 max-h-[calc(100dvh-100px)] origin-top overflow-y-auto overscroll-contain rounded-3xl border border-line bg-white p-3 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.45)] transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none lg:hidden ${
                             mobileOpen
                                 ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
                                 : "pointer-events-none -translate-y-2 scale-[0.97] opacity-0"

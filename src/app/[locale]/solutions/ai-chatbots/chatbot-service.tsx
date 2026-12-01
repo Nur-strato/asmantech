@@ -353,7 +353,7 @@ export function ChatbotServicePage({ id }: { id: string }) {
                     id="request"
                     service="ai-chatbots"
                     serviceTitle={s.title}
-                    title={`Обсудим: ${s.title}`}
+                    title={`${tr("Обсудим")}: ${tr(s.title)}`}
                     text="Расскажите о задаче — предложим решение и рассчитаем стоимость."
                     points={["Гарантия качества или 100% возврат средств", "Бот под ключ: от сценариев до запуска"]}
                 />

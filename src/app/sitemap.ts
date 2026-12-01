@@ -1,35 +1,77 @@
 import type { MetadataRoute } from "next";
+import { routing, type Locale } from "@/i18n/routing";
+import { ALL_LOCALES, LOCALE_SEO, SEO_ROUTES, SITE_URL, localizedUrl, type RouteSeoEntry } from "@/lib/seo";
+import { PROJECTS } from "@/data/projects";
 
-const BASE_URL = "https://www.asmantech.com";
-const LOCALES = ["ru", "en", "ky"] as const; // добавь или оставь свои актуальные языки
-const ROUTES = ["", "/solutions", "/projects", "/guarantee", "/offers", "/career", "/contacts"];
+type ChangeFreq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
+
+// Фиксированная дата последнего релиза контента (не сбрасывается искусственно при каждом перебилде)
+const LAST_MODIFIED = new Date("2026-12-01T00:00:00.000Z");
+
+function toAbsoluteImageUrl(img?: string): string[] | undefined {
+    if (!img) return undefined;
+    const url = img.startsWith("http") ? img : `${SITE_URL}${img}`;
+    return [url];
+}
+
+function buildEntriesForLocales(
+    path: string,
+    locales: readonly Locale[],
+    priority: number,
+    changeFrequency: ChangeFreq,
+    images?: string[]
+): MetadataRoute.Sitemap {
+    if (locales.length === 0) return [];
+
+    let alternates: MetadataRoute.Sitemap[number]["alternates"] | undefined;
+    if (locales.length > 1) {
+        const languages: Record<string, string> = {};
+        for (const loc of locales) {
+            languages[LOCALE_SEO[loc].hreflang] = localizedUrl(loc, path);
+        }
+        const defaultLoc = locales.includes(routing.defaultLocale) ? routing.defaultLocale : locales[0];
+        languages["x-default"] = localizedUrl(defaultLoc, path);
+        alternates = { languages };
+    }
+
+    return locales.map((locale) => ({
+        url: localizedUrl(locale, path),
+        lastModified: LAST_MODIFIED,
+        changeFrequency,
+        priority,
+        ...(alternates ? { alternates } : {}),
+        ...(images && images.length > 0 ? { images } : {}),
+    }));
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const sitemapEntries: MetadataRoute.Sitemap = [];
+    const entries: MetadataRoute.Sitemap = [];
 
-    ROUTES.forEach((route) => {
-        LOCALES.forEach((locale) => {
-            const path = `${locale}${route}`;
-            const url = `${BASE_URL}/${path}`;
+    // 1. Все индексируемые статические, сервисные, корпоративные и юридические страницы
+    for (const entry of Object.values(SEO_ROUTES) as RouteSeoEntry[]) {
+        entries.push(
+            ...buildEntriesForLocales(
+                entry.path,
+                entry.indexedLocales,
+                entry.priority,
+                entry.changeFrequency,
+                toAbsoluteImageUrl(entry.sitemapImage)
+            )
+        );
+    }
 
-            // Формируем ссылки на альтернативные языковые версии той же страницы
-            const languages: Record<string, string> = {};
-            LOCALES.forEach((altLocale) => {
-                languages[altLocale] = `${BASE_URL}/${altLocale}${route}`;
-            });
-            languages["x-default"] = `${BASE_URL}/ru${route}`; // Язык по умолчанию
+    // 2. Все реальные кейсы портфолио + их обложки в Image Sitemap
+    for (const project of PROJECTS) {
+        entries.push(
+            ...buildEntriesForLocales(
+                `/projects/${project.slug}`,
+                ALL_LOCALES,
+                0.8,
+                "monthly",
+                project.cover.startsWith("/") ? toAbsoluteImageUrl(project.cover) : undefined
+            )
+        );
+    }
 
-            sitemapEntries.push({
-                url,
-                lastModified: new Date(),
-                changeFrequency: route === "" ? "weekly" : "monthly",
-                priority: route === "" ? 1.0 : route === "/solutions" || route === "/projects" ? 0.9 : 0.7,
-                alternates: {
-                    languages,
-                },
-            });
-        });
-    });
-
-    return sitemapEntries;
+    return entries;
 }

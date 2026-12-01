@@ -1,61 +1,59 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Header } from "@/components/sections/header";
+import { Footer } from "@/components/sections/footer";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll";
 import { fontVariables } from "@/app/fonts";
 import { HOME_THEME_SCRIPT } from "@/lib/home-theme-script";
+import { BRAND, LOCALE_SEO, SEO_ROUTES, SITE_URL, normalizeLocale } from "@/lib/seo";
+import { SiteJsonLd } from "@/components/seo/json-ld";
 
 type Props = {
     children: React.ReactNode;
     params: Promise<{ locale: string }>;
 };
 
-const BASE_URL = "https://www.asmantech.com";
+export const viewport: Viewport = {
+    width: "device-width",
+    initialScale: 1,
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+        { media: "(prefers-color-scheme: dark)", color: "#0A0A0A" },
+    ],
+};
 
 export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const { locale } = await params;
-    const t = await getTranslations({ locale, namespace: "Metadata" });
+    const { locale: rawLocale } = await params;
+    const locale = normalizeLocale(rawLocale);
+    const localeMeta = LOCALE_SEO[locale];
+    const homeCopy = SEO_ROUTES.home.locales[locale];
+    const alternateLocale = routing.locales.filter((l) => l !== locale).map((l) => LOCALE_SEO[l].ogLocale);
 
-    // Автоматическая генерация hreflang-ссылок для всех локалей из routing
-    const languages: Record<string, string> = {};
-    routing.locales.forEach((loc) => {
-        languages[loc] = `${BASE_URL}/${loc}`;
-    });
-    languages["x-default"] = `${BASE_URL}/${routing.defaultLocale || "ru"}`;
-
-    const ogLocaleMap: Record<string, string> = {
-        ru: "ru_RU",
-        en: "en_US",
-        ky: "ky_KG",
-    };
-
+    // Важно: НЕ задаём alternates.canonical, alternates.languages и openGraph.url на уровне layout,
+    // чтобы дочерние страницы никогда не наследовали canonical главной страницы.
     return {
-        metadataBase: new URL(BASE_URL),
+        metadataBase: new URL(SITE_URL),
         title: {
-            default: `${t("title")} | Asman Tech`,
-            template: "%s | Asman Tech",
+            default: homeCopy.title,
+            template: `%s | ${BRAND.name}`,
         },
-        description: t("description"),
-        keywords: t("keywords").split(", "),
-        applicationName: "Asman Tech",
-        authors: [{ name: "Asman Tech", url: BASE_URL }],
-        creator: "Asman Tech",
-        publisher: "Asman Tech",
+        description: homeCopy.description,
+        applicationName: BRAND.name,
+        authors: [{ name: BRAND.name, url: SITE_URL }],
+        creator: BRAND.name,
+        publisher: BRAND.name,
+        category: "technology",
         formatDetection: {
             email: false,
             address: false,
             telephone: false,
-        },
-        alternates: {
-            canonical: `${BASE_URL}/${locale}`,
-            languages,
         },
         robots: {
             index: true,
@@ -70,35 +68,45 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         },
         openGraph: {
             type: "website",
-            locale: ogLocaleMap[locale] || "ru_RU",
-            url: `${BASE_URL}/${locale}`,
-            siteName: "Asman Tech",
-            title: `${t("title")} | Asman Tech`,
-            description: t("description"),
+            locale: localeMeta.ogLocale,
+            alternateLocale,
+            siteName: BRAND.name,
+            title: homeCopy.title,
+            description: homeCopy.description,
             images: [
                 {
-                    url: "/og-image.png",
+                    url: BRAND.ogImage,
                     width: 1200,
                     height: 630,
-                    alt: "Asman Tech — IT Solutions & Business Automation",
+                    alt: homeCopy.title,
                 },
             ],
         },
         twitter: {
             card: "summary_large_image",
-            title: `${t("title")} | Asman Tech`,
-            description: t("description"),
-            images: ["/og-image.png"],
+            title: homeCopy.title,
+            description: homeCopy.description,
+            images: [BRAND.ogImage],
         },
         icons: {
             icon: [
                 { url: "/favicon.ico", sizes: "any" },
                 { url: "/icon.png", sizes: "512x512", type: "image/png" },
             ],
-            apple: [
-                { url: "/icon.png", sizes: "512x512", type: "image/png" },
-            ],
+            apple: [{ url: "/icon.png", sizes: "512x512", type: "image/png" }],
         },
+        ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || process.env.NEXT_PUBLIC_YANDEX_VERIFICATION
+            ? {
+                  verification: {
+                      ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+                          ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+                          : {}),
+                      ...(process.env.NEXT_PUBLIC_YANDEX_VERIFICATION
+                          ? { yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION }
+                          : {}),
+                  },
+              }
+            : {}),
     };
 }
 
@@ -109,62 +117,24 @@ export default async function LocaleLayout({ children, params }: Props) {
     }
     setRequestLocale(locale);
 
-    const t = await getTranslations({ locale, namespace: "Metadata" });
-
-    // Структурированные данные Schema.org (JSON-LD)
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        name: "Asman Tech",
-        legalName: "Asman Tech IT Agency",
-        url: BASE_URL,
-        logo: `${BASE_URL}/icon.png`,
-        image: `${BASE_URL}/og-image.png`,
-        description: t("description"),
-        address: {
-            "@type": "PostalAddress",
-            addressLocality: "Bishkek",
-            addressCountry: "KG",
-        },
-        priceRange: "$$",
-        areaServed: [
-            { "@type": "Country", "name": "Kyrgyzstan" },
-            { "@type": "Country", "name": "Kazakhstan" },
-            { "@type": "Country", "name": "United States" },
-        ],
-        knowsAbout: [
-            "Web Development",
-            "Next.js & React Ecosystem",
-            "Full-Stack Engineering",
-            "Business Process Automation",
-            "Telegram Bot Ecosystem",
-        ],
-        sameAs: [
-            "https://github.com/Nur-strato",
-            "https://t.me/asmantech",
-        ],
-    };
+    const htmlLang = LOCALE_SEO[normalizeLocale(locale)].htmlLang;
 
     return (
-        <html lang={locale} className={`scroll-smooth ${fontVariables}`} suppressHydrationWarning>
-        <head>
-            {/* Тема главной до первой отрисовки (без вспышки) */}
-            <script dangerouslySetInnerHTML={{ __html: HOME_THEME_SCRIPT }} />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-        </head>
-        <body className="min-h-screen flex flex-col bg-surface text-content font-sans antialiased selection:bg-ink selection:text-white">
-        <NextIntlClientProvider>
-            <SmoothScrollProvider>
-                <Header />
-                <div className="flex-1">
-                    {children}
-                </div>
-            </SmoothScrollProvider>
-        </NextIntlClientProvider>
-        </body>
+        <html lang={htmlLang} className={`scroll-smooth ${fontVariables}`} suppressHydrationWarning>
+            <head>
+                {/* Тема главной до первой отрисовки (без вспышки) */}
+                <script dangerouslySetInnerHTML={{ __html: HOME_THEME_SCRIPT }} />
+                <SiteJsonLd locale={locale} />
+            </head>
+            <body className="min-h-screen flex flex-col bg-surface text-content font-sans antialiased selection:bg-ink selection:text-white">
+                <NextIntlClientProvider>
+                    <SmoothScrollProvider>
+                        <Header />
+                        <div className="flex-1">{children}</div>
+                        <Footer />
+                    </SmoothScrollProvider>
+                </NextIntlClientProvider>
+            </body>
         </html>
     );
 }

@@ -4,6 +4,9 @@ import defaultTheme from "tailwindcss/defaultTheme";
 // Токены дизайн-системы Asman Tech. Источник правды — CSS-переменные в src/app/globals.css
 // (те же имена, что у переменных в Figma: «Asman Tech — Design System»).
 const token = (name: string) => `rgb(var(--color-${name}) / <alpha-value>)`;
+// Белый, чёрный и серая шкала тоже идут через переменные: в светлой теме значения как у Tailwind,
+// в тёмной теме (html[data-home-theme="dark"]) они меняются местами — см. globals.css.
+const neutral = (step: string) => `rgb(var(--n-${step}) / <alpha-value>)`;
 
 const config: Config = {
     content: [
@@ -14,6 +17,21 @@ const config: Config = {
     theme: {
         extend: {
             colors: {
+                white: "rgb(var(--c-white) / <alpha-value>)",
+                black: "rgb(var(--c-black) / <alpha-value>)",
+                neutral: {
+                    50: neutral("50"),
+                    100: neutral("100"),
+                    200: neutral("200"),
+                    300: neutral("300"),
+                    400: neutral("400"),
+                    500: neutral("500"),
+                    600: neutral("600"),
+                    700: neutral("700"),
+                    800: neutral("800"),
+                    900: neutral("900"),
+                    950: neutral("950"),
+                },
                 ink: {
                     DEFAULT: token("ink"),
                     strong: token("ink-strong"),
@@ -56,6 +74,11 @@ const config: Config = {
                     btn: "rgb(var(--h-btn) / <alpha-value>)",
                     "btn-fg": "rgb(var(--h-btn-fg) / <alpha-value>)",
                     accent: "rgb(var(--h-accent) / <alpha-value>)",
+                    sel: "rgb(var(--h-sel) / <alpha-value>)",
+                    "sel-fg": "rgb(var(--h-sel-fg) / <alpha-value>)",
+                    "sel-line": "rgb(var(--h-sel-line) / <alpha-value>)",
+                    cta: "rgb(var(--h-cta) / <alpha-value>)",
+                    "cta-fg": "rgb(var(--h-cta-fg) / <alpha-value>)",
                 },
                 danger: token("danger"),
             },

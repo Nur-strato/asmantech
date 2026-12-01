@@ -1,16 +1,18 @@
 "use client";
 
 /* ============================================================
-   СТРАНИЦА ПРОЕКТА: шапка → Interactive Demo → о проекте → скриншоты → следующий проект
+   СТРАНИЦА КЕЙСА: хлебные крошки → шапка + кнопка «Открыть демо» →
+   Interactive Demo → О проекте → Что сделали → Следующий проект
    Данные — src/data/projects.ts
    ============================================================ */
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Play } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useTr } from "@/i18n/tr";
 import { PROJECTS_BASE, findProject, nextProject, projectDomain } from "@/data/projects";
+import { FullscreenDemo } from "@/components/ui/fullscreen-demo";
 import { DemoViewer } from "./demo-viewer";
 
 const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 focus-visible:ring-offset-2";
@@ -18,6 +20,7 @@ const EASE = "ease-[cubic-bezier(0.16,1,0.3,1)]";
 
 export function ProjectView({ slug }: { slug: string }) {
     const tr = useTr();
+    const [demoOpen, setDemoOpen] = useState(false);
     const p = findProject(slug);
     if (!p) return null;
     const next = nextProject(slug);
@@ -26,8 +29,25 @@ export function ProjectView({ slug }: { slug: string }) {
 
     return (
         <main className="min-h-screen w-full bg-white pb-24 pt-28 text-black sm:pb-32 sm:pt-36 lg:pt-40">
+            {demoOpen && p.demo && <FullscreenDemo src={p.demo} title={p.title} onClose={() => setDemoOpen(false)} />}
+
             <div className="mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12">
-                {/* ── Шапка ── */}
+                {/* ── Хлебные крошки ── */}
+                <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-[14px] text-neutral-500">
+                    <Link href="/" className={`transition-colors hover:text-black ${FOCUS}`}>
+                        {tr("Главная")}
+                    </Link>
+                    <span aria-hidden="true">/</span>
+                    <Link href={PROJECTS_BASE} className={`transition-colors hover:text-black ${FOCUS}`}>
+                        {tr("Проекты")}
+                    </Link>
+                    <span aria-hidden="true">/</span>
+                    <span className="font-medium text-neutral-900" aria-current="page">
+                        {tr(p.title)}
+                    </span>
+                </nav>
+
+                {/* ── Назад ── */}
                 <Link
                     href={PROJECTS_BASE}
                     className={`group inline-flex items-center gap-2 rounded-full text-[15px] font-medium text-neutral-500 transition-colors hover:text-black ${FOCUS}`}
@@ -55,6 +75,16 @@ export function ProjectView({ slug }: { slug: string }) {
                     </div>
 
                     <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+                        {p.demo && (
+                            <button
+                                type="button"
+                                onClick={() => setDemoOpen(true)}
+                                className={`group inline-flex cursor-pointer items-center gap-2 rounded-full bg-neutral-950 px-5 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-neutral-800 ${FOCUS}`}
+                            >
+                                <Play size={15} fill="currentColor" aria-hidden="true" />
+                                {tr("Открыть интерактивное демо")}
+                            </button>
+                        )}
                         {p.link && (
                             <a
                                 href={p.link}
@@ -68,7 +98,7 @@ export function ProjectView({ slug }: { slug: string }) {
                         )}
                         <Link
                             href="/contacts"
-                            className={`group inline-flex items-center gap-2 rounded-full bg-neutral-950 px-5 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-neutral-800 ${FOCUS}`}
+                            className={`group inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-[15px] font-semibold text-neutral-800 ring-1 ring-neutral-200 transition-colors hover:bg-neutral-50 hover:text-black ${FOCUS}`}
                         >
                             {tr("Хочу такой же")}
                             <ArrowUpRight size={17} className={`transition-transform duration-300 ${EASE} group-hover:-translate-y-0.5 group-hover:translate-x-0.5`} aria-hidden="true" />
@@ -101,6 +131,19 @@ export function ProjectView({ slug }: { slug: string }) {
                                             </li>
                                         ))}
                                     </ul>
+                                    {p.relatedServiceHref && (
+                                        <div className="mt-6">
+                                            <Link
+                                                href={p.relatedServiceHref}
+                                                className={`group inline-flex items-center gap-2 text-[15px] font-semibold text-neutral-950 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-950 ${FOCUS}`}
+                                            >
+                                                <span>
+                                                    {tr("Подробнее об услуге")}: {tr(p.relatedServiceLabel)}
+                                                </span>
+                                                <ArrowUpRight size={16} aria-hidden="true" />
+                                            </Link>
+                                        </div>
+                                    )}
                                 </div>
                             ) : null}
                         </div>

@@ -132,7 +132,7 @@ export const SERVICES: ServiceItem[] = [
         icon: Search,
         deliverables: [
             "Настройка семантической структуры и микроразметки Schema.org",
-            "Устранение просадок Core Web Vitals (LCP, FID, CLS)",
+            "Устранение просадок Core Web Vitals (LCP, INP, CLS)",
             "Генерация sitemap.xml, robots.txt и канонических ссылок",
             "Подключение и настройка Google Search Console",
         ],

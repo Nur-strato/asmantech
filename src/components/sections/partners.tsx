@@ -22,7 +22,7 @@ export function Partners() {
                     </div>
 
                     <div className="flex items-end gap-6">
-                        <h2 className="shrink-0 font-serif italic text-[38px] xs:text-[46px] sm:text-[60px] md:text-[72px] font-normal text-[#0A1A2F] tracking-[-0.04em] leading-[0.95]">
+                        <h2 className="shrink-0 font-serif italic text-[38px] xs:text-[46px] sm:text-[60px] md:text-[72px] font-normal text-[#0A0A0A] tracking-[-0.04em] leading-[0.95]">
                             Партнёры и клиенты
                         </h2>
                         <span className="mb-3 hidden h-px flex-1 bg-neutral-200 md:block" />
@@ -37,7 +37,7 @@ export function Partners() {
                         <div
                             key={`${partner.slug}-${idx}`}
                             aria-hidden={idx >= PARTNERS_DATA.length}
-                            className="group relative mx-2 sm:mx-2.5 flex h-[200px] xs:h-[214px] sm:h-[236px] w-[148px] xs:w-[162px] sm:w-[180px] md:w-[196px] shrink-0 flex-col rounded-[22px] sm:rounded-[26px] bg-white p-4 sm:p-5 ring-1 ring-neutral-200/70 shadow-[0_1px_2px_rgba(10,26,47,0.03)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:ring-neutral-300 hover:shadow-[0_24px_50px_-24px_rgba(10,26,47,0.25)] cursor-default"
+                            className="group relative mx-2 sm:mx-2.5 flex h-[200px] xs:h-[214px] sm:h-[236px] w-[148px] xs:w-[162px] sm:w-[180px] md:w-[196px] shrink-0 flex-col rounded-[22px] sm:rounded-[26px] bg-white p-4 sm:p-5 ring-1 ring-neutral-200/70 shadow-[0_1px_2px_rgba(10,10,10,0.03)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:ring-neutral-300 hover:shadow-[0_24px_50px_-24px_rgba(10,10,10,0.25)] cursor-default"
                         >
                             {/* Категория */}
                             <div className="flex min-w-0 items-center gap-1.5">
@@ -56,7 +56,7 @@ export function Partners() {
 
                             {/* Название */}
                             <div className="pointer-events-none min-w-0 border-t border-neutral-100 pt-3 text-center">
-                                <p className="truncate font-sans text-[13px] xs:text-[14px] sm:text-[15px] font-semibold uppercase leading-none tracking-[0.02em] text-[#0A1A2F]">
+                                <p className="truncate font-sans text-[13px] xs:text-[14px] sm:text-[15px] font-semibold uppercase leading-none tracking-[0.02em] text-[#0A0A0A]">
                                     {partner.name}
                                 </p>
                                 {partner.subName && (

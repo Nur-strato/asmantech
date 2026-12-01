@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ExternalLink, Calendar, CheckCircle2 } from "lucide-react";
 import { PARTNERS_DATA } from "@/data/partners";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { translate } from "@/i18n/tr";
+import { NO_INDEX_LOCALES, buildPageMetadata, normalizeLocale, unpackTrDict } from "@/lib/seo";
+import { PartnerJsonLd } from "@/components/seo/json-ld";
 
 interface PageProps {
     params: Promise<{ slug: string; locale: string }>;
@@ -14,10 +17,40 @@ export async function generateStaticParams() {
     }));
 }
 
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+    const { slug, locale: rawLocale } = await params;
+    const locale = normalizeLocale(rawLocale);
+    const partner = PARTNERS_DATA.find((p) => p.slug === slug);
+    if (!partner) return {};
+
+    setRequestLocale(locale);
+    const dict = unpackTrDict((await getMessages({ locale })).Tr);
+    const tr = (value: string) => translate(dict, value) as string;
+    const fullName = partner.subName ? `${partner.name} ${partner.subName}` : partner.name;
+    const suffix = locale === "en" ? "Partner Case" : locale === "kg" ? "Өнөктөш кейси" : "Партнёр и сотрудничество";
+    const translatedSummary = tr(partner.summary);
+    const description =
+        locale !== "ru" && translatedSummary === partner.summary
+            ? locale === "en"
+                ? `${fullName} (${partner.category}) — official technology partnership and digital engineering case with Asman Tech.`
+                : `${fullName} (${partner.category}) — Asman Tech менен расмий технологиялык өнөктөштүк жана санариптик чечимдер.`
+            : translatedSummary;
+
+    return buildPageMetadata({
+        locale,
+        path: `/partners/${partner.slug}`,
+        title: `${fullName} — ${suffix}`,
+        description: description.length > 160 ? `${description.slice(0, 157)}...` : description,
+        keywords: [fullName, tr(partner.category), "Asman Tech"],
+        // Раздел партнёров не встроен в навигацию сайта (страницы-сироты) — держим noindex до возвращения ссылок
+        indexedLocales: NO_INDEX_LOCALES,
+    });
+}
+
 export default async function PartnerDetailPage({ params }: PageProps) {
     const { slug, locale } = await params;
     setRequestLocale(locale);
-    const dict = (await getMessages()).Tr as Record<string, string> | undefined;
+    const dict = unpackTrDict((await getMessages()).Tr);
     const tr = <T,>(value: T): T => translate(dict, value) as T;
     const partner = PARTNERS_DATA.find((p) => p.slug === slug);
 
@@ -25,14 +58,23 @@ export default async function PartnerDetailPage({ params }: PageProps) {
         notFound();
     }
 
+    const fullName = partner.subName ? `${partner.name} ${partner.subName}` : partner.name;
+
     return (
         <main className="min-h-screen bg-white text-content pt-28 pb-20">
+            <PartnerJsonLd
+                locale={locale}
+                slug={partner.slug}
+                name={fullName}
+                description={tr(partner.summary)}
+                websiteUrl={partner.websiteUrl}
+            />
             <div className="max-w-[1412px] mx-auto px-5 md:px-8">
 
                 {/* Главный блок заголовка */}
                 <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 pb-12 border-b border-neutral-100">
                     <div className="flex items-center gap-6">
-                        <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1]/60 flex items-center justify-center p-4 shadow-sm shrink-0">
+                        <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-neutral-50 border border-neutral-300/60 flex items-center justify-center p-4 shadow-sm shrink-0">
                             {tr(partner.logo)}
                         </div>
                         <div>
@@ -84,7 +126,7 @@ export default async function PartnerDetailPage({ params }: PageProps) {
                         </div>
                         <ul className="space-y-3.5 pt-2">
                             {partner.history.map((item, idx) => (
-                                <li key={idx} className="flex items-start gap-3 p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]/40">
+                                <li key={idx} className="flex items-start gap-3 p-4 rounded-xl bg-neutral-50 border border-neutral-300/40">
                                     <CheckCircle2 size={18} className="text-[#B91C1C] shrink-0 mt-0.5" />
                                     <span className="text-[14px] sm:text-[15px] text-neutral-700 font-medium leading-normal">
                                         {tr(item)}
