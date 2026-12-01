@@ -11,7 +11,7 @@ const LOCALES = [
     { code: "kg", label: "Кыргызча", short: "KG" },
 ];
 
-export function LocaleSwitcher({ className = "" }: { className?: string }) {
+export function LocaleSwitcher({ className = "", dark = false }: { className?: string; dark?: boolean }) {
     const locale = useLocale();
     const router = useRouter();
     const pathname = usePathname();
@@ -45,7 +45,9 @@ export function LocaleSwitcher({ className = "" }: { className?: string }) {
             <button
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
-                className="flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-surface-muted hover:bg-neutral-200/80 text-content transition-all duration-200 active:scale-95 cursor-pointer"
+                className={`flex items-center gap-1.5 px-4 py-2.5 rounded-full transition-all duration-200 active:scale-95 cursor-pointer ${
+                    dark ? "bg-white/[0.08] text-white hover:bg-white/[0.14]" : "bg-surface-muted hover:bg-neutral-200/80 text-content"
+                }`}
             >
                 <span className="font-bold text-[15px] uppercase tracking-wide">
                     {activeLocale.short}
@@ -53,7 +55,7 @@ export function LocaleSwitcher({ className = "" }: { className?: string }) {
                 <ChevronDown
                     size={16}
                     strokeWidth={2.5}
-                    className={`transition-transform duration-300 text-content-muted ${
+                    className={`transition-transform duration-300 ${dark ? "text-white/60" : "text-content-muted"} ${
                         isOpen ? "rotate-180" : ""
                     }`}
                 />

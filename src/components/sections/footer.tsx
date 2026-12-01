@@ -5,13 +5,15 @@ import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowUp } from "lucide-react";
 
+// Футер главной: цвета — токены home-* (светлая/тёмная тема)
+
 // Деликатный микро-индикатор без фоновой плашки
 function LiveGlobalIndicator() {
     return (
-        <span className="relative flex items-center justify-center h-4 w-4 shrink-0 text-content-subtle">
-            <span className="absolute inline-flex h-3 w-3 rounded-full bg-neutral-300 opacity-40 animate-ping" />
+        <span className="relative flex items-center justify-center h-4 w-4 shrink-0 text-home-subtle">
+            <span className="absolute inline-flex h-3 w-3 rounded-full bg-home-fg/30 opacity-40 animate-ping" />
             <svg
-                className="relative h-3.5 w-3.5 text-content-subtle"
+                className="relative h-3.5 w-3.5 text-home-subtle"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -23,6 +25,15 @@ function LiveGlobalIndicator() {
         </span>
     );
 }
+
+const FOOTER_LINKS = [
+    { key: "solutions", href: "/solutions" },
+    { key: "projects", href: "/projects" },
+    { key: "guarantee", href: "/guarantee" },
+    { key: "offers", href: "/offers" },
+    { key: "career", href: "/career" },
+    { key: "contacts", href: "/contacts" },
+] as const;
 
 export function Footer() {
     const t = useTranslations("Footer");
@@ -50,62 +61,47 @@ export function Footer() {
     };
 
     return (
-        <footer className="w-full mt-24 md:mt-32 pt-8 pb-12 border-t border-line/70 select-none">
+        <footer className="w-full pt-8 pb-12 border-t border-home-line/10 select-none">
             {/* Контейнер в границах сетки max-w-[1412px] */}
-            <div className="w-full max-w-[1412px] mx-auto px-5 md:px-8">
+            <div className="w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
                 <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-6">
 
                     {/* 1. Левая зона: Время чистым текстом и копирайт */}
-                    <div className="md:col-span-4 flex flex-col items-center md:items-start gap-1">
+                    <div className="md:col-span-3 flex flex-col items-center md:items-start gap-1">
                         {time && (
-                            <div className="inline-flex items-center gap-2 text-[14px] font-mono text-content-muted">
+                            <div className="inline-flex items-center gap-2 text-[14px] font-mono text-home-muted">
                                 <LiveGlobalIndicator />
                                 <span>{t("bishkek")} {time} (UTC+6)</span>
                             </div>
                         )}
-                        <span className="text-[12px] text-content-subtle font-normal">
+                        <span className="text-[12px] text-home-subtle font-normal">
                             © {new Date().getFullYear()} Asman Tech. {t("rights")}
                         </span>
                     </div>
 
                     {/* 2. Центральная зона: Навигация с реальными роутами */}
-                    <nav className="md:col-span-4 flex items-center justify-center gap-7 sm:gap-8 text-[16px] font-medium text-content-secondary">
-                        <Link
-                            href="/solutions"
-                            className="hover:text-content transition-colors relative py-1 hover:after:w-full after:w-0 after:h-[1.5px] after:bg-ink after:absolute after:bottom-0 after:left-0 after:transition-all after:duration-200"
-                        >
-                            {tNav("solutions")}
-                        </Link>
-                        <Link
-                            href="/projects"
-                            className="hover:text-content transition-colors relative py-1 hover:after:w-full after:w-0 after:h-[1.5px] after:bg-ink after:absolute after:bottom-0 after:left-0 after:transition-all after:duration-200"
-                        >
-                            {tNav("projects")}
-                        </Link>
-                        <Link
-                            href="/guarantee"
-                            className="hover:text-content transition-colors relative py-1 hover:after:w-full after:w-0 after:h-[1.5px] after:bg-ink after:absolute after:bottom-0 after:left-0 after:transition-all after:duration-200"
-                        >
-                            {tNav("guarantee")}
-                        </Link>
-                        <Link
-                            href="/contacts"
-                            className="hover:text-content transition-colors relative py-1 hover:after:w-full after:w-0 after:h-[1.5px] after:bg-ink after:absolute after:bottom-0 after:left-0 after:transition-all after:duration-200"
-                        >
-                            {tNav("contacts")}
-                        </Link>
+                    <nav className="md:col-span-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-[16px] font-medium text-home-muted">
+                        {FOOTER_LINKS.map((item) => (
+                            <Link
+                                key={item.key}
+                                href={item.href}
+                                className="hover:text-home-fg transition-colors relative py-1 hover:after:w-full after:w-0 after:h-[1.5px] after:bg-home-fg after:absolute after:bottom-0 after:left-0 after:transition-all after:duration-200"
+                            >
+                                {tNav(item.key)}
+                            </Link>
+                        ))}
                     </nav>
 
                     {/* 3. Правая зона: Кнопка наверх */}
-                    <div className="md:col-span-4 flex items-center justify-center md:justify-end">
+                    <div className="md:col-span-3 flex items-center justify-center md:justify-end">
                         <button
                             type="button"
                             onClick={scrollToTop}
-                            className="group inline-flex items-center gap-2.5 text-[14.5px] font-medium text-content-muted hover:text-content transition-colors cursor-pointer"
+                            className="group inline-flex items-center gap-2.5 text-[14.5px] font-medium text-home-muted hover:text-home-fg transition-colors cursor-pointer"
                         >
                             <span>{t("backToTop")}</span>
-                            <span className="w-8 h-8 rounded-full bg-surface-muted border border-line/60 group-hover:bg-neutral-200/80 group-hover:border-line-strong flex items-center justify-center transition-all duration-200 group-hover:-translate-y-0.5">
-                                <ArrowUp size={14} className="text-content-secondary group-hover:text-content transition-colors" />
+                            <span className="w-8 h-8 rounded-full bg-home-line/[0.06] border border-home-line/10 group-hover:bg-home-line/[0.12] group-hover:border-home-line/20 flex items-center justify-center transition-all duration-200 group-hover:-translate-y-0.5">
+                                <ArrowUp size={14} className="text-home-muted group-hover:text-home-fg transition-colors" />
                             </span>
                         </button>
                     </div>

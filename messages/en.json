@@ -9,6 +9,7 @@
     "projects": "Projects",
     "guarantee": "Guarantee",
     "offers": "Offers",
+    "career": "Career",
     "contacts": "Contacts"
   },
   "Header": {
@@ -19,7 +20,9 @@
     "language": "Language",
     "home": "Home",
     "homeAria": "Asman Tech — home",
-    "itSolutions": "IT-Solutions"
+    "itSolutions": "IT-Solutions",
+    "themeLight": "Light theme",
+    "themeDark": "Dark theme"
   },
   "Footer": {
     "bishkek": "Bishkek",
@@ -35,28 +38,29 @@
     "seo-opt": "SEO Optimization",
     "other": "Other / Custom task"
   },
-  "Hero": {
-    "titleLine1": "IT-Solutions",
-    "titleLine2": "for you",
-    "tabCallback": "Request a call",
-    "tabDirect": "Call us yourself",
-    "chooseCountry": "Choose country",
-    "phoneLabel": "Phone number",
-    "submit": "Confirm",
-    "submitted": "Received",
-    "submitShort": "Send",
-    "submittedShort": "OK",
-    "errorPhone": "Please enter your full phone number",
-    "lineFree": "Line is free",
-    "copyTitle": "Copy number",
-    "copied": "Copied",
-    "copy": "Copy",
-    "whatsappText": "Hello! I'd like to discuss a project with Asman Tech.",
-    "international": "International calls are made via WhatsApp",
-    "success": "Request received! An engineer will contact you within 10 minutes.",
-    "tabServices": "Services",
-    "tabPromos": "Offers",
-    "promoAlt": "Asman Tech offers and promotions",
+  "Landing": {
+    "hero": {
+      "aria": "Hero",
+      "promo": "on new projects until December 31",
+      "title1": "Websites, apps and AI",
+      "title2": "for your business",
+      "lead": "End to end, under contract, with a money-back guarantee.",
+      "cta": "Discuss a project",
+      "ctaWork": "See our work",
+      "scroll": "Scroll down"
+    },
+    "callback": {
+      "countryLabel": "Country code",
+      "phoneLabel": "Phone number",
+      "submit": "Call me back",
+      "sending": "Sending",
+      "errorPhone": "Please enter the full number",
+      "errorSend": "Couldn't send. Call us: +996 755 275 270",
+      "success": "Thank you! We'll call you back within 10 minutes.",
+      "leadClient": "Callback from home page",
+      "leadService": "Callback",
+      "whatsappNote": "International calls are made via WhatsApp"
+    },
     "countries": {
       "kg": "Kyrgyzstan",
       "kz": "Kazakhstan",
@@ -66,127 +70,99 @@
       "by": "Belarus",
       "am": "Armenia"
     },
-    "sectionAria": "Hero section"
+    "services": {
+      "title": "Services",
+      "all": "All solutions",
+      "items": {
+        "web-dev": {
+          "text": "Corporate sites, landing pages and stores."
+        },
+        "mobile-apps": {
+          "text": "iOS and Android — from MVP to full product."
+        },
+        "3d-design": {
+          "text": "3D websites and visualization in the browser."
+        },
+        "ai-chatbots": {
+          "text": "Answer your clients 24/7 in WhatsApp and Instagram."
+        },
+        "security-audit": {
+          "text": "Code and security review against OWASP Top 10."
+        },
+        "seo-opt": {
+          "text": "Top positions in Google and Yandex."
+        }
+      }
+    },
+    "work": {
+      "title": "Projects",
+      "all": "All projects"
+    },
+    "process": {
+      "title": "How we work",
+      "steps": {
+        "1": {
+          "title": "Call",
+          "text": "We discuss the task and budget."
+        },
+        "2": {
+          "title": "Contract",
+          "text": "Price and deadlines are fixed."
+        },
+        "3": {
+          "title": "Development",
+          "text": "Every stage is agreed with you."
+        },
+        "4": {
+          "title": "Launch",
+          "text": "Code handed over, warranty included."
+        }
+      }
+    },
+    "guarantees": {
+      "title1": "Guarantees",
+      "title2": "in the contract",
+      "all": "All guarantees",
+      "items": {
+        "price": {
+          "figure": "Fixed",
+          "title": "The price won't grow"
+        },
+        "deadline": {
+          "figure": "−10%",
+          "title": "for every day of delay"
+        },
+        "warranty": {
+          "figure": "365",
+          "title": "days of free fixes"
+        },
+        "rights": {
+          "figure": "100%",
+          "title": "of code and rights are yours"
+        }
+      }
+    },
+    "contact": {
+      "title1": "Let's discuss",
+      "title2": "your project?",
+      "lead": "Free estimate, reply within 10 minutes.",
+      "cta": "Send a request",
+      "copy": "Copy",
+      "copied": "Copied",
+      "channels": {
+        "phone": "Phone",
+        "whatsapp": "WhatsApp",
+        "telegram": "Telegram",
+        "email": "Email"
+      },
+      "channelsTitle": "Contact us directly",
+      "callbackBadge": "Callback",
+      "callbackHeading": "We'll call back in 10 minutes"
+    }
   },
   "TrustedBy": {
     "ariaLabel": "Trusted by",
-    "title": "TRUSTED BY COMPANIES"
-  },
-  "ServicesSection": {
-    "explore": "Explore",
-    "items": {
-      "01": {
-        "title": "Website Development",
-        "description": "We design and build digital products from early concepts to scalable systems. Combining product strategy, UX and interface design, we help startups and established companies turn complex ideas into clear, usable experiences."
-      },
-      "02": {
-        "title": "Web Design & Development",
-        "description": "We create marketing websites that explain products clearly, strengthen brands and support business growth. From structure and content to responsive design and development, every website is built around a specific goal."
-      },
-      "03": {
-        "title": "3D Interactive",
-        "description": "Photorealistic 4K product renders and interactive 3D configurators right on your website, running smoothly at 60 frames per second with no third-party plugins."
-      },
-      "04": {
-        "title": "AI Chatbots & Automation",
-        "description": "Smart conversational assistants for WhatsApp and Telegram built on modern LLMs. Answers strictly based on your company's policies with no hallucinations (RAG), and automatic lead capture into your CRM 24/7."
-      },
-      "05": {
-        "title": "Audits",
-        "description": "In-depth source code analysis, vulnerability scanning against OWASP Top 10, server failure stress tests, and ready-to-apply security patches under a strict NDA."
-      },
-      "06": {
-        "title": "SEO Optimization",
-        "description": "Comprehensive on-site optimization to reach the top of Google and Yandex using white-hat methods. PageSpeed green zone 95+, clean semantics and Schema.org structured data."
-      }
-    }
-  },
-  "ProjectsSection": {
-    "title": "Our work",
-    "allProjects": "All projects",
-    "openProject": "Open project",
-    "resetAngle": "Reset angle",
-    "dragToRotate": "Drag to rotate 360°",
-    "items": {
-      "aucahack": {
-        "platform": "Website",
-        "description": "A digital campus for the university: frictionless course registration, predictive GPA calculation and a conflict-free schedule matrix."
-      },
-      "conurat": {
-        "platform": "Website",
-        "description": "Digitizing the construction cycle: from cost estimate drawings to end-to-end coordination of concrete deliveries and 14 active construction sites in the capital."
-      },
-      "proquiz": {
-        "platform": "Website",
-        "description": "An esports-style tournament engine: microsecond buzzer synchronization for 24 university teams at once with no network lag."
-      },
-      "alfapark": {
-        "platform": "Website + Mobile app",
-        "description": "A high-load ecosystem for a taxi fleet: automatic instant payouts to hundreds of drivers and round-the-clock fleet management."
-      }
-    }
-  },
-  "WhyUs": {
-    "title": "Why Asman Tech",
-    "subtitle": "SIX PRINCIPLES THAT MAKE OUR WORK STAND OUT",
-    "p1": {
-      "title": "We follow the technologies of the future",
-      "text": "We study cutting-edge technologies and global trends to build modern digital products."
-    },
-    "p2": {
-      "title": "We put innovation to work",
-      "text": "We don't just follow what's new — we apply modern technology where it truly gives you an edge."
-    },
-    "p3": {
-      "title": "We find unconventional solutions",
-      "text": "We design smart solutions that improve your website's functionality, usability and efficiency."
-    },
-    "p4": {
-      "title": "We guarantee results",
-      "text": "We provide a warranty on completed work in accordance with the terms of the contract."
-    },
-    "p5": {
-      "title": "We work under contract",
-      "text": "We fix the price, timeline, scope of work and obligations of both parties before the project starts."
-    },
-    "p6": {
-      "title": "We stand behind quality",
-      "text": "If the result doesn't meet the agreed requirements and we can't fix the issues as agreed, we refund your money under the terms of the contract."
-    }
-  },
-  "Guarantee": {
-    "ariaLabel": "Asman Tech guarantees",
-    "badge": "No prepayment before an NDA and a fixed estimate",
-    "titleLine1": "100% quality.",
-    "titleLine2": "Or your money back in full.",
-    "requestContract": "Request a sample contract",
-    "clauses": {
-      "late": {
-        "title": "We're late — you pay less",
-        "text": "Project delivered 3 days late — 10% off. Another 3 days late — 20% off. You simply pay less."
-      },
-      "fixedPrice": {
-        "title": "The contract price is final",
-        "text": "If we misjudged the estimate or the task turned out harder, we pay for all the extra work, not you."
-      },
-      "warranty": {
-        "title": "Unconditional 45-day warranty",
-        "text": "Any defects or deviations from the spec are fixed as a priority, on the same day you report them."
-      },
-      "sourceCode": {
-        "title": "100% of the source code and access",
-        "text": "When the work is done, we hand over all the source code and every access. The project and all rights to it belong 100% to you."
-      }
-    }
-  },
-  "Social": {
-    "close": "Close",
-    "closeNotice": "Close notice",
-    "underDev": "Coming soon",
-    "ctaQuestion": "Sound like a fit?",
-    "ctaAction": "Let's Talk",
-    "title": "Always in touch",
-    "copy": "Copy"
+    "title": "Trusted by"
   },
   "Contacts": {
     "backHome": "Back to Home",
@@ -223,8 +199,19 @@
     "privacyText": "We never share your contact details with third parties and guarantee no spam calls. We only consult on your specific task.",
     "email": "Email"
   },
-  "Home": {
-    "channelsAria": "Contact channels"
+  "Career": {
+    "metaTitle": "Career",
+    "metaDescription": "Vacancies, business partnerships and the Asman Tech ambassador program.",
+    "eyebrow": "CAREER",
+    "title": "Career",
+    "lead": "Three ways to grow together with Asman Tech.",
+    "cta": "Apply",
+    "vacanciesTitle": "Vacancies",
+    "vacanciesText": "Become part of the Asman Tech team.",
+    "partnersTitle": "Business Partners",
+    "partnersText": "Build business connections and grow joint projects.",
+    "ambassadorsTitle": "Ambassadors",
+    "ambassadorsText": "Represent Asman Tech and grow brand awareness."
   },
   "Tr": {
     "3D визуализация и Web 3D.": "3D visualization and Web 3D.",

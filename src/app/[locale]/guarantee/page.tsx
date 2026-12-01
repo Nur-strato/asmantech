@@ -483,7 +483,7 @@ export default function Guarantee() {
     return (
         <section
             id="guarantee"
-            className="w-[94vw] sm:w-[90vw] lg:w-[81vw] lg:max-w-[81vw] mx-auto pt-12 md:pt-20 pb-12 md:pb-20 scroll-mt-28 text-neutral-900 overflow-x-clip"
+            className="w-[94vw] sm:w-[90vw] lg:w-[81vw] lg:max-w-[81vw] mx-auto pt-28 sm:pt-32 pb-12 md:pb-20 scroll-mt-28 text-neutral-900 overflow-x-clip"
         >
             <div className="w-full rounded-[28px] sm:rounded-[44px] bg-white ring-1 ring-black/[0.05] p-5 xs:p-7 sm:p-12 md:p-16 lg:p-20 shadow-[0_40px_100px_-50px_rgba(0,0,0,0.18)] space-y-14 sm:space-y-24">
 

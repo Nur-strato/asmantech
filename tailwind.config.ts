@@ -42,6 +42,21 @@ const config: Config = {
                     bright: token("accent-bright"),
                 },
                 highlight: token("highlight"),
+                // Главная: цвета меняются вместе с темой (см. .home в globals.css)
+                home: {
+                    bg: "rgb(var(--h-bg) / <alpha-value>)",
+                    raised: "rgb(var(--h-raised) / <alpha-value>)",
+                    sheet: "rgb(var(--h-sheet) / <alpha-value>)",
+                    brand: "rgb(var(--h-brand) / <alpha-value>)",
+                    fg: "rgb(var(--h-fg) / <alpha-value>)",
+                    muted: "rgb(var(--h-muted) / <alpha-value>)",
+                    subtle: "rgb(var(--h-subtle) / <alpha-value>)",
+                    line: "rgb(var(--h-line) / <alpha-value>)",
+                    glow: "rgb(var(--h-glow) / <alpha-value>)",
+                    btn: "rgb(var(--h-btn) / <alpha-value>)",
+                    "btn-fg": "rgb(var(--h-btn-fg) / <alpha-value>)",
+                    accent: "rgb(var(--h-accent) / <alpha-value>)",
+                },
                 danger: token("danger"),
             },
             fontFamily: {

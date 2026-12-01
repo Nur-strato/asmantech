@@ -102,3 +102,108 @@ body {
 .animate-wave-5 {
     animation: soundwave 0.85s ease-in-out infinite 0.45s;
 }
+/* Главная: полоска прогресса витрины проектов */
+@keyframes showcase-progress {
+    from { width: 0%; }
+    to { width: 100%; }
+}
+
+/* Главная: бегущая строка логотипов */
+@keyframes home-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* Главная, тёмный первый экран */
+@keyframes hero-pulse {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
+}
+@keyframes hero-drift {
+    from { translate: 0 0; }
+    to { translate: 4% -3%; }
+}
+@keyframes hero-wheel {
+    0% { opacity: 0; transform: translate(-50%, 0); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, 6px); }
+}
+
+/*
+ * Главная: корпоративный чёрно-белый стиль, светлая и тёмная тема (по мотивам страницы «Акции»):
+ * белый лист с мягкой тенью, карточки neutral-50, тёмная выделенная карточка с нейтральным светом.
+ * Тема хранится в <html data-home-theme="light|dark"> (ставит скрипт в layout до отрисовки).
+ * Без атрибута — тёмная. Токены используются через Tailwind: bg-home-bg, text-home-fg, border-home-line/10 …
+ */
+.home {
+    --h-bg: 8 8 8;              /* фон страницы */
+    --h-sheet: 17 17 17;        /* большой лист-панель */
+    --h-raised: 26 26 26;       /* карточки на листе */
+    --h-fg: 255 255 255;
+    --h-muted: 163 163 163;     /* neutral-400 */
+    --h-subtle: 115 115 115;    /* neutral-500 */
+    --h-line: 255 255 255;      /* линии (всегда с прозрачностью) */
+    --h-glow: 212 212 212;      /* нейтральный серый свет */
+    --h-brand: 255 255 255;     /* фокус и наведение — нейтральный, без зелёного */
+    --h-btn: 255 255 255;
+    --h-btn-fg: 10 10 10;
+    --h-accent: 255 255 255;    /* выделенные цифры — нейтральные */
+    color-scheme: dark;
+    background-color: rgb(var(--h-bg));
+    color: rgb(var(--h-fg));
+}
+
+html[data-home-theme="light"] .home {
+    --h-bg: 255 255 255;
+    --h-sheet: 255 255 255;
+    --h-raised: 250 250 250;    /* neutral-50 */
+    --h-fg: 10 10 10;           /* neutral-950 */
+    --h-muted: 115 115 115;     /* neutral-500 */
+    --h-subtle: 163 163 163;    /* neutral-400 */
+    --h-line: 10 10 10;
+    --h-glow: 163 163 163;
+    --h-brand: 10 10 10;
+    --h-btn: 10 10 10;
+    --h-btn-fg: 255 255 255;
+    --h-accent: 10 10 10;
+    color-scheme: light;
+}
+
+/* Тёмная карточка внутри светлой темы: элементы в ней (кнопка, форма) берут тёмные токены */
+html[data-home-theme="light"] .home .home-dark-scope {
+    --h-sheet: 10 10 10;
+    --h-raised: 26 26 26;
+    --h-fg: 255 255 255;
+    --h-muted: 163 163 163;
+    --h-subtle: 115 115 115;
+    --h-line: 255 255 255;
+    --h-btn: 255 255 255;
+    --h-btn-fg: 10 10 10;
+    --h-accent: 255 255 255;
+    color-scheme: dark;
+}
+
+/* На главной фирменный тёмно-синий (ink) заменяем чистым чёрным — шапка и логотипы строго чёрно-белые */
+html:has(.home) {
+    --color-ink: 10 10 10;
+    --color-ink-strong: 0 0 0;
+}
+
+/* Цвет за краями страницы (оверскролл) совпадает с темой главной */
+html:has(.home) body {
+    background-color: rgb(8 8 8);
+}
+html[data-home-theme="light"]:has(.home) body {
+    background-color: rgb(255 255 255);
+}
+
+/* Логотипы клиентов нарисованы тёмными — в тёмной теме осветляем, сохраняя их цвет */
+html:not([data-home-theme="light"]) .home .home-invert {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* Главная: блик бежит по дорожке «Как мы работаем» */
+@keyframes process-sweep {
+    from { background-position: -40% 0; }
+    to { background-position: 140% 0; }
+}

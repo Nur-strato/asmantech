@@ -106,23 +106,25 @@ const TRUSTED_BRANDS: TrustedBrand[] = [
 
 export function TrustedBy() {
     const t = useTranslations("TrustedBy");
+    const loop = [...TRUSTED_BRANDS, ...TRUSTED_BRANDS];
     return (
-        <section
-            aria-label={t("ariaLabel")}
-            className="w-full border-y border-line/80 bg-white/60 backdrop-blur-xs py-4 sm:py-5 select-none overflow-x-clip"
-        >
-            <div className="w-full px-4 xs:px-6 sm:px-8 md:px-12 lg:px-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-7 lg:gap-[48px]">
+        <section aria-label={t("ariaLabel")} className="select-none">
+            <div className="mx-auto flex w-full max-w-[1320px] flex-col items-center gap-6 px-5 sm:px-8 lg:px-10">
+                <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-home-subtle">{t("title")}</p>
 
-                {/* Лейбл: жестко выровнен по центру высоты без паразитных отступов шрифта */}
-                <span className="font-mono text-xs font-bold uppercase tracking-widest text-ink/60 shrink-0 inline-flex items-center leading-none">
-                    {t("title")}
-                </span>
-
-                {/* Логотипы компаний по единой центральной оси */}
-                <div className="w-full grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-5 lg:gap-x-8 xl:flex xl:flex-wrap xl:items-center xl:justify-between xl:gap-8 text-content">
-                    {TRUSTED_BRANDS.map((brand) => (
-                        <React.Fragment key={brand.id}>{brand.logo}</React.Fragment>
-                    ))}
+                {/* Бегущая строка: список продублирован, чтобы лента шла без шва */}
+                <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+                    <ul className="flex w-max animate-[home-marquee_38s_linear_infinite] items-center hover:[animation-play-state:paused] motion-reduce:animate-none">
+                        {loop.map((brand, i) => (
+                            <li
+                                key={`${brand.id}-${i}`}
+                                aria-hidden={i >= TRUSTED_BRANDS.length}
+                                className="home-invert shrink-0 px-8 text-content opacity-80 transition-opacity duration-300 hover:opacity-100 sm:px-12"
+                            >
+                                {brand.logo}
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </div>
         </section>

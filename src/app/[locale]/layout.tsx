@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import { Header } from "@/components/sections/header";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll";
 import { fontVariables } from "@/app/fonts";
+import { HOME_THEME_SCRIPT } from "@/lib/home-theme-script";
 
 type Props = {
     children: React.ReactNode;
@@ -145,8 +146,10 @@ export default async function LocaleLayout({ children, params }: Props) {
     };
 
     return (
-        <html lang={locale} className={`scroll-smooth ${fontVariables}`}>
+        <html lang={locale} className={`scroll-smooth ${fontVariables}`} suppressHydrationWarning>
         <head>
+            {/* Тема главной до первой отрисовки (без вспышки) */}
+            <script dangerouslySetInnerHTML={{ __html: HOME_THEME_SCRIPT }} />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

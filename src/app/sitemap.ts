@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 const BASE_URL = "https://www.asmantech.com";
 const LOCALES = ["ru", "en", "ky"] as const; // добавь или оставь свои актуальные языки
-const ROUTES = ["", "/solutions", "/projects", "/guarantee", "/offers", "/contacts"];
+const ROUTES = ["", "/solutions", "/projects", "/guarantee", "/offers", "/career", "/contacts"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const sitemapEntries: MetadataRoute.Sitemap = [];
