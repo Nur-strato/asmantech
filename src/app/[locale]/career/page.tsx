@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Briefcase, Handshake, Megaphone, type LucideIcon } from "lucide-react";
+import { ArrowRight, Briefcase, Handshake, Megaphone, type LucideIcon } from "lucide-react";
 import { getRouteMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { RouteJsonLd } from "@/components/seo/json-ld";
 import { ThemedPage } from "@/components/home/themed-page";
 import { GlowLink } from "@/components/home/glow-link";
 import { Reveal } from "@/components/home/reveal";
-import { CARD, CONTAINER, CornerCircle, DARK_CARD, DarkCardBackdrop, FOCUS, PrimaryButton, SHEET } from "@/components/home/ui";
+import { CARD, CONTAINER, DARK_CARD, DarkCardBackdrop, EASE, FOCUS, PrimaryButton, SHEET } from "@/components/home/ui";
 
 type Props = { params: Promise<{ locale: string }> };
 
-// Три направления сотрудничества. id — якорь (/career#vacancies), key — префикс ключей в messages → "Career".
-// Первая карточка выделена тёмной — как первая услуга на главной.
-const SECTIONS: { id: string; key: "vacancies" | "partners" | "ambassadors"; icon: LucideIcon }[] = [
-    { id: "vacancies", key: "vacancies", icon: Briefcase },
-    { id: "partners", key: "partners", icon: Handshake },
-    { id: "ambassadors", key: "ambassadors", icon: Megaphone },
+// Три направления сотрудничества. id — якорь, key — префикс ключей в messages → "Career".
+// Первая карточка выделена тёмной — как первая услуга на главной. Вакансии ведут на /career/vacancies.
+const SECTIONS: { id: string; key: "vacancies" | "partners" | "ambassadors"; icon: LucideIcon; href: string }[] = [
+    { id: "vacancies", key: "vacancies", icon: Briefcase, href: "/career/vacancies" },
+    { id: "partners", key: "partners", icon: Handshake, href: "/contacts" },
+    { id: "ambassadors", key: "ambassadors", icon: Megaphone, href: "/career/ambassadors" },
 ];
+
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { locale } = await params;
@@ -43,21 +44,18 @@ export default async function CareerPage({ params }: Props) {
                     </div>
 
                     <ul className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-3">
-                        {SECTIONS.map(({ id, key, icon: Icon }, i) => {
+                        {SECTIONS.map(({ id, key, icon: Icon, href }, i) => {
                             const featured = i === 0;
                             return (
                                 <li key={id} id={id} className="scroll-mt-28">
                                     <Reveal delay={i * 80} className="h-full">
                                         <GlowLink
-                                            href="/contacts"
+                                            href={href}
                                             dark={featured}
                                             className={`flex h-full min-h-[260px] flex-col p-6 sm:min-h-[300px] sm:p-8 ${featured ? DARK_CARD : `${CARD} text-home-fg`} ${FOCUS}`}
                                         >
                                             {featured && <DarkCardBackdrop />}
-                                            <span className="relative flex items-start justify-between gap-4">
-                                                <Icon size={28} strokeWidth={1.6} aria-hidden="true" className={featured ? "text-white" : "text-home-fg"} />
-                                                <CornerCircle dark={featured} />
-                                            </span>
+                                            <Icon size={28} strokeWidth={1.6} aria-hidden="true" className={`relative ${featured ? "text-white" : "text-home-fg"}`} />
                                             <span
                                                 className={`relative mt-auto block pt-12 text-[26px] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-[30px] ${
                                                     featured ? "text-white" : ""
@@ -67,6 +65,20 @@ export default async function CareerPage({ params }: Props) {
                                             </span>
                                             <span className={`relative mt-2 block text-[15px] leading-snug sm:text-[16px] ${featured ? "text-neutral-400" : "text-home-muted"}`}>
                                                 {t(`${key}Text`)}
+                                            </span>
+                                            {/* Что произойдёт по нажатию — сразу видно, куда ведёт карточка */}
+                                            <span
+                                                className={`relative mt-6 flex items-center justify-between gap-3 border-t pt-4 text-[15px] font-semibold sm:text-[16px] ${
+                                                    featured ? "border-white/10 text-white" : "border-home-line/10 text-home-fg"
+                                                }`}
+                                            >
+                                                {t(`${key}Action`)}
+                                                <ArrowRight
+                                                    size={18}
+                                                    strokeWidth={2}
+                                                    aria-hidden="true"
+                                                    className={`transition-transform duration-500 ${EASE} group-hover:translate-x-1`}
+                                                />
                                             </span>
                                         </GlowLink>
                                     </Reveal>

@@ -1378,6 +1378,66 @@ export const SEO_ROUTES = {
             },
         },
     },
+    "career-vacancies": {
+        path: "/career/vacancies",
+        parent: "career",
+        priority: 0.6,
+        changeFrequency: "monthly",
+        indexedLocales: ALL_LOCALES,
+        locales: {
+            ru: {
+                title: "Вакансии — IT, электроника и дизайн",
+                description:
+                    "Asman Tech набирает IT-разработчиков, электроинженеров (ESP32, Arduino) и IT-дизайнеров. Ищем молодых талантов, которые отлично работают с ИИ.",
+                keywords: ["вакансии IT Бишкек", "вакансия электроинженер ESP32", "вакансия дизайнер Бишкек"],
+                crumb: "Вакансии",
+            },
+            en: {
+                title: "Vacancies — IT, Electronics & Design",
+                description:
+                    "Asman Tech is hiring IT developers, electrical engineers (ESP32, Arduino) and IT designers. We're looking for young talents who work with AI like pros.",
+                keywords: ["IT jobs Bishkek", "ESP32 engineer job", "designer job Bishkek"],
+                crumb: "Vacancies",
+            },
+            kg: {
+                title: "Вакансиялар — IT, электроника жана дизайн",
+                description:
+                    "Asman Tech IT-иштеп чыгуучуларды, электр инженерлерди (ESP32, Arduino) жана IT-дизайнерлерди кабыл алат.",
+                keywords: ["IT вакансиялар Бишкек", "электр инженер вакансия"],
+                crumb: "Вакансиялар",
+            },
+        },
+    },
+    "career-ambassadors": {
+        path: "/career/ambassadors",
+        parent: "career",
+        priority: 0.6,
+        changeFrequency: "monthly",
+        indexedLocales: ALL_LOCALES,
+        locales: {
+            ru: {
+                title: "Амбассадоры — три уровня и требования",
+                description:
+                    "Программа амбассадоров Asman Tech: уровни «Начальный», «Амбассадор» и «Главный», требования к подписчикам, просмотрам и активности.",
+                keywords: ["амбассадор Asman Tech", "амбассадор бренда Кыргызстан", "блогер сотрудничество Бишкек"],
+                crumb: "Амбассадоры",
+            },
+            en: {
+                title: "Ambassadors — Three Levels & Requirements",
+                description:
+                    "The Asman Tech ambassador program: Starter, Ambassador and Lead levels with requirements for followers, views and activity.",
+                keywords: ["Asman Tech ambassador", "brand ambassador Kyrgyzstan", "influencer partnership Bishkek"],
+                crumb: "Ambassadors",
+            },
+            kg: {
+                title: "Амбассадорлор — үч деңгээл жана талаптар",
+                description:
+                    "Asman Tech амбассадорлор программасы: «Баштапкы», «Амбассадор» жана «Башкы» деңгээлдери, жазылуучуларга, көрүүлөргө жана активдүүлүккө талаптар.",
+                keywords: ["Asman Tech амбассадор", "бренд амбассадору Кыргызстан"],
+                crumb: "Амбассадорлор",
+            },
+        },
+    },
     contacts: {
         path: "/contacts",
         parent: "home",

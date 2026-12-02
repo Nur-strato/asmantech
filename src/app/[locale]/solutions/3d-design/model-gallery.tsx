@@ -2,7 +2,7 @@
 
 /* Витрина живых 3D-моделей: три карточки в ряд (на планшете — по две, на телефоне — одна под другой).
    Каждая карточка — маленькая студия: цветной свет за моделью, режимы просмотра (текстура / глина / сетка),
-   вращение мышью или пальцем. При наведении вращение замирает и появляется панель; курсор ушёл — модель снова крутится.
+   вращение мышью или пальцем; приближение — только на весь экран. При наведении вращение замирает и появляется панель; курсор ушёл — модель снова крутится.
    Под сценой — «фишка» модели: цвета обивки, разбор на слои или позы робота.
    Модель грузится, когда до неё долистали, и перерисовывается только пока видна. Список моделей — three-models.ts */
 
@@ -123,7 +123,7 @@ function Swatches({ value, onChange }: { value: string; onChange: (id: string) =
     );
 }
 
-function ModelCard({ model, index }: { model: ThreeModel; index: number }) {
+function ModelCard({ model }: { model: ThreeModel }) {
     const tr = useTr();
     const stageRef = useRef<HTMLDivElement>(null);
     const [mounted, setMounted] = useState(false); // сцена создана (один раз, при подлёте к экрану)
@@ -157,7 +157,14 @@ function ModelCard({ model, index }: { model: ThreeModel; index: number }) {
     useEffect(() => {
         setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
         setCanHover(window.matchMedia("(hover: hover)").matches);
-        const onChange = () => setFullscreen(document.fullscreenElement === stageRef.current);
+        let wasFull = false;
+        const onChange = () => {
+            const isFull = document.fullscreenElement === stageRef.current;
+            // вышли из полноэкранного режима — возвращаем исходный масштаб
+            if (wasFull && !isFull) setResetSignal((n) => n + 1);
+            wasFull = isFull;
+            setFullscreen(isFull);
+        };
         document.addEventListener("fullscreenchange", onChange);
         return () => document.removeEventListener("fullscreenchange", onChange);
     }, []);
@@ -214,6 +221,7 @@ function ModelCard({ model, index }: { model: ThreeModel; index: number }) {
                         loadingLabel={tr("Загружаем модель")}
                         autoRotate={autoRotate}
                         mode={mode}
+                        zoom={fullscreen}
                         feature={feature}
                         motion={!reducedMotion}
                         resetSignal={resetSignal}
@@ -298,15 +306,7 @@ function ModelCard({ model, index }: { model: ThreeModel; index: number }) {
                 )}
             </div>
 
-            <div className="flex items-baseline justify-between gap-3 px-3 pb-2 pt-3">
-                <h3 className="flex items-baseline gap-3 text-[18px] font-semibold tracking-[-0.02em] text-neutral-950 sm:text-[20px]">
-                    <span className="font-mono text-[11px] font-medium tabular-nums text-neutral-400">{String(index + 1).padStart(2, "0")}</span>
-                    {tr(model.title)}
-                </h3>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-400 transition-colors duration-300 group-hover:text-neutral-600">
-                    {tr(MODES.find((m) => m.id === mode)!.label)}
-                </span>
-            </div>
+            <h3 className="px-3 pb-2 pt-3 text-[18px] font-semibold tracking-[-0.02em] text-neutral-950 sm:text-[20px]">{tr(model.title)}</h3>
         </article>
     );
 }
@@ -314,8 +314,8 @@ function ModelCard({ model, index }: { model: ThreeModel; index: number }) {
 export function ModelGallery() {
     return (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-            {THREE_MODELS.map((m, i) => (
-                <ModelCard key={m.id} model={m} index={i} />
+            {THREE_MODELS.map((m) => (
+                <ModelCard key={m.id} model={m} />
             ))}
         </div>
     );

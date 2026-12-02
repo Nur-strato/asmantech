@@ -25,7 +25,7 @@ const CURTAIN_TIMINGS = {
 const SCROLL_THRESHOLD = 20;
 
 // Страницы в стиле главной (тема .home): шапка следует их светлой/тёмной теме, в шапке есть переключатель
-const THEMED_PATHS = ["/", "/contacts", "/career", "/offers", "/about", "/privacy", "/terms"];
+const THEMED_PATHS = ["/", "/contacts", "/career", "/career/vacancies", "/career/ambassadors", "/offers", "/about", "/privacy", "/terms"];
 
 interface NavItem {
     key: "solutions" | "projects" | "guarantee" | "offers" | "career";

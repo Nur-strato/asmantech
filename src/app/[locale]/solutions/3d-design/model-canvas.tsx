@@ -131,6 +131,7 @@ export function ModelCanvas({
     loadingLabel,
     autoRotate,
     mode,
+    zoom = false,
     feature,
     motion = true,
     resetSignal,
@@ -142,6 +143,8 @@ export function ModelCanvas({
     loadingLabel: string;
     autoRotate: boolean;
     mode: ViewMode;
+    /** приближение/отдаление колесом и щипком — только в полноэкранном режиме */
+    zoom?: boolean;
     feature?: FeatureState;
     /** false — посетитель просил меньше анимации: без «дыхания» и покачиваний */
     motion?: boolean;
@@ -196,6 +199,7 @@ export function ModelCanvas({
                 autoRotate={autoRotate}
                 autoRotateSpeed={0.9}
                 enablePan={false}
+                enableZoom={zoom}
                 enableDamping
                 minPolarAngle={0.2}
                 maxPolarAngle={Math.PI / 2.05}

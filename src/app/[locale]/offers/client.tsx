@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, HeartHandshake, Landmark, Rocket, type LucideIcon } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { useTr } from "@/i18n/tr";
 
 type Tr = (text: string) => string;
@@ -71,83 +72,52 @@ const REBRANDING_GROUPS: { id: string; title: string; services: Service[] }[] = 
     },
 ];
 
-/* 2. Постоянный клиент */
+/* 2. Постоянный клиент: три шага — по одной короткой строке, и три условия без пояснений */
 const RETURNING_STEPS = [
-    { title: "Завершаем проект", text: "Вы получаете готовый результат по ТЗ." },
-    { title: "Подписываем акт приёмки", text: "С этого момента вы — наш постоянный клиент." },
-    { title: "Следующий заказ — скидка 25%", text: "Скидка применяется к любой услуге и фиксируется в договоре." },
+    { title: "Сдаём проект", text: "Работа по ТЗ готова." },
+    { title: "Подписываем акт", text: "Вы — постоянный клиент." },
+    { title: "−25% на следующий заказ", text: "Фиксируем в договоре." },
 ];
 
-const RETURNING_NOTES = [
-    { title: "На все услуги", text: "Разработка и инфраструктура." },
-    { title: "Без ограничения по сроку", text: "Скидка не сгорает между проектами." },
-    { title: "Не суммируется с акцией ребрендинга", text: "Применяется бо́льшая скидка." },
-];
+const RETURNING_NOTES = ["Любая услуга", "Скидка не сгорает", "Не суммируется с другими акциями"];
 
-/* 3. Специальные программы */
+/* 3. Специальные программы: всё видно сразу — без кликов и раскрытий */
 type Program = {
     id: string;
     name: string;
-    desc: string;
+    /** для кого — одной строкой */
+    who: string;
+    /** главное условие — крупно */
     terms: string;
-    numeric: boolean;
     icon: LucideIcon;
+    /** не больше трёх коротких пунктов */
     items: string[];
-    conditions?: string[];
 };
 
 const SPECIAL_PROGRAMS: Program[] = [
     {
         id: "startup",
-        name: "Программа для стартапов",
-        desc: "Поддержка перспективных стартапов",
-        terms: "Гибкое сотрудничество",
-        numeric: false,
+        name: "Стартапы",
+        who: "Проекты на ранней стадии",
+        terms: "Гибкая оплата",
         icon: Rocket,
-        items: [
-            "Специальные цены на разработку.",
-            "Гибкие условия оплаты.",
-            "Бартер и взаимовыгодное партнёрство.",
-            "Разработка MVP.",
-        ],
+        items: ["MVP по спеццене", "Оплата частями", "Бартер или партнёрство"],
     },
     {
         id: "social",
-        name: "Социальная программа",
-        desc: "Поддержка проектов с общественной пользой",
-        terms: "Скидка до 70%",
-        numeric: true,
+        name: "Социальные проекты",
+        who: "Благотворительность, образование, экология",
+        terms: "до −70%",
         icon: HeartHandshake,
-        items: [
-            "Благотворительные инициативы.",
-            "Образовательные проекты.",
-            "Экологические инициативы.",
-            "Социальные и инклюзивные проекты.",
-        ],
-        conditions: [
-            "Скидка от 15% до 70%.",
-            "Индивидуальная оценка проекта.",
-            "Учитывается общественная польза и масштаб инициативы.",
-        ],
+        items: ["Скидка от 15 до 70%", "Размер — по пользе и масштабу"],
     },
     {
         id: "public",
-        name: "Программа для госсектора",
-        desc: "Цифровизация государственного сектора",
-        terms: "Индивидуальная цена",
-        numeric: false,
+        name: "Госсектор",
+        who: "Цифровизация госорганов",
+        terms: "Цена под ТЗ",
         icon: Landmark,
-        items: [
-            "Разработка веб-платформ.",
-            "Создание цифровых сервисов.",
-            "Автоматизация процессов.",
-            "Индивидуальная техническая разработка.",
-        ],
-        conditions: [
-            "Индивидуальный расчёт стоимости.",
-            "Оценка технического задания.",
-            "Коммерческое предложение под проект.",
-        ],
+        items: ["Платформы и цифровые сервисы", "Автоматизация процессов", "КП под ваше задание"],
     },
 ];
 
@@ -429,7 +399,8 @@ function RebrandingSection({ tr }: { tr: Tr }) {
     );
 }
 
-/* ═════════════════════ РАЗДЕЛ 2: ПОСТОЯННЫЙ КЛИЕНТ ═════════════════════ */
+/* ═════════════════════ РАЗДЕЛ 2: ПОСТОЯННЫЙ КЛИЕНТ ═════════════════════
+   Одна мысль крупно (−25% на следующий проект), путь к скидке в три шага и условия одной строкой. */
 
 function ReturningSection({ tr }: { tr: Tr }) {
     const [ref, inView] = useInView<HTMLOListElement>(0.3);
@@ -438,7 +409,7 @@ function ReturningSection({ tr }: { tr: Tr }) {
         <>
             <PanelHead
                 title="Постоянный клиент"
-                desc="Специальная скидка для существующих клиентов на следующий проект."
+                desc="Каждый следующий проект — на 25% дешевле."
                 tr={tr}
                 aside={
                     <FactBox
@@ -455,258 +426,116 @@ function ReturningSection({ tr }: { tr: Tr }) {
             />
 
             {/* Путь к скидке: линия «дорисовывается» от шага к шагу */}
-            <div className="mt-12 sm:mt-16">
-                <ListTitle>{tr("Как получить скидку")}</ListTitle>
-                <ol ref={ref} className="mt-10 grid gap-10 md:grid-cols-3 md:gap-0">
-                    {RETURNING_STEPS.map((step, i) => {
-                        const last = i === RETURNING_STEPS.length - 1;
-                        const delay = inView ? `${300 + i * 450}ms` : "0ms";
-                        return (
-                            <li key={step.title} className="relative pl-16 md:pl-0 md:pr-10 md:pt-16">
-                                {!last && (
-                                    <span
-                                        aria-hidden="true"
-                                        className="absolute left-5 top-12 h-[calc(100%-1rem)] w-px overflow-hidden bg-home-line/15 md:left-12 md:right-0 md:top-5 md:h-px md:w-auto"
-                                    >
-                                        <span
-                                            className={`absolute inset-0 origin-top bg-home-fg transition-transform duration-700 ${EASE} md:origin-left motion-reduce:transition-none ${
-                                                inView ? "scale-y-100 md:scale-x-100" : "scale-y-0 md:scale-y-100 md:scale-x-0"
-                                            }`}
-                                            style={{ transitionDelay: inView ? `${600 + i * 450}ms` : "0ms" }}
-                                        />
-                                    </span>
-                                )}
-
+            <ol ref={ref} className="mt-12 grid gap-8 sm:mt-16 md:grid-cols-3 md:gap-0">
+                {RETURNING_STEPS.map((step, i) => {
+                    const last = i === RETURNING_STEPS.length - 1;
+                    return (
+                        <li key={step.title} className="relative pl-16 md:pl-0 md:pr-10 md:pt-16">
+                            {!last && (
                                 <span
-                                    className={`absolute left-0 top-0 grid size-10 place-items-center rounded-full font-mono text-[13px] font-semibold tabular-nums transition-all duration-500 motion-reduce:transition-none ${
-                                        last
-                                            ? inView
-                                                ? "bg-home-fg text-home-sheet shadow-[0_0_0_6px_rgb(var(--h-line)/0.08)]"
-                                                : "bg-home-sheet text-home-subtle ring-1 ring-home-line/20"
-                                            : inView
-                                                ? "bg-home-sheet text-home-fg ring-[1.5px] ring-home-fg"
-                                                : "bg-home-sheet text-home-fg ring-[1.5px] ring-home-fg"
-                                    }`}
-                                    style={{ transitionDelay: delay }}
+                                    aria-hidden="true"
+                                    className="absolute left-5 top-12 h-[calc(100%-1rem)] w-px overflow-hidden bg-home-line/15 md:left-12 md:right-0 md:top-5 md:h-px md:w-auto"
                                 >
-                                    {last ? <Check size={17} strokeWidth={2.5} aria-hidden="true" /> : `0${i + 1}`}
+                                    <span
+                                        className={`absolute inset-0 origin-top bg-home-fg transition-transform duration-700 ${EASE} md:origin-left motion-reduce:transition-none ${
+                                            inView ? "scale-y-100 md:scale-x-100" : "scale-y-0 md:scale-y-100 md:scale-x-0"
+                                        }`}
+                                        style={{ transitionDelay: inView ? `${500 + i * 400}ms` : "0ms" }}
+                                    />
                                 </span>
+                            )}
 
-                                <h4
-                                    className={`text-[20px] sm:text-[23px] font-semibold leading-tight tracking-[-0.03em] ${
-                                        last ? "text-home-fg" : "text-home-fg"
-                                    }`}
-                                >
-                                    {tr(step.title)}
-                                </h4>
-                                <p className="mt-2 max-w-[30ch] text-[16px] sm:text-[17px] leading-relaxed text-home-muted">{tr(step.text)}</p>
-                            </li>
-                        );
-                    })}
-                </ol>
-            </div>
+                            <span
+                                className={`absolute left-0 top-0 grid size-10 place-items-center rounded-full font-mono text-[13px] font-semibold tabular-nums transition-all duration-500 motion-reduce:transition-none ${
+                                    last
+                                        ? inView
+                                            ? "bg-home-fg text-home-sheet shadow-[0_0_0_6px_rgb(var(--h-line)/0.08)]"
+                                            : "bg-home-sheet text-home-subtle ring-1 ring-home-line/20"
+                                        : "bg-home-sheet text-home-fg ring-[1.5px] ring-home-fg"
+                                }`}
+                                style={{ transitionDelay: inView ? `${300 + i * 400}ms` : "0ms" }}
+                            >
+                                {last ? <Check size={17} strokeWidth={2.5} aria-hidden="true" /> : `0${i + 1}`}
+                            </span>
 
-            {/* Условия */}
-            <div className="mt-12 sm:mt-16">
-                <ListTitle>{tr("Условия")}</ListTitle>
-                <ul className="grid md:grid-cols-3">
-                    {RETURNING_NOTES.map((n, i) => (
-                        <li
-                            key={n.title}
-                            className={`flex gap-3 border-b border-home-line/10 py-6 md:border-b-0 md:py-8 md:pr-8 ${i > 0 ? "md:border-l md:pl-8" : ""}`}
-                        >
-                            <Check size={20} strokeWidth={2.25} className="mt-0.5 shrink-0 text-home-fg" aria-hidden="true" />
-                            <div>
-                                <p className="text-[18px] sm:text-[19px] font-semibold leading-tight tracking-[-0.02em] text-home-fg">{tr(n.title)}</p>
-                                <p className="mt-1.5 text-[16px] sm:text-[17px] leading-snug text-home-muted">{tr(n.text)}</p>
-                            </div>
+                            <h3 className="text-[20px] sm:text-[23px] font-semibold leading-tight tracking-[-0.03em] text-home-fg">{tr(step.title)}</h3>
+                            <p className="mt-1.5 text-[16px] sm:text-[17px] leading-snug text-home-muted">{tr(step.text)}</p>
                         </li>
-                    ))}
-                </ul>
-            </div>
+                    );
+                })}
+            </ol>
+
+            {/* Условия — одной строкой */}
+            <ul className="mt-12 flex flex-wrap gap-2 border-t border-home-line/10 pt-8 sm:mt-16">
+                {RETURNING_NOTES.map((note) => (
+                    <li
+                        key={note}
+                        className="flex items-center gap-2 rounded-full bg-home-raised px-4 py-2.5 text-[15px] font-medium text-home-fg ring-1 ring-home-line/[0.08]"
+                    >
+                        <Check size={16} strokeWidth={2.5} className="shrink-0" aria-hidden="true" />
+                        {tr(note)}
+                    </li>
+                ))}
+            </ul>
         </>
     );
 }
 
 /* ═════════════════════ РАЗДЕЛ 3: СПЕЦИАЛЬНЫЕ ПРОГРАММЫ ═════════════════════
-   Как «Услуги» в Solutions: список слева с плавающей тёмной подложкой,
-   справа — тёмная панель с условиями выбранной программы. */
+   Три карточки рядом: для кого → главное условие крупно → 2–3 коротких пункта. Внизу — один призыв.
+   Строки карточек выровнены общей сеткой (subgrid), чтобы крупные условия стояли на одной линии. */
 
 function ProgramsSection({ tr }: { tr: Tr }) {
-    const [activeId, setActiveId] = useState(SPECIAL_PROGRAMS[0].id);
-    const active = SPECIAL_PROGRAMS.find((p) => p.id === activeId) ?? SPECIAL_PROGRAMS[0];
-    const ActiveIcon = active.icon;
-
-    const listRef = useRef<HTMLDivElement>(null);
-    const rowRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-    const panelRef = useRef<HTMLDivElement>(null);
-    const [indicator, setIndicator] = useState({ top: 0, height: 0, ready: false });
-
-    useEffect(() => {
-        const update = () => {
-            const el = rowRefs.current[activeId];
-            if (!el) return;
-            setIndicator({ top: el.offsetTop, height: el.offsetHeight, ready: true });
-        };
-        update();
-        const ro = new ResizeObserver(update);
-        if (listRef.current) ro.observe(listRef.current);
-        return () => ro.disconnect();
-    }, [activeId]);
-
-    const handleSelect = (id: string) => {
-        setActiveId(id);
-        if (window.innerWidth < 1024 && panelRef.current) {
-            panelRef.current.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "nearest" });
-        }
-    };
-
     return (
         <>
-            <PanelHead title="Специальные программы" desc="Выберите программу, чтобы увидеть условия." tr={tr} />
+            <PanelHead title="Специальные программы" desc="Особые условия для стартапов, социальных и государственных проектов." tr={tr} />
 
-            <div className="mt-12 grid grid-cols-1 items-start gap-8 sm:mt-16 lg:grid-cols-12 lg:gap-12">
-                {/* Список программ */}
-                <div ref={listRef} className="relative lg:col-span-7">
-                    <span
-                        aria-hidden
-                        className={`pointer-events-none absolute inset-x-0 top-0 rounded-[22px] bg-neutral-950 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.6)] transition-[transform,height,opacity] duration-500 ${EASE} motion-reduce:transition-none ${
-                            indicator.ready ? "opacity-100" : "opacity-0"
-                        }`}
-                        style={{ transform: `translateY(${indicator.top}px)`, height: indicator.height }}
-                    />
-
-                    <div className="relative space-y-1">
-                        {SPECIAL_PROGRAMS.map((p, i) => {
-                            const Icon = p.icon;
-                            const isActive = p.id === activeId;
-                            return (
-                                <button
-                                    key={p.id}
-                                    ref={(el) => {
-                                        rowRefs.current[p.id] = el;
-                                    }}
-                                    type="button"
-                                    onClick={() => handleSelect(p.id)}
-                                    aria-pressed={isActive}
-                                    className={`group relative flex w-full items-center gap-3 xs:gap-4 sm:gap-6 rounded-[22px] px-3 xs:px-4 sm:px-6 py-5 sm:py-6 text-left transition-colors duration-500 cursor-pointer [touch-action:manipulation] ${FOCUS} ${
-                                        isActive ? "text-white" : "text-home-fg hover:bg-home-raised"
-                                    }`}
-                                >
-                                    <span
-                                        className={`hidden xs:block w-6 sm:w-7 shrink-0 font-mono text-[12px] tabular-nums transition-colors duration-500 ${
-                                            isActive ? "text-home-muted" : "text-neutral-300"
-                                        }`}
-                                    >
-                                        {`0${i + 1}`}
-                                    </span>
-
-                                    <span
-                                        className={`flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl transition-colors duration-500 ${
-                                            isActive ? "bg-white/10 text-white" : "bg-home-raised text-home-muted group-hover:text-home-fg"
-                                        }`}
-                                    >
-                                        <Icon size={20} strokeWidth={1.7} />
-                                    </span>
-
-                                    <span className="min-w-0 flex-1">
-                                        <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                                            <span className="text-[17px] xs:text-[18px] sm:text-[22px] font-medium tracking-[-0.02em] leading-tight">
-                                                {tr(p.name)}
-                                            </span>
-                                            {p.numeric && (
-                                                <span
-                                                    className={`rounded-full px-2 py-0.5 text-[11px] sm:text-[11.5px] font-bold tracking-tight leading-none tabular-nums transition-colors duration-500 ${
-                                                        isActive ? "bg-white/10 text-white" : "bg-home-raised text-home-fg ring-1 ring-home-line/10"
-                                                    }`}
-                                                >
-                                                    {tr("до −70%")}
-                                                </span>
-                                            )}
-                                        </span>
-                                        <span
-                                            className={`mt-1 block text-[14px] sm:text-[15px] leading-snug transition-colors duration-500 ${
-                                                isActive ? "text-neutral-400" : "text-home-muted"
-                                            }`}
-                                        >
-                                            {tr(p.desc)}
-                                        </span>
-                                    </span>
-
-                                    <ArrowUpRight
-                                        size={18}
-                                        strokeWidth={1.75}
-                                        className={`shrink-0 transition-all duration-500 ${EASE} ${
-                                            isActive
-                                                ? "text-white translate-x-0.5 -translate-y-0.5"
-                                                : "text-neutral-300 group-hover:text-home-fg group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                        }`}
-                                    />
-                                </button>
-                            );
-                        })}
-                    </div>
-                </div>
-
-                {/* Тёмная панель выбранной программы */}
-                <div ref={panelRef} className="w-full scroll-mt-24 lg:sticky lg:top-28 lg:col-span-5">
-                    <div className="overflow-hidden rounded-[30px] bg-neutral-950 text-white shadow-[0_50px_100px_-50px_rgba(0,0,0,0.6)]">
-                        {/* Верх: условия крупно */}
-                        <div className="relative overflow-hidden px-6 pb-7 pt-16 sm:px-8 sm:pb-8">
-                            <span aria-hidden className="pointer-events-none absolute inset-0" style={gridLines("85% 0%")} />
-                            <span aria-hidden className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-white/[0.09] blur-[110px]" />
-
-                            <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-5">
-                                <span className="rounded-full bg-black/35 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-white/90 ring-1 ring-white/15 backdrop-blur-md">
-                                    {tr("Условия")}
+            <ul className="mt-12 grid gap-3 sm:mt-16 sm:gap-4 md:grid-cols-3 md:grid-rows-[auto_auto_1fr]">
+                {SPECIAL_PROGRAMS.map((p, i) => {
+                    const Icon = p.icon;
+                    return (
+                        <li
+                            key={p.id}
+                            className="of-in flex flex-col rounded-[26px] bg-home-raised/80 p-6 ring-1 ring-home-line/[0.08] sm:p-7 md:row-span-3 md:grid md:grid-rows-subgrid md:gap-y-0"
+                            style={{ animationDelay: `${150 + i * 90}ms` }}
+                        >
+                            <div className="flex items-start gap-3">
+                                <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-home-sheet text-home-fg ring-1 ring-home-line/10">
+                                    <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
                                 </span>
-                                <ActiveIcon size={18} strokeWidth={1.7} className="text-neutral-400" aria-hidden="true" />
+                                <div className="min-w-0">
+                                    <h3 className="text-[19px] sm:text-[20px] font-semibold leading-tight tracking-[-0.02em] text-home-fg">{tr(p.name)}</h3>
+                                    <p className="mt-0.5 text-[14px] leading-snug text-home-muted">{tr(p.who)}</p>
+                                </div>
                             </div>
 
-                            <p
-                                key={`${active.id}-terms`}
-                                className={`of-zoom relative mt-4 text-[38px] sm:text-[46px] font-semibold leading-[0.98] tracking-[-0.05em] ${
-                                    active.numeric ? "text-white" : "text-white"
-                                }`}
-                            >
-                                {tr(active.terms)}
-                            </p>
-                        </div>
+                            <p className="mt-8 text-[34px] sm:text-[38px] font-semibold leading-none tracking-[-0.045em] text-home-fg">{tr(p.terms)}</p>
 
-                        {/* Низ: что входит + условия */}
-                        <div key={`${active.id}-body`} className="of-in space-y-6 border-t border-white/[0.08] px-6 pb-7 pt-6 sm:px-8 sm:pb-8">
-                            <div>
-                                <h3 className="text-[22px] sm:text-[26px] font-semibold leading-tight tracking-[-0.03em]">{tr(active.name)}</h3>
-                                <p className="mt-1.5 text-[15px] sm:text-[16px] text-neutral-400">{tr(active.desc)}</p>
-                            </div>
-
-                            <ul className="space-y-3">
-                                {active.items.map((item) => (
-                                    <li key={item} className="flex gap-3 text-[16px] sm:text-[17px] font-medium leading-snug text-neutral-200">
-                                        <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-white/10 text-white">
-                                            <Check size={13} strokeWidth={2.75} aria-hidden="true" />
-                                        </span>
-                                        <span>{tr(item)}</span>
+                            <ul className="mt-6 space-y-2.5 border-t border-home-line/10 pt-5">
+                                {p.items.map((item) => (
+                                    <li key={item} className="flex gap-2.5 text-[15px] sm:text-[16px] leading-snug text-home-fg">
+                                        <Check size={16} strokeWidth={2.5} className="mt-[3px] shrink-0" aria-hidden="true" />
+                                        {tr(item)}
                                     </li>
                                 ))}
                             </ul>
+                        </li>
+                    );
+                })}
+            </ul>
 
-                            {active.conditions && (
-                                <div className="rounded-[20px] bg-white/[0.04] p-5 ring-1 ring-white/[0.08]">
-                                    <h4 className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-home-muted">{tr("Условия")}</h4>
-                                    <ul className="mt-3 space-y-2.5">
-                                        {active.conditions.map((c) => (
-                                            <li key={c} className="flex gap-2.5 text-[15px] sm:text-[16px] leading-snug text-neutral-300">
-                                                <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-white" aria-hidden="true" />
-                                                <span>{tr(c)}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            )}
-                        </div>
-                    </div>
-                </div>
+            {/* Один понятный следующий шаг */}
+            <div className="mt-8 flex flex-col gap-4 rounded-[26px] bg-home-sel p-6 text-home-sel-fg ring-1 ring-home-sel-line/15 sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+                <p className="text-[17px] sm:text-[19px] font-semibold leading-snug tracking-[-0.02em]">
+                    {tr("Условия считаем под проект.")} <span className="text-neutral-400">{tr("Расскажите о задаче — предложим условия.")}</span>
+                </p>
+                <Link
+                    href="/contacts"
+                    className={`inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-neutral-950 transition-transform duration-300 ${EASE} hover:-translate-y-0.5 ${FOCUS}`}
+                >
+                    {tr("Обсудить проект")}
+                    <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
+                </Link>
             </div>
         </>
     );
