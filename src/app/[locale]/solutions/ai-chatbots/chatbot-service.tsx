@@ -23,6 +23,7 @@ import {
     type Step,
     type FaqItem,
 } from "../seo-opt/shared";
+import { AiPricing } from "./ai-models";
 
 /** Базовый адрес раздела */
 export const AI_BASE = "/solutions/ai-chatbots";
@@ -40,6 +41,8 @@ export type AiService = {
     price: string;
     /** ежемесячные тарифы, сом в месяц */
     plans: { standard: string; pro: string };
+    /** вместо тарифов Standard/Pro — выбор AI-платформы (ChatGPT, Gemini, Claude, DeepSeek), см. ai-models.tsx */
+    aiModels?: boolean;
     format: string;
     includes: string[];
     chatTitle: string;
@@ -57,6 +60,7 @@ export const AI_SERVICES: AiService[] = [
         description: "Онлайн-консультант на сайте: отвечает на вопросы, помогает выбрать услугу и принимает заявки.",
         price: "19 000 сом",
         plans: { standard: "4 900", pro: "8 900" },
+        aiModels: true,
         format: "Виджет на сайте",
         includes: [
             "Виджет чата на любом сайте",
@@ -86,6 +90,7 @@ export const AI_SERVICES: AiService[] = [
         description: "Отвечает клиентам в WhatsApp, принимает заказы и записывает на услуги.",
         price: "29 000 сом",
         plans: { standard: "4 900", pro: "8 900" },
+        aiModels: true,
         format: "WhatsApp Business API",
         includes: [
             "Подключение официального WhatsApp Business API",
@@ -118,6 +123,7 @@ export const AI_SERVICES: AiService[] = [
         description: "Отвечает в Direct и помогает не терять клиентов из соцсети.",
         price: "29 000 сом",
         plans: { standard: "4 900", pro: "8 900" },
+        aiModels: true,
         format: "Ответы в Direct",
         includes: [
             "Ответы в Direct",
@@ -214,6 +220,9 @@ function Plans({ s }: { s: AiService }) {
         { name: "Pro", amount: s.plans.pro, dark: true },
     ];
 
+    // WhatsApp, Instagram, сайт: разово + ежемесячно AI-платформа
+    if (s.aiModels) return <AiPricing development={s.price} />;
+
     return (
         <div className="space-y-5 sm:space-y-6">
             {/* Разработка — разово */}
@@ -274,7 +283,9 @@ export function ChatbotServicePage({ id }: { id: string }) {
                 priceNote="Разработка и запуск"
                 facts={[
                     { label: "Формат", value: s.format },
-                    { label: "В месяц", value: `${tr("от")} ${s.plans.standard} ${tr("сом")}`, note: "Тарифы Standard и Pro" },
+                    s.aiModels
+                        ? { label: "AI-платформа", value: "ChatGPT, Gemini, Claude, Grok, Asman AI" }
+                        : { label: "В месяц", value: `${tr("от")} ${s.plans.standard} ${tr("сом")}`, note: "Тарифы Standard и Pro" },
                 ]}
                 primaryCta={{ label: "Обсудить проект", href: "#request" }}
                 secondaryCta={{ label: "Что входит", href: "#includes" }}
@@ -305,7 +316,7 @@ export function ChatbotServicePage({ id }: { id: string }) {
             {/* 02 / ТАРИФЫ */}
             <section id="plans" className="scroll-mt-28 space-y-14 sm:space-y-20">
                 <Reveal>
-                    <SectionHeader num="02" label="Стоимость" title="Разработка" muted="и тариф на месяц" />
+                    <SectionHeader num="02" label="Стоимость" title="Разработка" muted={s.aiModels ? "и AI-платформа на месяц" : "и тариф на месяц"} />
                 </Reveal>
                 <Reveal>
                     <Plans s={s} />

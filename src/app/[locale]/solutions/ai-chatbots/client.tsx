@@ -5,6 +5,7 @@ import { ArrowUpRight, Check, Clock, Repeat, TrendingUp } from "lucide-react";
 import { useTr } from "@/i18n/tr";
 import { ChatWindow, ChatKeyframes, type ChannelId, type Msg } from "./chat-ui";
 import { AI_BASE, AI_SERVICES } from "./chatbot-service";
+import { AiConfigurator } from "./ai-configurator";
 import {
     EASE,
     gridLines,
@@ -568,6 +569,10 @@ export default function AiChatbotsPage() {
                 </SectionHeader>
 
                 <DirectionsCards />
+
+                <Reveal>
+                    <AiConfigurator />
+                </Reveal>
             </section>
 
             {/* 02 / ЧТО ВХОДИТ В РАБОТУ */}
