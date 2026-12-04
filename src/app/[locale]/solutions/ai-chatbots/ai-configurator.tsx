@@ -16,6 +16,7 @@ import { useTr } from "@/i18n/tr";
 import type { ChannelId } from "./chat-ui";
 import { AI_SERVICES } from "./chatbot-service";
 import { ChannelLogo, EASE } from "./ai-shared";
+import { PromoTag } from "@/components/ui/promo-price";
 
 type PlanId = "standard" | "pro";
 
@@ -39,6 +40,8 @@ const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 
 const num = (s: string) => Number(s.replace(/\D/g, "")) || 0;
 const money = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+/** Акция −50% до 31 декабря — только на разработку; ежемесячный тариф без скидки. Когда акция закончится — верните promo = (n) => n */
+const promo = (n: number) => Math.round(n / 2);
 
 function serviceOf(id: ChannelId) {
     const s = AI_SERVICES.find((x) => x.channel === id);
@@ -294,7 +297,14 @@ function ChannelsStep({
                             <span className="min-w-0 flex-1">
                                 <span className="block text-[16px] font-semibold leading-tight">{tr(c.label)}</span>
                                 <span className="mt-0.5 block text-[13px] text-neutral-500">
-                                    {tr("от")} {money(serviceOf(c.id).development)} {tr("сом")}
+                                    <span className="line-through decoration-[1.5px]">
+                                        <span className="sr-only">{tr("Без скидки:")} </span>
+                                        {tr("от")} {money(serviceOf(c.id).development)} {tr("сом")}
+                                    </span>{" "}
+                                    <span className="font-semibold text-neutral-950">
+                                        <span className="sr-only">{tr("Со скидкой:")} </span>
+                                        {tr("от")} {money(promo(serviceOf(c.id).development))} {tr("сом")}
+                                    </span>
                                 </span>
                             </span>
                             <span
@@ -386,8 +396,18 @@ function ResultStep({ q, plan }: { q: ReturnType<typeof quote>; plan: PlanId }) 
             <dl className="mt-4 grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 sm:gap-3">
                 <div className="flex flex-col-reverse rounded-[22px] bg-neutral-50 p-5 ring-1 ring-neutral-200/80 sm:p-6">
                     <dt className="mt-2 text-[14px] text-neutral-500">{tr("Разработка и запуск — разово")}</dt>
-                    <dd className="text-[34px] font-semibold leading-none tracking-[-0.05em] tabular-nums sm:text-[40px]">
-                        {money(q.development)} <span className="text-[17px] font-medium tracking-normal text-neutral-500">{tr("сом")}</span>
+                    <dd>
+                        <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <span className="whitespace-nowrap text-[15px] font-medium tabular-nums text-neutral-400 line-through decoration-[1.5px]">
+                                <span className="sr-only">{tr("Без скидки:")} </span>
+                                {money(q.development)} {tr("сом")}
+                            </span>
+                            <PromoTag link={false} />
+                        </span>
+                        <span className="mt-2 block text-[34px] font-semibold leading-none tracking-[-0.05em] tabular-nums sm:text-[40px]">
+                            <span className="sr-only">{tr("Со скидкой:")} </span>
+                            {money(promo(q.development))} <span className="text-[17px] font-medium tracking-normal text-neutral-500">{tr("сом")}</span>
+                        </span>
                     </dd>
                 </div>
                 <div className="flex flex-col-reverse rounded-[22px] bg-neutral-950 p-5 text-white sm:p-6">
@@ -413,8 +433,13 @@ function ResultStep({ q, plan }: { q: ReturnType<typeof quote>; plan: PlanId }) 
                         </span>
                         <span className="min-w-0 flex-1 text-[15px] font-medium leading-snug">{tr(l.label)}</span>
                         <span className="text-right text-[14px] leading-snug tabular-nums text-neutral-500">
+                            <span className="whitespace-nowrap text-neutral-400 line-through decoration-[1.5px]">
+                                <span className="sr-only">{tr("Без скидки:")} </span>
+                                {money(l.development)}
+                            </span>{" "}
                             <span className="whitespace-nowrap font-semibold text-neutral-950">
-                                {money(l.development)} {tr("сом")}
+                                <span className="sr-only">{tr("Со скидкой:")} </span>
+                                {money(promo(l.development))} {tr("сом")}
                             </span>
                             <br />
                             <span className="whitespace-nowrap">
@@ -427,7 +452,7 @@ function ResultStep({ q, plan }: { q: ReturnType<typeof quote>; plan: PlanId }) 
 
             {q.bundled && (
                 <p className="mt-4 text-[14px] font-medium text-[#058447]">
-                    {tr("Пакет AI All-in-One: экономия")} {money(q.saving)} {tr("сом на разработке")}
+                    {tr("Пакет AI All-in-One: экономия")} {money(promo(q.saving))} {tr("сом на разработке")}
                 </p>
             )}
             <p className="mt-4 text-[13px] leading-relaxed text-neutral-500">{tr("Точную стоимость подтвердим после обсуждения задачи.")}</p>

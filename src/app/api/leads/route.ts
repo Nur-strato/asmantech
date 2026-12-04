@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdminSession } from "@/lib/auth";
+import { notifyTelegram } from "@/lib/telegram-notify";
 
 export interface Lead {
     id: string;
@@ -82,6 +83,7 @@ export async function POST(req: Request) {
         };
 
         leadsStorage.unshift(newLead);
+        await notifyTelegram(newLead); // копия в Telegram — память сервера на Vercel сбрасывается
         return NextResponse.json({ success: true, lead: newLead }, { status: 201 });
     } catch {
         return NextResponse.json(

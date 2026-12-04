@@ -10,20 +10,6 @@ type TrustedBrand = {
 
 const TRUSTED_BRANDS: TrustedBrand[] = [
     {
-        id: "finca",
-        logo: (
-            <div className="flex items-center gap-2 leading-none">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" className="text-content shrink-0">
-                    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
-                    <path d="M12 6v12M8 10l4-4 4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <span className="font-serif font-black text-lg sm:text-xl text-content tracking-tight leading-none inline-flex items-center">
-                    FINCA<span className="font-sans font-light text-xs ml-0.5">Bank</span>
-                </span>
-            </div>
-        ),
-    },
-    {
         id: "auca",
         logo: (
             <div className="flex items-center gap-2 leading-none">
