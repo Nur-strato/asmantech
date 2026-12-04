@@ -24,7 +24,10 @@ import { PromoStack } from "@/components/ui/promo-price";
 type Prices = { pro: string; flagship: string };
 type AddonId = "voice" | "memory" | "image" | "docs";
 /** Цены доп. опций у конкретной платформы, сом в месяц */
-type AddonPrices = Record<AddonId, string>;
+type AddonPrices = Record<AddonId, string> & {
+    /** More limit — расширение лимита, своя цена для PRO и FLAGSHIP; не задано — строки нет */
+    moreLimit?: { pro: string; flagship: string };
+};
 /** цены без субсидии — зачёркнутые рядом с текущими */
 type WasPrices = { was?: Prices };
 
@@ -42,14 +45,17 @@ type AiModel = Prices & {
     addons: AddonPrices;
 };
 
-/** Пока у всех платформ одинаковые цены опций — замените у нужной платформы в AI_MODELS / ASMAN_AI */
-const ADDON_PRICES: AddonPrices = { voice: "4 900", memory: "990", image: "1 990", docs: "2 490" };
+/** Цены доп. опций, сом в месяц */
+const ADDONS_STANDARD: AddonPrices = { voice: "4 900", memory: "1 490", image: "2 990", docs: "2 990", moreLimit: { pro: "2 900", flagship: "4 900" } }; // ChatGPT, Gemini, Grok
+const ADDONS_CLAUDE: AddonPrices = { voice: "7 900", memory: "2 990", image: "4 990", docs: "4 990", moreLimit: { pro: "3 900", flagship: "7 900" } };
+/** Asman AI — прежние цены, пока не заданы свои */
+const ADDONS_ASMAN: AddonPrices = { voice: "4 900", memory: "990", image: "1 990", docs: "2 490" };
 
 const AI_MODELS: AiModel[] = [
-    { id: "chatgpt", name: "ChatGPT", Icon: BsOpenai, tile: "bg-white", iconStyle: { color: "#0a0a0a" }, wordmark: "text-neutral-950", pro: "4 800", flagship: "9 600", addons: { ...ADDON_PRICES } },
-    { id: "gemini", name: "Gemini", Icon: SiGooglegemini, tile: "bg-white", iconStyle: { fill: "url(#gemini-gradient)" }, wordmark: "text-neutral-950", pro: "4 500", flagship: "10 800", addons: { ...ADDON_PRICES } },
-    { id: "claude", name: "Claude", Icon: SiClaude, tile: "bg-[#F0EEE6]", iconStyle: { color: "#D97757" }, wordmark: "text-[#191919]", pro: "7 200", flagship: "14 400", addons: { ...ADDON_PRICES } },
-    { id: "grok", name: "Grok", Icon: RiGrokAiFill, tile: "bg-neutral-950", iconStyle: { color: "#ffffff" }, wordmark: "text-white", pro: "4 300", flagship: "7 600", addons: { ...ADDON_PRICES } },
+    { id: "chatgpt", name: "ChatGPT", Icon: BsOpenai, tile: "bg-white", iconStyle: { color: "#0a0a0a" }, wordmark: "text-neutral-950", pro: "4 800", flagship: "9 600", addons: ADDONS_STANDARD },
+    { id: "gemini", name: "Gemini", Icon: SiGooglegemini, tile: "bg-white", iconStyle: { fill: "url(#gemini-gradient)" }, wordmark: "text-neutral-950", pro: "4 500", flagship: "10 800", addons: ADDONS_STANDARD },
+    { id: "claude", name: "Claude", Icon: SiClaude, tile: "bg-[#F0EEE6]", iconStyle: { color: "#D97757" }, wordmark: "text-[#191919]", pro: "7 200", flagship: "14 400", addons: ADDONS_CLAUDE },
+    { id: "grok", name: "Grok", Icon: RiGrokAiFill, tile: "bg-neutral-950", iconStyle: { color: "#ffffff" }, wordmark: "text-white", pro: "4 300", flagship: "7 600", addons: ADDONS_STANDARD },
 ];
 
 /** Наш собственный ИИ — отдельная карточка под платформами */
@@ -57,7 +63,7 @@ const ASMAN_AI: Prices & WasPrices & { addons: AddonPrices } = {
     pro: "3 900",
     flagship: "6 900",
     was: { pro: "9 900", flagship: "14 900" },
-    addons: { ...ADDON_PRICES },
+    addons: ADDONS_ASMAN,
 };
 
 const TIERS = [
@@ -73,7 +79,7 @@ const ADDONS: { id: AddonId; name: string; text: string; icon: LucideIcon }[] = 
     { id: "docs", name: "Document Processing", text: "Приём и анализ PDF, DOCX, Excel", icon: FileText },
 ];
 
-/** Лимит сообщений — первая строка в раскрытых доп. опциях */
+/** Лимит сообщений — строка под ценами PRO / FLAGSHIP в карточке платформы */
 const MESSAGE_LIMIT = "10 000";
 
 const STEP_LABEL = "text-[13px] font-semibold uppercase tracking-[0.12em]";
@@ -100,6 +106,7 @@ function StepNum({ n }: { n: number }) {
 function TierPrices({ prices, dark = false }: { prices: Prices & WasPrices; dark?: boolean }) {
     const tr = useTr();
     return (
+        <>
         <dl className={`divide-y ${dark ? "divide-white/10" : "divide-neutral-200/80"}`}>
             {TIERS.map((t) => (
                 <div key={t.key} className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
@@ -121,11 +128,18 @@ function TierPrices({ prices, dark = false }: { prices: Prices & WasPrices; dark
                 </div>
             ))}
         </dl>
+        {/* Лимит сообщений — мелко и неприметно, под ценами */}
+        <p className={`mt-2 text-right text-[11px] tabular-nums ${dark ? "text-neutral-500" : "text-neutral-400"}`}>
+            {tr("Лимит")} {MESSAGE_LIMIT} {tr("сообщений")}
+        </p>
+        </>
     );
 }
 
 export function AiPricing({ development }: { development: string }) {
     const tr = useTr();
+    // Доп. опции четырёх платформ раскрываются вместе (у Asman AI — отдельно)
+    const [modelsAddonsOpen, setModelsAddonsOpen] = useState(false);
     return (
         <div>
             {/* Градиент знака Gemini */}
@@ -175,7 +189,7 @@ export function AiPricing({ development }: { development: string }) {
                             <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
                                 <h4 className="sr-only">{m.name}</h4>
                                 <TierPrices prices={m} />
-                                <ModelAddons prices={m.addons} />
+                                <ModelAddons prices={m.addons} open={modelsAddonsOpen} onToggle={() => setModelsAddonsOpen((v) => !v)} />
                             </div>
                         </li>
                     ))}
@@ -211,9 +225,22 @@ export function AiPricing({ development }: { development: string }) {
 }
 
 // Доп. опции в карточке платформы: строка-кнопка, по нажатию — лимит и простой список опций с ценами этой платформы
-function ModelAddons({ prices, dark = false }: { prices: AddonPrices; dark?: boolean }) {
+function ModelAddons({
+    prices,
+    dark = false,
+    open: openProp,
+    onToggle,
+}: {
+    prices: AddonPrices;
+    dark?: boolean;
+    /** если задано — состояние общее (управляется снаружи) */
+    open?: boolean;
+    onToggle?: () => void;
+}) {
     const tr = useTr();
-    const [open, setOpen] = useState(false);
+    const [openSelf, setOpenSelf] = useState(false);
+    const open = openProp ?? openSelf;
+    const toggle = onToggle ?? (() => setOpenSelf((v) => !v));
     const panelId = useId();
     const muted = dark ? "text-neutral-400" : "text-neutral-500";
     const strong = dark ? "text-white" : "text-neutral-950";
@@ -223,7 +250,7 @@ function ModelAddons({ prices, dark = false }: { prices: AddonPrices; dark?: boo
         <div className={`mt-3 border-t pt-1 ${line}`}>
             <button
                 type="button"
-                onClick={() => setOpen((v) => !v)}
+                onClick={toggle}
                 aria-expanded={open}
                 aria-controls={panelId}
                 className={`group flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg py-2 text-left text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 ${
@@ -242,12 +269,7 @@ function ModelAddons({ prices, dark = false }: { prices: AddonPrices; dark?: boo
                 }`}
             >
                 <div className="min-h-0 overflow-hidden" inert={!open}>
-                    <p className={`flex items-baseline justify-between gap-3 pb-2 text-[12.5px] ${muted}`}>
-                        <span>
-                            {tr("Лимит")} — <span className={`font-semibold tabular-nums ${strong}`}>{MESSAGE_LIMIT}</span> {tr("сообщений")}
-                        </span>
-                        <span className="whitespace-nowrap">{tr("сом/мес.")}</span>
-                    </p>
+                    <p className={`pb-1 text-right text-[12px] ${muted}`}>{tr("сом/мес.")}</p>
                     <ul className={`divide-y ${dark ? "divide-white/10" : "divide-neutral-200/70"}`}>
                         {ADDONS.map((a) => (
                             <li key={a.id} className="flex items-start justify-between gap-3 py-2.5">
@@ -258,6 +280,26 @@ function ModelAddons({ prices, dark = false }: { prices: AddonPrices; dark?: boo
                                 <span className={`whitespace-nowrap text-[13.5px] font-semibold leading-tight tabular-nums ${strong}`}>+ {prices[a.id]}</span>
                             </li>
                         ))}
+                        {prices.moreLimit && (
+                            <li className="flex items-start justify-between gap-3 py-2.5">
+                                <span className="min-w-0">
+                                    <span className={`block text-[13.5px] font-semibold leading-tight ${strong}`}>More Limit</span>
+                                    <span className={`mt-0.5 block text-[12px] leading-snug ${muted}`}>{tr("Расширение лимита сообщений")}</span>
+                                </span>
+                                <span className="flex flex-col items-end gap-1">
+                                    {TIERS.map((t) => (
+                                        <span key={t.key} className="flex items-center gap-1.5 whitespace-nowrap">
+                                            <span
+                                                className={`rounded-full px-1.5 py-[2px] font-mono text-[9.5px] font-semibold tracking-[0.06em] ${dark ? t.badgeDark : t.badge}`}
+                                            >
+                                                {t.label}
+                                            </span>
+                                            <span className={`text-[13.5px] font-semibold leading-tight tabular-nums ${strong}`}>+ {prices.moreLimit![t.key]}</span>
+                                        </span>
+                                    ))}
+                                </span>
+                            </li>
+                        )}
                     </ul>
                 </div>
             </div>
