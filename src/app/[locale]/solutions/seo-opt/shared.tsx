@@ -575,11 +575,12 @@ export function Faq({ items }: { items: FaqItem[] }) {
 // ФОРМА ЗАЯВКИ
 // ============================================================
 
-/** TODO: адрес обработчика заявок. Ожидается POST с JSON и ответ 2xx при успехе. */
+/** Обработчик заявок (src/app/api/leads/route.ts) — тот же, что у форм на главной и в «Контактах» */
 export const LEAD_ENDPOINT = "/api/leads";
 
 export type LeadPayload = {
     service: string;
+    serviceTitle: string;
     name: string;
     contact: string;
     site: string;
@@ -587,13 +588,42 @@ export type LeadPayload = {
     page: string;
 };
 
+/** Телефон или Telegram → countryCode + phoneNumber, как их ждёт API и админка (ссылка wa.me = код + номер) */
+function splitContact(contact: string): { countryCode: string; phoneNumber: string } {
+    const digits = contact.replace(/\D/g, "");
+    // Telegram-ник или любой текст — сохраняем как есть
+    if (/[a-zа-яё@]/i.test(contact) || digits.length < 7) return { countryCode: "+996", phoneNumber: contact };
+    if (digits.startsWith("996")) return { countryCode: "+996", phoneNumber: digits.slice(3) };
+    if (digits.startsWith("0")) return { countryCode: "+996", phoneNumber: digits.slice(1) };
+    // Другой международный номер: код страны уже внутри номера
+    if (contact.trim().startsWith("+")) return { countryCode: "+", phoneNumber: digits };
+    return { countryCode: "+996", phoneNumber: digits };
+}
+
 async function submitLead(payload: LeadPayload) {
+    const details = [
+        payload.site && `Сайт: ${payload.site}`,
+        payload.comment,
+        `Контакт: ${payload.contact}`,
+        payload.page && `Страница: ${payload.page}`,
+    ]
+        .filter(Boolean)
+        .join(" · ");
+
     const res = await fetch(LEAD_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+            serviceId: payload.service,
+            serviceName: payload.serviceTitle,
+            clientName: payload.name,
+            ...splitContact(payload.contact),
+            aboutDetails: details,
+            contactPreference: "message",
+        }),
     });
-    if (!res.ok) throw new Error(`Lead request failed: ${res.status}`);
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data?.success) throw new Error(`Lead request failed: ${res.status}`);
 }
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -644,6 +674,7 @@ export function LeadForm({
         try {
             await submitLead({
                 service,
+                serviceTitle,
                 name,
                 contact,
                 site: String(data.get("site") || "").trim(),

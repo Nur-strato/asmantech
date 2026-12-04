@@ -64,8 +64,8 @@ export async function POST(req: Request) {
             );
         }
 
-        const cleanDigits = body.phoneNumber.replace(/\D/g, "");
-        const cleanCountry = body.countryCode.replace(/\D/g, "");
+        const cleanDigits = String(body.phoneNumber).replace(/\D/g, "");
+        const cleanCountry = String(body.countryCode ?? "").replace(/\D/g, "");
 
         const newLead: Lead = {
             id: `lead_${Date.now()}`,
