@@ -10,6 +10,7 @@ import React from "react";
 import { Check } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useTr } from "@/i18n/tr";
+import { PromoStack } from "@/components/ui/promo-price";
 import { ChatKeyframes, ChatWindow, ChannelTile, type ChannelId, type Msg } from "./chat-ui";
 import {
     FOCUS,
@@ -231,7 +232,7 @@ function Plans({ s }: { s: AiService }) {
                     <span className="block font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-400">{tr("Разработка и запуск")}</span>
                     <p className="mt-2 max-w-[44ch] text-[15px] leading-relaxed text-neutral-500 sm:text-base">{tr("Оплачивается один раз.")}</p>
                 </div>
-                <div className="text-[40px] font-semibold leading-none tracking-[-0.05em] text-neutral-950 tabular-nums sm:text-[56px]">{tr(s.price)}</div>
+                <PromoStack price={tr(s.price)} align="end" newClassName="text-[40px] leading-none tracking-[-0.05em] sm:text-[56px]" />
             </div>
 
             {/* Тарифы — ежемесячно */}

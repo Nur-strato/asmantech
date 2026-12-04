@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Database, Inbox, Plus, UserRound } from "lucide-react";
 import { useTr } from "@/i18n/tr";
+import { PromoStack } from "@/components/ui/promo-price";
 import { FaqJsonLd } from "@/components/seo/json-ld";
 import type { ChannelId } from "../chat-ui";
 import { AI_BASE } from "../chatbot-service";
@@ -144,8 +145,8 @@ function Hero() {
                     <dl className="mt-9 flex flex-wrap gap-x-10 gap-y-4 border-t border-neutral-200 pt-6">
                         <div>
                             <dt className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-400">{tr("Разработка и подключение")}</dt>
-                            <dd className="mt-1 text-[20px] font-semibold tracking-tight text-neutral-950 sm:text-[22px]">
-                                {DEVELOPMENT_PRICE} {tr("сом")}
+                            <dd className="mt-1">
+                                <PromoStack price={`${DEVELOPMENT_PRICE} ${tr("сом")}`} newClassName="text-[20px] tracking-tight sm:text-[22px]" />
                             </dd>
                         </div>
                         <div>
@@ -394,9 +395,7 @@ function Includes() {
                         <span className="mt-4 inline-flex rounded-full bg-neutral-100 px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
                             {tr("Разовая работа")}
                         </span>
-                        <div className="mt-6 text-[28px] font-semibold tracking-[-0.03em] text-neutral-950 sm:text-[32px]">
-                            {DEVELOPMENT_PRICE} <span className="text-neutral-400">{tr("сом")}</span>
-                        </div>
+                        <PromoStack price={`${DEVELOPMENT_PRICE} ${tr("сом")}`} className="mt-6" newClassName="text-[28px] tracking-[-0.03em] sm:text-[32px]" />
                     </div>
 
                     <ul className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:col-span-8 lg:pt-2">
@@ -439,8 +438,7 @@ function Pricing() {
                             {tr("Настройка ассистента, единая база знаний и подключение трёх каналов.")}
                         </p>
                         <div className="relative mt-auto pt-10">
-                            <span className="text-[44px] font-semibold leading-none tracking-[-0.045em] tabular-nums sm:text-[52px]">{DEVELOPMENT_PRICE}</span>
-                            <span className="ml-2 text-[18px] font-medium text-neutral-400">{tr("сом")}</span>
+                            <PromoStack price={`${DEVELOPMENT_PRICE} ${tr("сом")}`} dark newClassName="text-[44px] leading-none tracking-[-0.045em] sm:text-[52px]" />
                         </div>
                     </article>
                 </Reveal>

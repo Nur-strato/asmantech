@@ -3,6 +3,7 @@
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight, Check, Clock, Repeat, TrendingUp } from "lucide-react";
 import { useTr } from "@/i18n/tr";
+import { PromoNewPrice, PromoOldPrice, PromoTag } from "@/components/ui/promo-price";
 import { ChatWindow, ChatKeyframes, type ChannelId, type Msg } from "./chat-ui";
 import { AI_BASE, AI_SERVICES } from "./chatbot-service";
 import { AiConfigurator } from "./ai-configurator";
@@ -179,8 +180,15 @@ function Price({ d, dark = false }: { d: ChatbotDirection; dark?: boolean }) {
     return (
         <dl>
             <dt className={`font-mono text-[10px] font-semibold uppercase tracking-widest ${dark ? "text-neutral-500" : "text-neutral-400"}`}>{tr("Цена")}</dt>
-            <dd className={`mt-1 text-[17px] font-semibold tracking-tight sm:text-[19px] ${dark ? "text-white" : "text-neutral-950"}`}>
-                <span className="whitespace-nowrap">{tr(price.development)}</span>{" "}
+            {/* Разработка: старая цена зачёркнута → «−50% до 31 декабря» → новая цена; тариф в месяц — без скидки */}
+            <dd className="mt-1">
+                <PromoOldPrice price={tr(price.development)} />
+            </dd>
+            <dd className="mt-2">
+                <PromoTag link={false} />
+            </dd>
+            <dd className={`mt-1.5 text-[17px] font-semibold tracking-tight sm:text-[19px] ${dark ? "text-white" : "text-neutral-950"}`}>
+                <PromoNewPrice price={tr(price.development)} className="text-[22px] tracking-[-0.03em] sm:text-[24px]" />{" "}
                 <span className={`whitespace-nowrap ${dark ? "text-neutral-400" : "text-neutral-500"}`}>
                     + {tr("от")} {price.standard} {tr("сом/мес.")}
                 </span>

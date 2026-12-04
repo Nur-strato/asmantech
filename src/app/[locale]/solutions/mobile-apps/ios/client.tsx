@@ -25,6 +25,7 @@ import {
     type LucideIcon,
 } from "lucide-react";
 import { useTr } from "@/i18n/tr";
+import { PromoStack } from "@/components/ui/promo-price";
 import { LeadForm } from "../../seo-opt/shared";
 import {
     EASE,
@@ -763,11 +764,13 @@ function Pricing() {
 
                         <div className={`relative mt-8 border-t pt-6 ${t.dark ? "border-white/10" : "border-neutral-200"}`}>
                             <div className={`font-mono text-[10px] font-semibold uppercase tracking-widest ${t.dark ? "text-neutral-500" : "text-neutral-400"}`}>{tr("Стоимость")}</div>
-                            <div className="mt-2 whitespace-nowrap">
-                                {t.from && <span className="mr-1.5 text-[17px] font-medium text-neutral-400">{tr("от")}</span>}
-                                <span className="text-[40px] font-semibold leading-none tracking-[-0.045em] tabular-nums sm:text-[46px]">{t.price}</span>
-                                <span className="ml-1.5 text-[17px] font-medium text-neutral-400">{tr("сом")}</span>
-                            </div>
+                            {/* Акция −50% до 31 декабря: старая цена зачёркнута, ниже новая */}
+                            <PromoStack
+                                price={`${t.from ? `${tr("от")} ` : ""}${t.price} ${tr("сом")}`}
+                                dark={t.dark}
+                                className="mt-2"
+                                newClassName="text-[36px] leading-none tracking-[-0.045em] sm:text-[42px]"
+                            />
                             <div className={`mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-semibold ${t.dark ? "bg-white/10 text-neutral-200" : "bg-neutral-100 text-neutral-700"}`}>
                                 <Clock size={13} aria-hidden="true" />
                                 {tr("Срок")}: {tr(t.term)}

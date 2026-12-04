@@ -9,6 +9,7 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import { ArrowUpRight, ArrowRight, Check, Plus, X, Loader2, Clock } from "lucide-react";
 import { useTr } from "@/i18n/tr";
+import { PromoStack } from "@/components/ui/promo-price";
 import { FaqJsonLd } from "@/components/seo/json-ld";
 
 // ============================================================
@@ -223,9 +224,8 @@ export function ServiceHero({
                 <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[22px] bg-neutral-200/80 ring-1 ring-neutral-200/80 sm:grid-cols-[1.3fr_1fr_1fr]">
                     <div className="col-span-2 bg-white p-5 sm:col-span-1 sm:p-6">
                         <span className="block font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-400">{tr("Стоимость")}</span>
-                        <div className="mt-1.5 text-[28px] font-semibold leading-none tracking-[-0.04em] text-neutral-950 tabular-nums sm:text-[32px]">
-                            {tr(price)}
-                        </div>
+                        {/* Акция −50% до 31 декабря: старая цена зачёркнута, ниже новая */}
+                        <PromoStack price={tr(price)} className="mt-1.5" newClassName="text-[28px] leading-none tracking-[-0.04em] sm:text-[32px]" />
                         {priceNote && <p className="mt-2 text-[13px] leading-snug text-neutral-500">{tr(priceNote)}</p>}
                     </div>
                     {facts.map((f) => (

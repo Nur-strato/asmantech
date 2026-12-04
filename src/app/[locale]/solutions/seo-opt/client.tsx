@@ -16,6 +16,7 @@ import {
     FileText,
 } from "lucide-react";
 import { useTr } from "@/i18n/tr";
+import { PromoOldPrice, PromoPrice } from "@/components/ui/promo-price";
 
 // ============================================================
 // ДЕКОРАТИВНЫЕ ФОНЫ (как на странице web-dev)
@@ -546,16 +547,17 @@ function DirectionCard({ d }: { d: SeoDirection }) {
 
                 <div className="mt-auto pt-6">
                     <div className="flex items-center justify-between gap-4 border-t border-neutral-200/80 pt-5">
-                        <dl className="flex flex-wrap gap-x-8 gap-y-3">
-                            {[
-                                { label: "Стоимость", value: d.price },
-                                { label: "Срок", value: d.term },
-                            ].map((f) => (
-                                <div key={f.label}>
-                                    <dt className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-400">{tr(f.label)}</dt>
-                                    <dd className="mt-1 whitespace-nowrap text-[17px] font-semibold tracking-tight text-neutral-950 sm:text-[19px]">{tr(f.value)}</dd>
-                                </div>
-                            ))}
+                        <dl className="flex flex-wrap items-start gap-x-8 gap-y-3">
+                            <div>
+                                <dt className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-400">{tr("Стоимость")}</dt>
+                                <dd className="mt-1">
+                                    <PromoOldPrice price={tr(d.price)} />
+                                </dd>
+                            </div>
+                            <div>
+                                <dt className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-400">{tr("Срок")}</dt>
+                                <dd className="mt-1 whitespace-nowrap text-[17px] font-semibold tracking-tight text-neutral-950 sm:text-[19px]">{tr(d.term)}</dd>
+                            </div>
                         </dl>
                         <span className="flex items-center gap-3">
                             <span className="hidden text-[14px] font-semibold text-neutral-500 transition-colors duration-300 group-hover:text-neutral-950 sm:inline">
@@ -568,6 +570,8 @@ function DirectionCard({ d }: { d: SeoDirection }) {
                             </span>
                         </span>
                     </div>
+                    {/* Акция −50% до 31 декабря: новая цена — отдельно, ниже срока */}
+                    <PromoPrice price={tr(d.price)} link={false} className="mt-4" />
                 </div>
             </div>
         </Link>

@@ -11,6 +11,7 @@ import React from "react";
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight, BadgeCheck, Check, Download, Rotate3d, Sparkles } from "lucide-react";
 import { useTr } from "@/i18n/tr";
+import { PromoOldPrice, PromoPrice } from "@/components/ui/promo-price";
 import { EASE, DOT_PATTERN, gridLines, useInView, Reveal, SectionHeader } from "../seo-opt/shared";
 import { ModelGallery } from "./model-gallery";
 import { DragCube, FormatsVisual, ModelToRenderVisual, type VisualProps } from "./three-visuals";
@@ -56,16 +57,17 @@ function ServiceCard({ d }: { d: ThreeService }) {
 
                 <div className="mt-auto pt-6">
                     <div className="flex items-center justify-between gap-4 border-t border-neutral-200/80 pt-5">
-                        <dl className="flex flex-wrap gap-x-8 gap-y-3">
-                            {[
-                                { label: "Стоимость", value: d.price },
-                                { label: "Срок", value: d.term },
-                            ].map((f) => (
-                                <div key={f.label}>
-                                    <dt className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-400">{tr(f.label)}</dt>
-                                    <dd className="mt-1 whitespace-nowrap text-[17px] font-semibold tracking-tight text-neutral-950 sm:text-[19px]">{tr(f.value)}</dd>
-                                </div>
-                            ))}
+                        <dl className="flex flex-wrap items-start gap-x-8 gap-y-3">
+                            <div>
+                                <dt className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-400">{tr("Стоимость")}</dt>
+                                <dd className="mt-1">
+                                    <PromoOldPrice price={tr(d.price)} />
+                                </dd>
+                            </div>
+                            <div>
+                                <dt className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-400">{tr("Срок")}</dt>
+                                <dd className="mt-1 whitespace-nowrap text-[17px] font-semibold tracking-tight text-neutral-950 sm:text-[19px]">{tr(d.term)}</dd>
+                            </div>
                         </dl>
                         <span
                             className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-neutral-200 text-neutral-500 transition-all duration-500 ${EASE} group-hover:rotate-45 group-hover:border-neutral-950 group-hover:bg-neutral-950 group-hover:text-white`}
@@ -73,6 +75,8 @@ function ServiceCard({ d }: { d: ThreeService }) {
                             <ArrowUpRight size={18} aria-hidden="true" />
                         </span>
                     </div>
+                    {/* Акция −50% до 31 декабря: новая цена — отдельно, ниже срока */}
+                    <PromoPrice price={tr(d.price)} link={false} className="mt-4" />
                 </div>
             </Link>
         </article>

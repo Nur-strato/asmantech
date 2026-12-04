@@ -17,6 +17,7 @@ import {
     Smile,
 } from "lucide-react";
 import { useTr } from "@/i18n/tr";
+import { PromoTag } from "@/components/ui/promo-price";
 
 type SiteType = "basic" | "heavy" | "custom";
 type BillingPeriod = 1 | 6;
@@ -26,6 +27,8 @@ interface PlanInfo {
     name: string;
     emoji: string;
     price: number;
+    /** цена по акции −50% до 31 декабря (округлено вниз) */
+    promoPrice: number;
     tag: string;
     subtitle: string;
     specs: string[];
@@ -37,6 +40,7 @@ const PLANS: Record<SiteType, PlanInfo> = {
         name: "Базовый",
         emoji: "🚀",
         price: 499,
+        promoPrice: 249,
         tag: "Для сайтов услуг и визиток",
         subtitle: "Корпоративные сайты, салоны красоты, юристы, клиники и портфолио.",
         specs: ["Быстрый SSD диск", "SSL замочек включен", "Ежедневный бэкап", "Аптайм 99.98%"],
@@ -46,6 +50,7 @@ const PLANS: Record<SiteType, PlanInfo> = {
         name: "Магазин & Каталог",
         emoji: "⚡️",
         price: 599,
+        promoPrice: 299,
         tag: "Для торговли и сотен товаров",
         subtitle: "Интернет-магазины, доставки, много фото и активный поток заказов.",
         specs: ["Удвоенная память RAM", "Ускорение картинок", "Защита от сбоев в скидки", "Приоритетный процессор"],
@@ -55,6 +60,7 @@ const PLANS: Record<SiteType, PlanInfo> = {
         name: "Сервисы & Бэкенд",
         emoji: "🦾",
         price: 899,
+        promoPrice: 449,
         tag: "Для сложных систем",
         subtitle: "Проекты на Python (FastAPI, Django), Node.js, базы данных и кабинеты.",
         specs: ["Изолированный Docker", "PostgreSQL / Redis базы", "Постоянный фоновый надзор", "Поддержка любых API"],
@@ -70,9 +76,12 @@ export default function HostingServerPage() {
     const [isPinging, setIsPinging] = useState<boolean>(false);
 
     const currentPlan = PLANS[siteType];
-    const hostingTotal = currentPlan.price * period;
+    // Акция −50% до 31 декабря: считаем по promoPrice, полную цену показываем зачёркнутой
+    const hostingTotal = currentPlan.promoPrice * period;
+    const hostingTotalFull = currentPlan.price * period;
     const migrationPrice = needsMigration ? (period === 6 ? 0 : 500) : 0;
     const grandTotal = hostingTotal + migrationPrice;
+    const grandTotalFull = hostingTotalFull + migrationPrice;
 
     // Интерактивная «живая» проверка отклика
     const triggerPingTest = () => {
@@ -178,9 +187,16 @@ export default function HostingServerPage() {
                                                     </p>
                                                 </div>
 
-                                                <div className="pt-4 font-mono font-bold text-lg border-t border-neutral-100/10 mt-3">
-                                                    {tr(plan.price)} {tr("сом")}
-                                                    <span className="text-xs font-normal opacity-70 ml-1">{tr("/мес")}</span>
+                                                <div className="pt-4 font-mono border-t border-neutral-100/10 mt-3">
+                                                    <span className="block text-xs font-medium line-through decoration-[1.5px] opacity-50">
+                                                        <span className="sr-only">{tr("Без скидки:")} </span>
+                                                        {tr(plan.price)} {tr("сом")}
+                                                    </span>
+                                                    <span className="block font-bold text-lg">
+                                                        <span className="sr-only">{tr("Со скидкой:")} </span>
+                                                        {tr(plan.promoPrice)} {tr("сом")}
+                                                        <span className="text-xs font-normal opacity-70 ml-1">{tr("/мес")}</span>
+                                                    </span>
                                                 </div>
                                             </button>
                                         );
@@ -315,6 +331,10 @@ export default function HostingServerPage() {
                                         {tr("Тариф «")}{tr(currentPlan.name)}» ({period} {tr("мес")}):
                                     </span>
                                     <span className="font-mono font-bold text-white">
+                                        <span className="mr-2 font-medium text-content-subtle line-through decoration-[1.5px]">
+                                            <span className="sr-only">{tr("Без скидки:")} </span>
+                                            {tr(hostingTotalFull)}
+                                        </span>
                                         {tr(hostingTotal)} {tr("сом")}
                                     </span>
                                 </div>
@@ -375,6 +395,14 @@ export default function HostingServerPage() {
                                 <span className="font-mono text-xs uppercase tracking-wider text-content-subtle">
                                     {tr("Итого к оплате:")}
                                 </span>
+                                {/* Акция −50% до 31 декабря: полная сумма зачёркнута */}
+                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                                    <span className="font-mono text-base text-content-subtle line-through decoration-[1.5px]">
+                                        <span className="sr-only">{tr("Без скидки:")} </span>
+                                        {tr(grandTotalFull)} {tr("сом")}
+                                    </span>
+                                    <PromoTag dark />
+                                </div>
                                 <div className="flex items-baseline gap-2">
                                     <span className="font-sans font-black text-5xl sm:text-6xl text-white tracking-tight">
                                         {tr(grandTotal)}
@@ -422,7 +450,10 @@ export default function HostingServerPage() {
                                 {tr("Статья №1")}
                             </span>
                             <h4 className="font-sans font-bold text-2xl text-content">
-                                {tr("Наш хостинг (499 / 599 / 899 сом)")}
+                                {tr("Наш хостинг")}{" "}
+                                <span className="whitespace-nowrap">
+                                    (<s className="font-medium text-content-subtle decoration-[1.5px]">499 / 599 / 899</s> 249 / 299 / 449 {tr("сом")})
+                                </span>
                             </h4>
                             <p className="font-sans text-content-secondary text-sm leading-relaxed">
                                 {tr("Ежемесячная оплата серверов, быстрой загрузки сайта, ночных бэкапов и бесплатного SSL-шифрования.")}

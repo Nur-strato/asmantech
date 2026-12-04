@@ -2980,6 +2980,10 @@
     "Голосовое общение с ботом": "Voice conversations with the bot",
     "Хранение истории диалогов до 14 дней вместо 3": "Chat history kept for up to 14 days instead of 3",
     "Анализ фотографий и изображений": "Analysis of photos and images",
-    "Приём и анализ PDF, DOCX, Excel": "Receives and analyzes PDF, DOCX, Excel"
+    "Приём и анализ PDF, DOCX, Excel": "Receives and analyzes PDF, DOCX, Excel",
+    "до 31 декабря": "until December 31",
+    "Со скидкой:": "With discount:",
+    "Без скидки:": "Without discount:",
+    "Наш хостинг": "Our hosting"
   }
 }

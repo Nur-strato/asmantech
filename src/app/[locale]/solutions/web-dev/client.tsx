@@ -21,6 +21,7 @@ import {
     Folder,
 } from "lucide-react";
 import { useTr } from "@/i18n/tr";
+import { PromoOldPrice, PromoPrice } from "@/components/ui/promo-price";
 
 // ============================================================
 // ДЕКОРАТИВНЫЕ ФОНЫ
@@ -982,13 +983,14 @@ function DirectionsCards() {
                                 </div>
 
                                 <div className="mt-auto pt-6">
-                                    <div className="flex items-end justify-between gap-4 border-t border-neutral-200/80 pt-5">
+                                    {/* Цена (зачёркнута) и срок — в одной строке, выровнены по верху */}
+                                    <div className="flex items-start justify-between gap-4 border-t border-neutral-200/80 pt-5">
                                         <div>
                                             <span className="block font-mono text-[10px] uppercase tracking-widest text-neutral-400 font-semibold">
                                                 {tr("Цена")}
                                             </span>
-                                            <div className="mt-1 text-[22px] sm:text-2xl font-semibold tracking-tight tabular-nums text-neutral-950">
-                                                {tr(d.price)}
+                                            <div className="mt-1">
+                                                <PromoOldPrice price={tr(d.price)} />
                                             </div>
                                         </div>
                                         <div className="text-right">
@@ -1002,6 +1004,9 @@ function DirectionsCards() {
                                             </div>
                                         </div>
                                     </div>
+
+                                    {/* Ниже, отдельно от срока: «−50% до 31 декабря» (→ /offers) и новая цена */}
+                                    <PromoPrice price={tr(d.price)} className="mt-4" />
                                 </div>
                             </div>
                         </article>

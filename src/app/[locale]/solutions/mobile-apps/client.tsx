@@ -26,6 +26,8 @@ import {
     type LucideIcon,
 } from "lucide-react";
 import { useTr } from "@/i18n/tr";
+import { useLocale } from "next-intl";
+import { PromoOldPrice, PromoPrice, PromoTag, halfPrice } from "@/components/ui/promo-price";
 import { LeadForm } from "../seo-opt/shared";
 import {
     EASE,
@@ -420,16 +422,17 @@ function ServiceCard({ s }: { s: MobileService }) {
 
                 <div className="mt-auto pt-6">
                     <div className="flex items-center justify-between gap-4 border-t border-neutral-200/80 pt-5">
-                        <dl className="flex flex-wrap gap-x-8 gap-y-3">
-                            {[
-                                { label: "Стоимость", value: `${tr("от")} ${s.prices[0]} ${tr("сом")}` },
-                                { label: "Срок", value: `${tr("от")} ${tr(s.term)}` },
-                            ].map((f) => (
-                                <div key={f.label}>
-                                    <dt className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-400">{tr(f.label)}</dt>
-                                    <dd className="mt-1 whitespace-nowrap text-[17px] font-semibold tracking-tight text-neutral-950 sm:text-[19px]">{f.value}</dd>
-                                </div>
-                            ))}
+                        <dl className="flex flex-wrap items-start gap-x-8 gap-y-3">
+                            <div>
+                                <dt className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-400">{tr("Стоимость")}</dt>
+                                <dd className="mt-1">
+                                    <PromoOldPrice price={`${tr("от")} ${s.prices[0]} ${tr("сом")}`} />
+                                </dd>
+                            </div>
+                            <div>
+                                <dt className="font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-400">{tr("Срок")}</dt>
+                                <dd className="mt-1 whitespace-nowrap text-[17px] font-semibold tracking-tight text-neutral-950 sm:text-[19px]">{`${tr("от")} ${tr(s.term)}`}</dd>
+                            </div>
                         </dl>
                         <span className="flex items-center gap-3">
                             <span className="hidden text-[14px] font-semibold text-neutral-500 transition-colors duration-300 group-hover:text-neutral-950 sm:inline lg:hidden">
@@ -442,6 +445,8 @@ function ServiceCard({ s }: { s: MobileService }) {
                             </span>
                         </span>
                     </div>
+                    {/* Акция −50% до 31 декабря: новая цена — отдельно, ниже срока */}
+                    <PromoPrice price={`${tr("от")} ${s.prices[0]} ${tr("сом")}`} link={false} className="mt-4" />
                 </div>
             </div>
         </Link>
@@ -695,16 +700,29 @@ const TERMS = ["4 недели", "6 недель", "от 8 недель"] as con
 
 function PriceTable() {
     const tr = useTr();
-    const price = (p: string, i: number, dark = false) => (
-        <span className="whitespace-nowrap">
-            {i === 2 && <span className={`mr-1 text-[14px] font-medium ${dark ? "text-neutral-400" : "text-neutral-400"}`}>{tr("от")}</span>}
-            <span className="text-[22px] font-semibold tabular-nums tracking-[-0.03em] lg:text-[26px]">{p}</span>
-            <span className="ml-1 text-[14px] font-medium text-neutral-400">{tr("сом")}</span>
+    const locale = useLocale();
+    // Сверху старая цена зачёркнута, ниже — цена по акции −50% (до 31 декабря)
+    const price = (p: string, i: number, dark = false, align: "start" | "end" = "start") => (
+        <span className={`inline-flex flex-col ${align === "end" ? "items-end" : "items-start"}`}>
+            <span className={`whitespace-nowrap text-[13px] font-medium tabular-nums line-through decoration-[1.5px] ${dark ? "text-neutral-500" : "text-neutral-400"}`}>
+                <span className="sr-only">{tr("Без скидки:")} </span>
+                {i === 2 && `${tr("от")} `}
+                {p} {tr("сом")}
+            </span>
+            <span className="mt-0.5 whitespace-nowrap">
+                <span className="sr-only">{tr("Со скидкой:")} </span>
+                {i === 2 && <span className="mr-1 text-[14px] font-medium text-neutral-400">{tr("от")}</span>}
+                <span className="text-[22px] font-semibold tabular-nums tracking-[-0.03em] lg:text-[26px]">{halfPrice(p, locale)}</span>
+                <span className="ml-1 text-[14px] font-medium text-neutral-400">{tr("сом")}</span>
+            </span>
         </span>
     );
 
     return (
         <>
+            {/* Акция: цены в таблице уже со скидкой −50% */}
+            <PromoTag className="mb-4" />
+
             {/* Десктоп: таблица */}
             <div className="hidden overflow-hidden rounded-[28px] border border-neutral-200/80 bg-white lg:block">
                 <table className="w-full border-collapse text-left">
@@ -779,11 +797,11 @@ function PriceTable() {
                         </div>
                         <dl className="mt-4 divide-y divide-neutral-100 border-t border-neutral-100">
                             {TIER_NAMES.map((n, i) => (
-                                <div key={n} className="flex items-baseline justify-between gap-3 py-3">
+                                <div key={n} className="flex items-center justify-between gap-3 py-3">
                                     <dt className="text-[14px] font-semibold text-neutral-950">
                                         {n} <span className="block text-[12px] font-medium text-neutral-400">{tr(TERMS[i])}</span>
                                     </dt>
-                                    <dd className="text-neutral-950">{price(s.prices[i], i)}</dd>
+                                    <dd className="text-neutral-950">{price(s.prices[i], i, false, "end")}</dd>
                                 </div>
                             ))}
                         </dl>

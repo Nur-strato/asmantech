@@ -20,6 +20,7 @@ import { SiClaude, SiGooglegemini } from "react-icons/si";
 import type { IconType } from "react-icons";
 import { AudioLines, FileText, History, Plus, ScanEye, type LucideIcon } from "lucide-react";
 import { useTr } from "@/i18n/tr";
+import { PromoStack } from "@/components/ui/promo-price";
 
 type Prices = { pro: string; flagship: string };
 /** цены без субсидии — зачёркнутые рядом с текущими */
@@ -134,7 +135,7 @@ export function AiPricing({ development }: { development: string }) {
                     <h3 className="mt-4 text-[22px] font-semibold tracking-[-0.03em] text-neutral-950 sm:text-[26px]">{tr("Разработка и запуск")}</h3>
                     <p className="mt-1.5 text-[15px] leading-relaxed text-neutral-500 sm:text-base">{tr("Оплачивается один раз.")}</p>
                 </div>
-                <div className="text-[44px] font-semibold leading-none tracking-[-0.05em] text-neutral-950 tabular-nums sm:text-[64px]">{tr(development)}</div>
+                <PromoStack price={tr(development)} align="end" newClassName="text-[44px] leading-none tracking-[-0.05em] sm:text-[64px]" />
             </div>
 
             <PlusJoin />
