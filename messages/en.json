@@ -2984,6 +2984,9 @@
     "до 31 декабря": "until December 31",
     "Со скидкой:": "With discount:",
     "Без скидки:": "Without discount:",
-    "Наш хостинг": "Our hosting"
+    "Наш хостинг": "Our hosting",
+    "Лимит сообщений и опции, которые подключаются по желанию.": "Message limit and add-ons you can connect on request.",
+    "Лимит": "Limit",
+    "сообщений": "messages"
   }
 }

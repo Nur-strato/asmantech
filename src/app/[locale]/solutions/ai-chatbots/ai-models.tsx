@@ -6,23 +6,25 @@
    +
    2) AI-платформа — каждый месяц: ChatGPT, Gemini, Claude, Grok (уровни PRO и FLAGSHIP)
       и снизу — наш Asman AI с плашкой «Субсидируется».
-   + 
-   3) Дополнительные опции по желанию (ADDONS): Voice AI, Long Memory, Image Recognition, Document Processing.
+      В каждой карточке — свои «Дополнительные опции» (раскрываются): лимит сообщений и ADDONS со своими ценами (addons).
 
    ЦЕНЫ (сом в месяц): pro / flagship. У Asman AI ещё was — цена без субсидии (показывается зачёркнутой).
    ============================================================ */
 
-import React from "react";
+import React, { useId, useState } from "react";
 import Image from "next/image";
 import { BsOpenai } from "react-icons/bs";
 import { RiGrokAiFill } from "react-icons/ri";
 import { SiClaude, SiGooglegemini } from "react-icons/si";
 import type { IconType } from "react-icons";
-import { AudioLines, FileText, History, Plus, ScanEye, type LucideIcon } from "lucide-react";
+import { AudioLines, ChevronDown, FileText, History, MessagesSquare, Plus, ScanEye, type LucideIcon } from "lucide-react";
 import { useTr } from "@/i18n/tr";
 import { PromoStack } from "@/components/ui/promo-price";
 
 type Prices = { pro: string; flagship: string };
+type AddonId = "voice" | "memory" | "image" | "docs";
+/** Цены доп. опций у конкретной платформы, сом в месяц */
+type AddonPrices = Record<AddonId, string>;
 /** цены без субсидии — зачёркнутые рядом с текущими */
 type WasPrices = { was?: Prices };
 
@@ -36,31 +38,43 @@ type AiModel = Prices & {
     iconStyle: React.CSSProperties;
     /** цвет названия на плитке */
     wordmark: string;
+    /** свои цены доп. опций */
+    addons: AddonPrices;
 };
 
+/** Пока у всех платформ одинаковые цены опций — замените у нужной платформы в AI_MODELS / ASMAN_AI */
+const ADDON_PRICES: AddonPrices = { voice: "4 900", memory: "990", image: "1 990", docs: "2 490" };
+
 const AI_MODELS: AiModel[] = [
-    { id: "chatgpt", name: "ChatGPT", Icon: BsOpenai, tile: "bg-white", iconStyle: { color: "#0a0a0a" }, wordmark: "text-neutral-950", pro: "4 800", flagship: "9 600" },
-    { id: "gemini", name: "Gemini", Icon: SiGooglegemini, tile: "bg-white", iconStyle: { fill: "url(#gemini-gradient)" }, wordmark: "text-neutral-950", pro: "4 500", flagship: "10 800" },
-    { id: "claude", name: "Claude", Icon: SiClaude, tile: "bg-[#F0EEE6]", iconStyle: { color: "#D97757" }, wordmark: "text-[#191919]", pro: "7 200", flagship: "14 400" },
-    { id: "grok", name: "Grok", Icon: RiGrokAiFill, tile: "bg-neutral-950", iconStyle: { color: "#ffffff" }, wordmark: "text-white", pro: "4 300", flagship: "7 600" },
+    { id: "chatgpt", name: "ChatGPT", Icon: BsOpenai, tile: "bg-white", iconStyle: { color: "#0a0a0a" }, wordmark: "text-neutral-950", pro: "4 800", flagship: "9 600", addons: { ...ADDON_PRICES } },
+    { id: "gemini", name: "Gemini", Icon: SiGooglegemini, tile: "bg-white", iconStyle: { fill: "url(#gemini-gradient)" }, wordmark: "text-neutral-950", pro: "4 500", flagship: "10 800", addons: { ...ADDON_PRICES } },
+    { id: "claude", name: "Claude", Icon: SiClaude, tile: "bg-[#F0EEE6]", iconStyle: { color: "#D97757" }, wordmark: "text-[#191919]", pro: "7 200", flagship: "14 400", addons: { ...ADDON_PRICES } },
+    { id: "grok", name: "Grok", Icon: RiGrokAiFill, tile: "bg-neutral-950", iconStyle: { color: "#ffffff" }, wordmark: "text-white", pro: "4 300", flagship: "7 600", addons: { ...ADDON_PRICES } },
 ];
 
 /** Наш собственный ИИ — отдельная карточка под платформами */
-const ASMAN_AI: Prices & WasPrices = { pro: "3 900", flagship: "6 900", was: { pro: "9 900", flagship: "14 900" } };
+const ASMAN_AI: Prices & WasPrices & { addons: AddonPrices } = {
+    pro: "3 900",
+    flagship: "6 900",
+    was: { pro: "9 900", flagship: "14 900" },
+    addons: { ...ADDON_PRICES },
+};
 
 const TIERS = [
     { key: "pro", label: "PRO", badge: "bg-neutral-100 text-neutral-600", badgeDark: "bg-white/10 text-neutral-300" },
     { key: "flagship", label: "FLAGSHIP", badge: "bg-[#F3E8FF] text-[#7E22CE]", badgeDark: "bg-[#A855F7]/20 text-[#D8B4FE]" },
 ] as const;
 
-/** Дополнительные опции — подключаются по желанию к любой платформе */
-/** price — сом в месяц */
-const ADDONS: { name: string; text: string; icon: LucideIcon; price: string }[] = [
-    { name: "Voice AI", text: "Голосовое общение с ботом", icon: AudioLines, price: "4 900" },
-    { name: "Long Memory", text: "Хранение истории диалогов до 14 дней вместо 3", icon: History, price: "990" },
-    { name: "Image Recognition", text: "Анализ фотографий и изображений", icon: ScanEye, price: "1 990" },
-    { name: "Document Processing", text: "Приём и анализ PDF, DOCX, Excel", icon: FileText, price: "2 490" },
+/** Дополнительные опции — у каждой платформы раскрываются в её карточке; цены — в addons платформы */
+const ADDONS: { id: AddonId; name: string; text: string; icon: LucideIcon }[] = [
+    { id: "voice", name: "Voice AI", text: "Голосовое общение с ботом", icon: AudioLines },
+    { id: "memory", name: "Long Memory", text: "Хранение истории диалогов до 14 дней вместо 3", icon: History },
+    { id: "image", name: "Image Recognition", text: "Анализ фотографий и изображений", icon: ScanEye },
+    { id: "docs", name: "Document Processing", text: "Приём и анализ PDF, DOCX, Excel", icon: FileText },
 ];
+
+/** Лимит сообщений — первая строка в раскрытых доп. опциях */
+const MESSAGE_LIMIT = "10 000";
 
 const STEP_LABEL = "text-[13px] font-semibold uppercase tracking-[0.12em]";
 
@@ -161,6 +175,7 @@ export function AiPricing({ development }: { development: string }) {
                             <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
                                 <h4 className="sr-only">{m.name}</h4>
                                 <TierPrices prices={m} />
+                                <ModelAddons prices={m.addons} />
                             </div>
                         </li>
                     ))}
@@ -185,38 +200,66 @@ export function AiPricing({ development }: { development: string }) {
                                 </span>
                             </div>
                             <TierPrices prices={ASMAN_AI} dark />
+                            <ModelAddons prices={ASMAN_AI.addons} dark />
                         </div>
                     </div>
                 </div>
+
             </div>
+        </div>
+    );
+}
 
-            <PlusJoin />
+// Доп. опции в карточке платформы: строка-кнопка, по нажатию — лимит и простой список опций с ценами этой платформы
+function ModelAddons({ prices, dark = false }: { prices: AddonPrices; dark?: boolean }) {
+    const tr = useTr();
+    const [open, setOpen] = useState(false);
+    const panelId = useId();
+    const muted = dark ? "text-neutral-400" : "text-neutral-500";
+    const strong = dark ? "text-white" : "text-neutral-950";
+    const line = dark ? "border-white/10" : "border-neutral-200/80";
 
-            {/* ===== 3. ПО ЖЕЛАНИЮ ===== */}
-            <div className="rounded-[28px] border border-neutral-200/80 p-5 pt-8 sm:p-10 sm:pt-12">
-                <div className="flex items-center gap-3">
-                    <StepNum n={3} />
-                    <span className={`${STEP_LABEL} text-neutral-950`}>{tr("По желанию")}</span>
+    return (
+        <div className={`mt-3 border-t pt-1 ${line}`}>
+            <button
+                type="button"
+                onClick={() => setOpen((v) => !v)}
+                aria-expanded={open}
+                aria-controls={panelId}
+                className={`group flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg py-2 text-left text-[13.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 ${
+                    dark ? "text-neutral-300 hover:text-white focus-visible:ring-white/40" : "text-neutral-600 hover:text-neutral-950 focus-visible:ring-neutral-950/30"
+                }`}
+            >
+                {tr("Дополнительные опции")}
+                <ChevronDown size={16} aria-hidden="true" className={`shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+            </button>
+
+            {/* Плавное раскрытие: высота 0fr → 1fr */}
+            <div
+                id={panelId}
+                className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+                    open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                }`}
+            >
+                <div className="min-h-0 overflow-hidden" inert={!open}>
+                    <p className={`flex items-baseline justify-between gap-3 pb-2 text-[12.5px] ${muted}`}>
+                        <span>
+                            {tr("Лимит")} — <span className={`font-semibold tabular-nums ${strong}`}>{MESSAGE_LIMIT}</span> {tr("сообщений")}
+                        </span>
+                        <span className="whitespace-nowrap">{tr("сом/мес.")}</span>
+                    </p>
+                    <ul className={`divide-y ${dark ? "divide-white/10" : "divide-neutral-200/70"}`}>
+                        {ADDONS.map((a) => (
+                            <li key={a.id} className="flex items-start justify-between gap-3 py-2.5">
+                                <span className="min-w-0">
+                                    <span className={`block text-[13.5px] font-semibold leading-tight ${strong}`}>{a.name}</span>
+                                    <span className={`mt-0.5 block text-[12px] leading-snug ${muted}`}>{tr(a.text)}</span>
+                                </span>
+                                <span className={`whitespace-nowrap text-[13.5px] font-semibold leading-tight tabular-nums ${strong}`}>+ {prices[a.id]}</span>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
-                <h3 className="mt-4 text-[22px] font-semibold tracking-[-0.03em] text-neutral-950 sm:text-[26px]">{tr("Дополнительные опции")}</h3>
-                <p className="mt-1.5 max-w-[52ch] text-[15px] leading-relaxed text-neutral-500 sm:text-base">{tr("Подключаются к боту по желанию.")}</p>
-
-                <ul className="mt-6 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 sm:mt-8 sm:gap-4 xl:grid-cols-4">
-                    {ADDONS.map((a) => (
-                        <li key={a.name} className="flex flex-col gap-6 rounded-[22px] bg-neutral-50/70 p-5 ring-1 ring-neutral-200/80 sm:p-6">
-                            <span className="grid size-11 place-items-center rounded-2xl bg-neutral-950 text-white">
-                                <a.icon size={20} strokeWidth={1.8} aria-hidden="true" />
-                            </span>
-                            <div>
-                                <h4 className="text-[17px] font-semibold tracking-[-0.02em] text-neutral-950">{a.name}</h4>
-                                <p className="mt-1.5 text-[15px] leading-snug text-neutral-500">{tr(a.text)}</p>
-                            </div>
-                            <p className="mt-auto border-t border-neutral-200/80 pt-4 text-[16px] font-semibold tabular-nums text-neutral-950">
-                                + {a.price} <span className="font-medium text-neutral-500">{tr("сом/мес.")}</span>
-                            </p>
-                        </li>
-                    ))}
-                </ul>
             </div>
         </div>
     );
