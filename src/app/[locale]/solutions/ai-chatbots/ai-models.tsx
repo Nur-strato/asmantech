@@ -174,9 +174,9 @@ export function AiPricing({ development }: { development: string }) {
                     <StepNum n={2} />
                     <span className={`${STEP_LABEL} text-neutral-950`}>{tr("Ежемесячно")}</span>
                 </div>
-                <h3 className="mt-4 text-[22px] font-semibold tracking-[-0.03em] text-neutral-950 sm:text-[26px]">{tr("AI-платформа")}</h3>
+                <h3 className="mt-4 text-[22px] font-semibold tracking-[-0.03em] text-neutral-950 sm:text-[26px]">{tr("Тарифы на ИИ-чат-боты")}</h3>
                 <p className="mt-1.5 max-w-[52ch] text-[15px] leading-relaxed text-neutral-500 sm:text-base">
-                    {tr("Выберите интеллектуальную платформу для вашего бизнеса. Оплачивается каждый месяц.")}
+                    {tr("Оплачивается каждый месяц.")}
                 </p>
 
                 <ul className="mt-6 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 sm:mt-8 sm:gap-4 xl:grid-cols-4">

@@ -8,52 +8,29 @@ type TrustedBrand = {
     logo: React.ReactNode;
 };
 
+/** Настоящий логотип из /public/images/partners */
+function BrandImg({ src, alt, width, height, className }: { src: string; alt: string; width: number; height: number; className: string }) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" draggable={false} className={`w-auto max-w-none object-contain [filter:grayscale(1)_brightness(0.45)_contrast(1.8)] ${className}`} />;
+}
+
 const TRUSTED_BRANDS: TrustedBrand[] = [
     {
         id: "finca",
-        logo: (
-            <div className="flex items-center gap-2 leading-none">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" className="text-content shrink-0">
-                    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
-                    <path d="M12 6v12M8 10l4-4 4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <span className="font-serif font-black text-lg sm:text-xl text-content tracking-tight leading-none inline-flex items-center">
-                    FINCA<span className="font-sans font-light text-xs ml-0.5">Bank</span>
-                </span>
-            </div>
-        ),
+        logo: <BrandImg src="/images/partners/finca.png" alt="FINCA Bank" width={327} height={77} className="h-7 sm:h-8" />,
     },
     {
         id: "auca",
-        logo: (
-            <div className="flex items-center gap-2 leading-none">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-[#B91C1C] shrink-0">
-                    <path d="M12 3L2.5 7.5L12 12L21.5 7.5L12 3Z" fill="currentColor" />
-                    <path d="M4.5 9.5V15C4.5 15 7.5 18 12 18C16.5 18 19.5 15 19.5 15V9.5L12 13L4.5 9.5Z" fill="currentColor" />
-                    <path d="M22 8V13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-                <span className="font-serif font-black text-lg sm:text-xl text-content tracking-tight leading-none inline-flex items-center">
-                    AUCA
-                </span>
-            </div>
-        ),
+        logo: <BrandImg src="/images/partners/auca-wordmark.png" alt="American University of Central Asia" width={315} height={70} className="h-8 sm:h-9" />,
     },
     {
         id: "konurat",
         logo: (
-            <div className="flex items-center gap-2 leading-none">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-content shrink-0">
-                    <path d="M4 21V9L12 4L20 9V21" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-                    <path d="M9 21V14H15V21" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-                    <path d="M2 21H22" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                </svg>
-                <span className="flex flex-col leading-none">
-                    <span className="font-sans font-extrabold text-xs sm:text-sm text-content tracking-widest uppercase leading-none">
-                        Konurat
-                    </span>
-                    <span className="font-mono font-medium text-[8px] sm:text-[9px] text-content-muted tracking-[0.22em] uppercase leading-none mt-1">
-                        Construction
-                    </span>
+            <div className="flex items-center gap-2.5 leading-none">
+                <BrandImg src="/images/partners/konurat.png" alt="" width={337} height={237} className="h-7 sm:h-8" />
+                <span className="flex flex-col leading-none text-content">
+                    <span className="font-sans text-xs font-semibold uppercase leading-none tracking-[0.14em] sm:text-sm">Konurat</span>
+                    <span className="mt-1 font-sans text-[8px] font-medium uppercase leading-none tracking-[0.2em] sm:text-[9px]">Construction</span>
                 </span>
             </div>
         ),
@@ -75,32 +52,11 @@ const TRUSTED_BRANDS: TrustedBrand[] = [
     },
     {
         id: "concept-clinic",
-        logo: (
-            <div className="flex items-center gap-2 leading-none">
-                <div className="w-5 h-5 rounded-full border-2 border-ink flex items-center justify-center shrink-0">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" className="text-ink">
-                        <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
-                    </svg>
-                </div>
-                <span className="font-sans text-base sm:text-lg text-content tracking-tight leading-none inline-flex items-center">
-                    <span className="font-bold">Concept</span>
-                    <span className="font-light ml-1">Clinic</span>
-                </span>
-            </div>
-        ),
+        logo: <BrandImg src="/images/partners/concept-clinic.png" alt="Concept Clinic" width={209} height={72} className="h-9 sm:h-10" />,
     },
     {
         id: "knopka",
-        logo: (
-            <div className="flex items-center gap-2 leading-none">
-                <div className="w-6 h-4 rounded-full bg-ink flex items-center justify-end px-0.5 shrink-0">
-                    <span className="w-3 h-3 rounded-full bg-white" />
-                </div>
-                <span className="font-sans font-black text-base sm:text-lg text-content tracking-tight lowercase leading-none inline-flex items-center">
-                    knopka
-                </span>
-            </div>
-        ),
+        logo: <BrandImg src="/images/partners/knopka.svg" alt="Knopka" width={120} height={28} className="h-6 sm:h-7" />,
     },
 ];
 
