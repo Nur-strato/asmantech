@@ -16,10 +16,6 @@ function BrandImg({ src, alt, width, height, className }: { src: string; alt: st
 
 const TRUSTED_BRANDS: TrustedBrand[] = [
     {
-        id: "finca",
-        logo: <BrandImg src="/images/partners/finca.png" alt="FINCA Bank" width={327} height={77} className="h-7 sm:h-8" />,
-    },
-    {
         id: "auca",
         logo: <BrandImg src="/images/partners/auca-wordmark.png" alt="American University of Central Asia" width={315} height={70} className="h-8 sm:h-9" />,
     },
