@@ -14,6 +14,7 @@ import { useTr } from "@/i18n/tr";
 import { PromoOldPrice, PromoPrice } from "@/components/ui/promo-price";
 import { EASE, DOT_PATTERN, gridLines, useInView, Reveal, SectionHeader } from "../seo-opt/shared";
 import { ModelGallery } from "./model-gallery";
+import { ThreeLoadingNotice } from "./loading-notice";
 import { DragCube, FormatsVisual, ModelToRenderVisual, type VisualProps } from "./three-visuals";
 import { THREE_SERVICES, THREE_BASE, type ThreeService } from "./three-data";
 
@@ -281,6 +282,8 @@ export default function ThreeInteractivePage() {
 
     return (
         <main className="mx-auto max-w-[1544px] space-y-28 overflow-x-clip bg-white px-5 pb-32 pt-28 font-sans text-neutral-900 sm:space-y-40 sm:px-10">
+            <ThreeLoadingNotice />
+
             {/* 01 / НАШИ УСЛУГИ */}
             <section className="space-y-14 sm:space-y-20">
                 <SectionHeader num="01" label="Наши услуги" title="3D Interactive" muted="сайты, товары и интерьеры" as="h1" />

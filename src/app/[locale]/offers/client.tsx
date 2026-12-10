@@ -66,8 +66,7 @@ const REBRANDING_GROUPS: { id: string; title: string; services: Service[] }[] = 
         id: "infra",
         title: "Инфраструктурные услуги",
         services: [
-            { num: "01", name: "Хостинг и сервер", discount: "−50%" },
-            { num: "02", name: "Админ-панель", discount: "−50%" },
+            { num: "01", name: "Админ-панель", discount: "−50%" },
         ],
     },
 ];

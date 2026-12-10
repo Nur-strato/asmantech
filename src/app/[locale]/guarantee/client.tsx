@@ -494,10 +494,6 @@ export default function Guarantee() {
                             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-neutral-950 text-white">
                                 <ShieldCheck size={18} strokeWidth={1.75} />
                             </span>
-                            <span className="h-px w-12 bg-neutral-400" />
-                            <span className="font-mono text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.22em] text-neutral-900">
-                                {tr("QUALITY GUARANTEE")}
-                            </span>
                         </div>
 
                         <h1 className="text-[56px] xs:text-[64px] sm:text-[80px] lg:text-[112px] font-semibold tracking-[-0.055em] leading-[0.92] text-neutral-950">

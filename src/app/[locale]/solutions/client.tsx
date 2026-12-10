@@ -38,9 +38,9 @@ const getServiceDiscount = (item: { indexStr?: string; title?: string; id?: stri
     return "−50%";
 };
 
-// 4 инфраструктурные услуги (−50% везде, кроме Domains)
+// 4 инфраструктурные услуги (−50% у Admin Panel и Technical Maintenance)
 const ADDITIONAL_SERVICES = [
-    { indexStr: "01", title: "Hosting & Server", href: "/solutions/additional/hosting-server", icon: Server, badge: "−50%" },
+    { indexStr: "01", title: "Hosting & Server", href: "/solutions/additional/hosting-server", icon: Server },
     { indexStr: "02", title: "Domains", href: "/solutions/additional/domains", icon: Globe },
     { indexStr: "03", title: "Admin Panel", href: "/solutions/additional/admin-panel", icon: LayoutDashboard, badge: "−50%" },
     { indexStr: "04", title: "Technical Maintenance", href: "/solutions/additional/technical-maintenance", icon: Wrench, badge: "−50%" },
@@ -153,10 +153,6 @@ export default function Solutions() {
                             >
                                 <Cpu size={16} strokeWidth={1.75} />
                             </button>
-                            <span className="h-px w-12 bg-neutral-400" />
-                            <span className="font-mono text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-neutral-900">
-                                {tr("DIGITAL ENGINEERING")}
-                            </span>
                         </div>
 
                         <h1 className="text-[48px] xs:text-[56px] sm:text-7xl lg:text-[96px] font-semibold tracking-[-0.055em] leading-[0.92] text-neutral-950">

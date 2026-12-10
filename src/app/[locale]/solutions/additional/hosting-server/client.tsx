@@ -1,539 +1,332 @@
 "use client";
 
 import React, { useState } from "react";
-import { Link } from "@/i18n/navigation";
 import {
-    ArrowLeft,
+    ArrowRight,
     ArrowUpRight,
-    ShieldCheck,
     Check,
-    Sparkles,
-    Lock,
-    Zap,
-    Server,
-    HeartPulse,
-    Truck,
-    RefreshCw,
-    Smile,
 } from "lucide-react";
 import { useTr } from "@/i18n/tr";
-import { PromoTag } from "@/components/ui/promo-price";
+import { LeadForm } from "../../seo-opt/shared";
+import {
+    EASE,
+    FOCUS,
+    gridLines,
+    Reveal,
+    SectionHeader,
+    FaqList,
+    type FaqItem,
+} from "../../mobile-apps/mobile-shared";
 
-type SiteType = "basic" | "heavy" | "custom";
-type BillingPeriod = 1 | 6;
+// За полгода платят как за 5 месяцев, перенос при этом бесплатный.
+const MIGRATION_PRICE = 500;
 
-interface PlanInfo {
-    id: SiteType;
+type Period = "6m" | "1m";
+
+interface Plan {
+    id: string;
     name: string;
-    emoji: string;
-    price: number;
-    /** цена по акции −50% до 31 декабря (округлено вниз) */
-    promoPrice: number;
-    tag: string;
-    subtitle: string;
-    specs: string[];
+    text: string;
+    monthly: number;
+    sixMonths: number;
+    features: string[];
+    /** выделенный тариф */
+    dark?: boolean;
 }
 
-const PLANS: Record<SiteType, PlanInfo> = {
-    basic: {
-        id: "basic",
-        name: "Базовый",
-        emoji: "🚀",
-        price: 499,
-        promoPrice: 249,
-        tag: "Для сайтов услуг и визиток",
-        subtitle: "Корпоративные сайты, салоны красоты, юристы, клиники и портфолио.",
-        specs: ["Быстрый SSD диск", "SSL замочек включен", "Ежедневный бэкап", "Аптайм 99.98%"],
+const PLANS: Plan[] = [
+    {
+        id: "simple",
+        name: "Простой сайт",
+        text: "Лендинг или визитка",
+        monthly: 360,
+        sixMonths: 1800,
+        features: ["SSL-сертификат", "Бэкапы каждый день", "Мониторинг 24/7"],
     },
-    heavy: {
-        id: "heavy",
-        name: "Магазин & Каталог",
-        emoji: "⚡️",
-        price: 599,
-        promoPrice: 299,
-        tag: "Для торговли и сотен товаров",
-        subtitle: "Интернет-магазины, доставки, много фото и активный поток заказов.",
-        specs: ["Удвоенная память RAM", "Ускорение картинок", "Защита от сбоев в скидки", "Приоритетный процессор"],
+    {
+        id: "medium",
+        name: "Средний сайт",
+        text: "Корпоративный сайт или каталог",
+        monthly: 560,
+        sixMonths: 2800,
+        features: ["Всё из «Простого»", "Больше ресурсов", "База данных"],
+        dark: true,
     },
-    custom: {
-        id: "custom",
-        name: "Сервисы & Бэкенд",
-        emoji: "🦾",
-        price: 899,
-        promoPrice: 449,
-        tag: "Для сложных систем",
-        subtitle: "Проекты на Python (FastAPI, Django), Node.js, базы данных и кабинеты.",
-        specs: ["Изолированный Docker", "PostgreSQL / Redis базы", "Постоянный фоновый надзор", "Поддержка любых API"],
+    {
+        id: "large",
+        name: "Большой сайт",
+        text: "Интернет-магазин или сервис",
+        monthly: 760,
+        sixMonths: 3800,
+        features: ["Всё из «Среднего»", "Максимум ресурсов", "Приоритетная поддержка"],
     },
-};
+];
+
+const fmt = (n: number) => n.toLocaleString("ru-RU").replace(/ /g, " ");
+
+function PriceList() {
+    const tr = useTr();
+    return (
+        <ul className="w-full max-w-[420px] divide-y divide-white/10 rounded-[20px] bg-white/[0.04] ring-1 ring-white/10">
+            {PLANS.map((p) => (
+                <li key={p.id} className="flex items-baseline justify-between gap-4 px-6 py-5">
+                    <span className="text-[17px] font-medium text-neutral-200">{tr(p.name)}</span>
+                    <span className="text-right">
+                        <span className="block text-[22px] font-semibold tabular-nums tracking-[-0.03em] text-white">
+                            {fmt(p.monthly)} <span className="text-[14px] font-normal text-neutral-400">{tr("сом/мес")}</span>
+                        </span>
+                        <span className="block text-[13px] tabular-nums text-neutral-500">
+                            {fmt(p.sixMonths)} {tr("сом за полгода")}
+                        </span>
+                    </span>
+                </li>
+            ))}
+        </ul>
+    );
+}
+
+function Hero() {
+    const tr = useTr();
+
+    return (
+        <section className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+            <Reveal className="flex flex-col justify-center lg:col-span-6">
+
+                <h1 className="text-[50px] font-semibold leading-[0.95] tracking-[-0.055em] text-neutral-950 min-[400px]:text-[56px] sm:text-[84px] lg:text-[70px] xl:text-[88px] 2xl:text-[100px]">
+                    {tr("Хостинг")}
+                    <span className="block text-neutral-300">{tr("для сайтов")}</span>
+                </h1>
+
+
+                <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <a
+                        href="#pricing"
+                        className={`group inline-flex items-center justify-between gap-5 rounded-full bg-neutral-950 py-2 pl-7 pr-2 text-[15px] font-semibold tracking-tight text-white transition-all duration-300 hover:bg-neutral-800 active:scale-[0.98] sm:justify-center ${FOCUS}`}
+                    >
+                        <span>{tr("Выбрать тариф")}</span>
+                        <span className={`flex h-11 w-11 items-center justify-center rounded-full bg-white text-neutral-950 transition-transform duration-500 ${EASE} group-hover:rotate-45`}>
+                            <ArrowUpRight size={18} aria-hidden="true" />
+                        </span>
+                    </a>
+                    <a
+                        href="#migration"
+                        className={`group inline-flex items-center justify-center gap-2 rounded-full px-6 py-4 text-[15px] font-semibold text-neutral-700 ring-1 ring-neutral-200 transition-colors duration-300 hover:bg-neutral-50 hover:text-neutral-950 ${FOCUS}`}
+                    >
+                        {tr("Перенос сайта")}
+                        <ArrowRight size={16} className={`transition-transform duration-500 ${EASE} group-hover:translate-x-1`} aria-hidden="true" />
+                    </a>
+                </div>
+            </Reveal>
+
+            <Reveal delay={120} className="lg:col-span-6">
+                <div className="relative flex h-full items-center justify-center overflow-hidden rounded-[28px] bg-neutral-950 px-5 py-12 sm:py-16 lg:min-h-[480px]">
+                    <div aria-hidden className="absolute inset-0" style={gridLines("center")} />
+                    <div className="relative w-full flex justify-center">
+                        <PriceList />
+                    </div>
+                </div>
+            </Reveal>
+        </section>
+    );
+}
+
+function PeriodSwitch({ period, onChange }: { period: Period; onChange: (p: Period) => void }) {
+    const tr = useTr();
+    const options: { id: Period; label: string }[] = [
+        { id: "6m", label: "6 месяцев" },
+        { id: "1m", label: "1 месяц" },
+    ];
+    return (
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+            <div role="radiogroup" aria-label={tr("Период оплаты")} className="inline-flex w-fit rounded-xl border border-neutral-200 bg-neutral-50 p-1">
+                {options.map((o) => {
+                    const on = period === o.id;
+                    return (
+                        <button
+                            key={o.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={on}
+                            onClick={() => onChange(o.id)}
+                            className={`cursor-pointer rounded-lg px-5 py-2 text-[14px] font-medium transition-colors duration-200 sm:px-6 ${FOCUS} ${
+                                on ? "bg-white text-neutral-950 shadow-sm ring-1 ring-neutral-200" : "text-neutral-500 hover:text-neutral-950"
+                            }`}
+                        >
+                            {tr(o.label)}
+                        </button>
+                    );
+                })}
+            </div>
+            <p className="text-[14px] text-neutral-500">{tr("При оплате за 6 месяцев перенос сайта бесплатный.")}</p>
+        </div>
+    );
+}
+
+function PlanCard({ plan, period }: { plan: Plan; period: Period }) {
+    const tr = useTr();
+    const half = period === "6m";
+    const rows: [string, string][] = half
+        ? [
+              ["Срок", tr("6 месяцев")],
+              ["Экономия", `${fmt(plan.monthly * 6 - plan.sixMonths)} ${tr("сом")}`],
+              ["Перенос сайта", tr("Бесплатно")],
+          ]
+        : [
+              ["Срок", tr("1 месяц")],
+              ["За 6 месяцев", `${fmt(plan.sixMonths)} ${tr("сом")}`],
+              ["Перенос сайта", `${MIGRATION_PRICE} ${tr("сом")}`],
+          ];
+
+    return (
+        <article
+            className={`flex h-full flex-col rounded-[20px] border bg-white p-7 text-neutral-950 sm:p-8 ${
+                plan.dark ? "border-neutral-950 ring-1 ring-neutral-950" : "border-neutral-200"
+            }`}
+        >
+            <h3 className="text-[24px] font-semibold tracking-[-0.03em] sm:text-[26px]">{tr(plan.name)}</h3>
+            <p className="mt-1.5 text-[15px] text-neutral-500">{tr(plan.text)}</p>
+
+            <div className="mt-8 flex items-baseline gap-2">
+                <span className="text-[40px] font-semibold leading-none tracking-[-0.04em] tabular-nums sm:text-[44px]">
+                    {fmt(half ? plan.sixMonths : plan.monthly)}
+                </span>
+                <span className="text-[15px] text-neutral-500">
+                    {tr("сом")}
+                    {half ? ` / 6 ${tr("мес")}` : ` / ${tr("мес")}`}
+                </span>
+            </div>
+
+            <dl className="mt-7 border-t border-neutral-200 text-[14px]">
+                {rows.map(([k, v]) => (
+                    <div key={k} className="flex items-center justify-between border-b border-neutral-200 py-3">
+                        <dt className="text-neutral-500">{tr(k)}</dt>
+                        <dd className="font-medium tabular-nums text-neutral-950">{v}</dd>
+                    </div>
+                ))}
+            </dl>
+
+            <ul className="mt-6 space-y-2.5">
+                {plan.features.map((f) => (
+                    <li key={f} className="flex items-center gap-2.5 text-[15px] text-neutral-700">
+                        <Check size={15} strokeWidth={2.25} className="shrink-0 text-neutral-950" aria-hidden="true" />
+                        {tr(f)}
+                    </li>
+                ))}
+            </ul>
+
+            <div className="mt-auto pt-8">
+                <a
+                    href="#request"
+                    className={`group flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-[15px] font-semibold transition-colors duration-200 ${FOCUS} ${
+                        plan.dark ? "bg-neutral-950 text-white hover:bg-neutral-800" : "border border-neutral-300 text-neutral-950 hover:border-neutral-950"
+                    }`}
+                >
+                    {tr("Подключить")}
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+            </div>
+        </article>
+    );
+}
+
+function Pricing() {
+    const [period, setPeriod] = useState<Period>("6m");
+    return (
+        <div className="space-y-8">
+            <PeriodSwitch period={period} onChange={setPeriod} />
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+                {PLANS.map((p, i) => (
+                    <Reveal key={p.id} delay={i * 100} className="h-full">
+                        <PlanCard plan={p} period={period} />
+                    </Reveal>
+                ))}
+            </div>
+        </div>
+    );
+}
+
+function MigrationCard() {
+    const tr = useTr();
+    return (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+            <div className="relative overflow-hidden rounded-[28px] bg-neutral-950 p-7 text-white sm:p-9">
+                <div aria-hidden className="absolute inset-0" style={gridLines("top left")} />
+                <div className="relative">
+                    <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-neutral-500">{tr("При оплате за полгода")}</span>
+                    <div className="mt-6 text-[48px] font-semibold leading-none tracking-[-0.05em] text-white sm:text-[60px]">{tr("0 сом")}</div>
+                    <p className="mt-4 max-w-[36ch] text-[16px] leading-relaxed text-neutral-400">
+                        {tr("Перенесём файлы, базу данных и настроим домен.")}
+                    </p>
+                </div>
+            </div>
+            <div className="rounded-[28px] border border-neutral-200/80 bg-white p-7 sm:p-9">
+                <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-neutral-400">{tr("При помесячной оплате")}</span>
+                <div className="mt-6 text-[48px] font-semibold leading-none tracking-[-0.05em] text-neutral-950 sm:text-[60px]">
+                    {MIGRATION_PRICE} {tr("сом")}
+                </div>
+                <p className="mt-4 max-w-[36ch] text-[16px] leading-relaxed text-neutral-500">
+                    {tr("Разовая оплата.")}
+                </p>
+            </div>
+        </div>
+    );
+}
+
+const FAQ: FaqItem[] = [
+    { q: "Какой тариф выбрать?", a: "Напишите нам, и мы подскажем." },
+    { q: "Домен входит в цену?", a: "Нет, домен оплачивается отдельно по цене регистратора." },
+];
 
 export default function HostingServerPage() {
     const tr = useTr();
-    const [siteType, setSiteType] = useState<SiteType>("basic");
-    const [period, setPeriod] = useState<BillingPeriod>(6);
-    const [needsMigration, setNeedsMigration] = useState<boolean>(true);
-    const [simulatedPing, setSimulatedPing] = useState<number>(14);
-    const [isPinging, setIsPinging] = useState<boolean>(false);
-
-    const currentPlan = PLANS[siteType];
-    // Акция −50% до 31 декабря: считаем по promoPrice, полную цену показываем зачёркнутой
-    const hostingTotal = currentPlan.promoPrice * period;
-    const hostingTotalFull = currentPlan.price * period;
-    const migrationPrice = needsMigration ? (period === 6 ? 0 : 500) : 0;
-    const grandTotal = hostingTotal + migrationPrice;
-    const grandTotalFull = hostingTotalFull + migrationPrice;
-
-    // Интерактивная «живая» проверка отклика
-    const triggerPingTest = () => {
-        setIsPinging(true);
-        setTimeout(() => {
-            setSimulatedPing(Math.floor(Math.random() * 8) + 11);
-            setIsPinging(false);
-        }, 350);
-    };
 
     return (
-        <main className="w-full min-h-screen bg-neutral-50 text-content pt-28 sm:pt-36 pb-36 selection:bg-neutral-900 selection:text-white">
-            <div className="w-[88vw] max-w-[1240px] mx-auto space-y-24 sm:space-y-36">
+        <main className="mx-auto max-w-[1544px] space-y-28 overflow-x-clip bg-white px-5 pb-32 pt-28 font-sans text-neutral-900 sm:space-y-40 sm:px-10">
+            <Hero />
 
-                {/* Назад */}
-                <div>
-                    <Link
-                        href="/solutions"
-                        className="inline-flex items-center gap-2 text-content-subtle hover:text-content font-mono text-xs uppercase tracking-[0.2em] transition-all group"
-                    >
-                        <ArrowLeft
-                            size={15}
-                            className="transition-transform group-hover:-translate-x-1.5"
-                        />
-                        <span>{tr("Назад к решениям")}</span>
-                    </Link>
-                </div>
+            <section id="pricing" className="scroll-mt-28 space-y-14 sm:space-y-16">
+                <Reveal>
+                    <SectionHeader num="02" label="Тарифы">
+                        {tr("Цены на хостинг")}
+                    </SectionHeader>
+                </Reveal>
+                <Pricing />
+            </section>
 
-                {/* Главный заголовок */}
-                <div className="space-y-8 max-w-5xl">
-                    <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-line/90 font-mono text-xs uppercase tracking-widest text-neutral-800 shadow-2xs">
-                        <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
-                        01 // Hosting & Server Engine
+            <section id="migration" className="scroll-mt-28 space-y-14 sm:space-y-16">
+                <Reveal>
+                    <SectionHeader num="03" label="Перенос сайта">
+                        {tr("Перенос")} <span className="block text-neutral-300">{tr("с другого хостинга")}</span>
+                    </SectionHeader>
+                </Reveal>
+                <Reveal>
+                    <MigrationCard />
+                </Reveal>
+            </section>
+
+            <section className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+                <Reveal className="lg:col-span-4">
+                    <div className="lg:sticky lg:top-28">
+                        <SectionHeader num="04" label="FAQ">
+                            {tr("Вопросы")}
+                        </SectionHeader>
                     </div>
+                </Reveal>
+                <Reveal className="lg:col-span-8">
+                    <FaqList items={FAQ} idPrefix="hosting-faq" />
+                </Reveal>
+            </section>
 
-                    <h1 className="font-sans font-black text-6xl sm:text-8xl lg:text-[102px] tracking-[-0.045em] leading-[0.92] text-content">
-                        {tr("Быстрый хостинг,")} <br />
-                        <span className="text-content-subtle font-normal">{tr("как по щелчку.")}</span>
-                    </h1>
-
-                    <p className="font-sans text-content-muted text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight leading-snug max-w-3xl pt-2">
-                        {tr("Никаких страшных консолей. Вы платите только за хостинг и домен. SSL-замочек и страховка от сбоев уже вшиты.")}
-                    </p>
-                </div>
-
-                {/* ИНТЕРАКТИВНЫЙ ТЕРМИНАЛ-КОНФИГУРАТОР */}
-                <div className="space-y-8">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-5">
-                        <div className="flex items-center gap-3">
-                            <span className="w-2.5 h-2.5 rounded-full bg-ink" />
-                            <h2 className="font-sans font-extrabold text-2xl sm:text-3xl text-content tracking-tight">
-                                {tr("Интерактивный конфигуратор тарифа")}
-                            </h2>
-                        </div>
-
-                        {/* Живой виджет пинга сервера (приятный интерактив) */}
-                        <button
-                            type="button"
-                            onClick={triggerPingTest}
-                            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white border border-line hover:border-ink text-xs font-mono text-neutral-700 transition-all active:scale-95 cursor-pointer shadow-2xs"
-                        >
-                            <HeartPulse size={14} className={isPinging ? "text-amber-500 animate-spin" : "text-accent"} />
-                            <span>{tr("Отклик ядра:")} <strong>{tr(simulatedPing)} ms</strong></span>
-                            <span className="text-content-subtle text-[10px] uppercase font-bold">{tr("Тест")}</span>
-                        </button>
-                    </div>
-
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-                        {/* ЛЕВАЯ КОЛОНКА: Выбор тарифа и опций */}
-                        <div className="lg:col-span-7 space-y-8">
-
-                            {/* Выбор тарифа */}
-                            <div className="space-y-3">
-                                <span className="font-mono text-xs uppercase tracking-wider text-content-subtle font-semibold block">
-                                    {tr("Шаг 1: Выберите тип вашего проекта")}
-                                </span>
-
-                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                    {(["basic", "heavy", "custom"] as SiteType[]).map((type) => {
-                                        const plan = PLANS[type];
-                                        const isSelected = siteType === type;
-                                        return (
-                                            <button
-                                                key={type}
-                                                type="button"
-                                                onClick={() => setSiteType(type)}
-                                                className={`p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between group relative overflow-hidden ${
-                                                    isSelected
-                                                        ? "bg-ink text-white border-ink shadow-lg scale-[1.02]"
-                                                        : "bg-white border-line/90 hover:border-line-strong text-content hover:bg-neutral-50/50"
-                                                }`}
-                                            >
-                                                <div className="space-y-2">
-                                                    <div className="text-2xl transition-transform group-hover:scale-110">
-                                                        {tr(plan.emoji)}
-                                                    </div>
-                                                    <div className="font-sans font-bold text-base tracking-tight">
-                                                        {tr(plan.name)}
-                                                    </div>
-                                                    <p className={`font-sans text-xs leading-snug line-clamp-2 ${isSelected ? "text-neutral-300" : "text-content-muted"}`}>
-                                                        {tr(plan.tag)}
-                                                    </p>
-                                                </div>
-
-                                                <div className="pt-4 font-mono border-t border-neutral-100/10 mt-3">
-                                                    <span className="block text-xs font-medium line-through decoration-[1.5px] opacity-50">
-                                                        <span className="sr-only">{tr("Без скидки:")} </span>
-                                                        {tr(plan.price)} {tr("сом")}
-                                                    </span>
-                                                    <span className="block font-bold text-lg">
-                                                        <span className="sr-only">{tr("Со скидкой:")} </span>
-                                                        {tr(plan.promoPrice)} {tr("сом")}
-                                                        <span className="text-xs font-normal opacity-70 ml-1">{tr("/мес")}</span>
-                                                    </span>
-                                                </div>
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-
-                                <div className="p-4 rounded-2xl bg-white border border-line/80 text-xs text-content-secondary font-sans leading-relaxed shadow-2xs">
-                                    <span className="font-bold text-content">{tr("Идеально для:")} </span>
-                                    {tr(currentPlan.subtitle)}
-                                </div>
-                            </div>
-
-                            {/* Выбор периода (ползунок/кнопки) */}
-                            <div className="space-y-3">
-                                <span className="font-mono text-xs uppercase tracking-wider text-content-subtle font-semibold block">
-                                    {tr("Шаг 2: Период размещения")}
-                                </span>
-
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    {/* 6 месяцев */}
-                                    <button
-                                        type="button"
-                                        onClick={() => setPeriod(6)}
-                                        className={`p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex items-center justify-between ${
-                                            period === 6
-                                                ? "bg-ink text-white border-ink shadow-md scale-[1.01]"
-                                                : "bg-white border-line/90 hover:border-line-strong text-content"
-                                        }`}
-                                    >
-                                        <div className="space-y-1">
-                                            <div className="flex items-center gap-2">
-                                                <span className="font-sans font-bold text-base">{tr("Полгода (6 месяцев)")}</span>
-                                                <span className="px-2 py-0.5 rounded-full bg-accent text-white text-[10px] font-mono font-bold uppercase">
-                                                    {tr("Бонус")}
-                                                </span>
-                                            </div>
-                                            <div className={`font-sans text-xs ${period === 6 ? "text-neutral-300" : "text-content-muted"}`}>
-                                                {tr("Перенос сайта в подарок (0 сом)")}
-                                            </div>
-                                        </div>
-
-                                        <div className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${period === 6 ? "border-white bg-white text-content" : "border-line-strong"}`}>
-                                            {period === 6 && <Check size={12} strokeWidth={3} />}
-                                        </div>
-                                    </button>
-
-                                    {/* 1 месяц */}
-                                    <button
-                                        type="button"
-                                        onClick={() => setPeriod(1)}
-                                        className={`p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex items-center justify-between ${
-                                            period === 1
-                                                ? "bg-ink text-white border-ink shadow-md scale-[1.01]"
-                                                : "bg-white border-line/90 hover:border-line-strong text-content"
-                                        }`}
-                                    >
-                                        <div className="space-y-1">
-                                            <div className="font-sans font-bold text-base">{tr("Помесячно")}</div>
-                                            <div className={`font-sans text-xs ${period === 1 ? "text-neutral-300" : "text-content-muted"}`}>
-                                                {tr("Оплата каждый месяц")}
-                                            </div>
-                                        </div>
-
-                                        <div className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${period === 1 ? "border-white bg-white text-content" : "border-line-strong"}`}>
-                                            {period === 1 && <Check size={12} strokeWidth={3} />}
-                                        </div>
-                                    </button>
-                                </div>
-                            </div>
-
-                            {/* Перенос со старого места */}
-                            <div className="space-y-3">
-                                <span className="font-mono text-xs uppercase tracking-wider text-content-subtle font-semibold block">
-                                    {tr("Шаг 3: Нужна миграция от прошлого хостинга?")}
-                                </span>
-
-                                <div className="p-5 rounded-2xl bg-white border border-line/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
-                                    <div className="space-y-1">
-                                        <div className="font-sans font-bold text-sm text-content flex items-center gap-2">
-                                            <Truck size={16} className="text-content" />
-                                            <span>{tr("Бережный переезд силами наших инженеров")}</span>
-                                        </div>
-                                        <p className="font-sans text-xs text-content-muted">
-                                            {tr("Без простоя: клиенты продолжат оформлять заявки, пока мы копируем базу.")}
-                                        </p>
-                                    </div>
-
-                                    <div className="flex items-center gap-1.5 p-1 rounded-xl bg-surface-muted border border-line/80 self-start sm:self-auto shrink-0 font-mono text-xs">
-                                        <button
-                                            type="button"
-                                            onClick={() => setNeedsMigration(true)}
-                                            className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                                                needsMigration
-                                                    ? "bg-white text-content font-bold shadow-2xs"
-                                                    : "text-content-muted hover:text-content"
-                                            }`}
-                                        >
-                                            {tr("Да, перенести")}
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={() => setNeedsMigration(false)}
-                                            className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                                                !needsMigration
-                                                    ? "bg-white text-content font-bold shadow-2xs"
-                                                    : "text-content-muted hover:text-content"
-                                            }`}
-                                        >
-                                            {tr("Новый сайт")}
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        {/* ПРАВАЯ КОЛОНКА: Наглядный интерактивный чек */}
-                        <div className="lg:col-span-5 rounded-[36px] bg-ink text-white p-8 sm:p-10 space-y-6 shadow-2xl sticky top-32">
-                            <div className="flex items-center justify-between pb-4 border-b border-neutral-800">
-                                <span className="font-mono text-xs uppercase tracking-widest text-content-subtle">
-                                    {tr("Калькулятор сметы")}
-                                </span>
-                                <span className="inline-flex items-center gap-1.5 text-accent-bright font-mono text-xs font-semibold">
-                                    <ShieldCheck size={14} /> {tr("Без скрытых доплат")}
-                                </span>
-                            </div>
-
-                            {/* Список строк в чеке */}
-                            <div className="space-y-3 font-sans text-sm">
-                                <div className="flex items-center justify-between">
-                                    <span className="text-content-subtle">
-                                        {tr("Тариф «")}{tr(currentPlan.name)}» ({period} {tr("мес")}):
-                                    </span>
-                                    <span className="font-mono font-bold text-white">
-                                        <span className="mr-2 font-medium text-content-subtle line-through decoration-[1.5px]">
-                                            <span className="sr-only">{tr("Без скидки:")} </span>
-                                            {tr(hostingTotalFull)}
-                                        </span>
-                                        {tr(hostingTotal)} {tr("сом")}
-                                    </span>
-                                </div>
-
-                                <div className="flex items-center justify-between">
-                                    <span className="text-content-subtle">
-                                        {tr("Защита SSL (зелёный замок):")}
-                                    </span>
-                                    <span className="font-mono font-bold text-accent-bright">
-                                        {tr("Включено (0 сом)")}
-                                    </span>
-                                </div>
-
-                                <div className="flex items-center justify-between">
-                                    <span className="text-content-subtle">
-                                        {tr("Перенос файлов и баз:")}
-                                    </span>
-                                    <span className="font-mono font-bold">
-                                        {needsMigration ? (
-                                            period === 6 ? (
-                                                <span className="text-accent-bright">{tr("Подарок (0 сом)")}</span>
-                                            ) : (
-                                                <span className="text-white">{tr("500 сом")}</span>
-                                            )
-                                        ) : (
-                                            <span className="text-content-muted">{tr("Не требуется")}</span>
-                                        )}
-                                    </span>
-                                </div>
-
-                                <div className="flex items-center justify-between">
-                                    <span className="text-content-subtle">
-                                        {tr("Трафик и лимиты памяти:")}
-                                    </span>
-                                    <span className="font-mono font-bold text-content-muted">
-                                        {tr("Без ограничений")}
-                                    </span>
-                                </div>
-                            </div>
-
-                            {/* Комплектация тарифа */}
-                            <div className="p-4 rounded-2xl bg-neutral-900/90 border border-neutral-800 space-y-2">
-                                <span className="font-mono text-[10px] uppercase tracking-wider text-content-subtle font-bold block">
-                                    {tr("Что входит в выбранный пакет:")}
-                                </span>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-neutral-300 font-sans">
-                                    {currentPlan.specs.map((s) => (
-                                        <div key={s} className="flex items-center gap-1.5">
-                                            <Check size={12} className="text-accent-bright shrink-0" />
-                                            <span>{tr(s)}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-
-                            {/* Итог */}
-                            <div className="pt-4 border-t border-neutral-800 space-y-2">
-                                <span className="font-mono text-xs uppercase tracking-wider text-content-subtle">
-                                    {tr("Итого к оплате:")}
-                                </span>
-                                {/* Акция −50% до 31 декабря: полная сумма зачёркнута */}
-                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                                    <span className="font-mono text-base text-content-subtle line-through decoration-[1.5px]">
-                                        <span className="sr-only">{tr("Без скидки:")} </span>
-                                        {tr(grandTotalFull)} {tr("сом")}
-                                    </span>
-                                    <PromoTag dark />
-                                </div>
-                                <div className="flex items-baseline gap-2">
-                                    <span className="font-sans font-black text-5xl sm:text-6xl text-white tracking-tight">
-                                        {tr(grandTotal)}
-                                    </span>
-                                    <span className="font-mono text-xl text-content-subtle">
-                                        {tr("сом")}
-                                    </span>
-                                </div>
-                                {needsMigration && period === 6 && (
-                                    <p className="font-sans text-xs text-accent-bright font-medium">
-                                        {tr("🎉 Вы сэкономили 500 сом на переносе сайта!")}
-                                    </p>
-                                )}
-                            </div>
-
-                            <Link
-                                href="/#contact"
-                                className="inline-flex items-center justify-center gap-2 w-full py-4 rounded-2xl bg-white hover:bg-surface-muted text-content font-mono text-xs uppercase tracking-wider font-bold transition-all active:scale-95 shadow-md"
-                            >
-                                <span>{tr("Запустить на этом тарифе")}</span>
-                                <ArrowUpRight size={15} />
-                            </Link>
-                        </div>
-
-                    </div>
-                </div>
-
-                {/* ЧЕСТНАЯ МОДЕЛЬ В 2 ШАГА */}
-                <div className="rounded-[40px] bg-surface-muted/80 p-8 sm:p-14 space-y-8">
-                    <div className="space-y-2 max-w-2xl">
-                        <span className="font-mono text-xs uppercase tracking-widest text-content-subtle font-semibold block">
-                            {tr("Простая формула")}
-                        </span>
-                        <h3 className="font-sans font-extrabold text-3xl sm:text-4xl text-content tracking-tight">
-                            {tr("За что на самом деле платит предприниматель?")}
-                        </h3>
-                        <p className="font-sans text-content-muted text-base sm:text-lg">
-                            {tr("Без звездочек и мелкого шрифта. Расходы на содержание сайта состоят ровно из 2 пунктов:")}
-                        </p>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-                        <div className="p-8 rounded-3xl bg-white border border-line/80 space-y-3">
-                            <span className="font-mono text-xs uppercase tracking-wider text-content-subtle font-bold block">
-                                {tr("Статья №1")}
-                            </span>
-                            <h4 className="font-sans font-bold text-2xl text-content">
-                                {tr("Наш хостинг")}{" "}
-                                <span className="whitespace-nowrap">
-                                    (<s className="font-medium text-content-subtle decoration-[1.5px]">499 / 599 / 899</s> 249 / 299 / 449 {tr("сом")})
-                                </span>
-                            </h4>
-                            <p className="font-sans text-content-secondary text-sm leading-relaxed">
-                                {tr("Ежемесячная оплата серверов, быстрой загрузки сайта, ночных бэкапов и бесплатного SSL-шифрования.")}
-                            </p>
-                        </div>
-
-                        <div className="p-8 rounded-3xl bg-white border border-line/80 space-y-3">
-                            <span className="font-mono text-xs uppercase tracking-wider text-content-subtle font-bold block">
-                                {tr("Статья №2")}
-                            </span>
-                            <h4 className="font-sans font-bold text-2xl text-content">
-                                {tr("Ваш домен (1 раз в год)")}
-                            </h4>
-                            <p className="font-sans text-content-secondary text-sm leading-relaxed">
-                                {tr("Официальная стоимость аренды адреса сайта (.com, .io и др.) в мировом реестре. Напрямую без наценок.")}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                {/* 3 ГЛАВНЫХ СТАНДАРТА НАДЕЖНОСТИ */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-12 sm:gap-16 border-y border-line py-16 sm:py-20">
-                    <div className="space-y-4">
-                        <span className="font-sans font-black text-6xl sm:text-7xl lg:text-8xl tracking-tight text-content block">
-                            {tr("SSL Free")}
-                        </span>
-                        <h3 className="font-sans font-bold text-2xl text-content">
-                            {tr("Зеленый замочек вшит")}
-                        </h3>
-                        <p className="font-sans text-content-muted text-base sm:text-lg leading-relaxed">
-                            {tr("Браузер никогда не испугает клиентов сообщением «Сайт не защищен». Сертификат продлевается автоматически.")}
-                        </p>
-                    </div>
-
-                    <div className="space-y-4">
-                        <span className="font-sans font-black text-6xl sm:text-7xl lg:text-8xl tracking-tight text-content block">
-                            24/7
-                        </span>
-                        <h3 className="font-sans font-bold text-2xl text-content">
-                            {tr("Резервные копии")}
-                        </h3>
-                        <p className="font-sans text-content-muted text-base sm:text-lg leading-relaxed">
-                            {tr("Каждую ночь архивируем файлы и базу на независимый сервер. Всё можно откатить за пару минут.")}
-                        </p>
-                    </div>
-
-                    <div className="space-y-4">
-                        <span className="font-sans font-black text-6xl sm:text-7xl lg:text-8xl tracking-tight text-content block">
-                            {tr("0 мин")}
-                        </span>
-                        <h3 className="font-sans font-bold text-2xl text-content">
-                            {tr("Простоя бизнеса")}
-                        </h3>
-                        <p className="font-sans text-content-muted text-base sm:text-lg leading-relaxed">
-                            {tr("Переносим сайт плавно и незаметно для посетителей. Клиенты смогут звонить и покупать без пауз.")}
-                        </p>
-                    </div>
-                </div>
-
-                {/* Финальный призыв к действию */}
-                <div className="pt-12 border-t border-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
-                    <div className="space-y-2">
-                        <h2 className="font-sans font-extrabold text-3xl sm:text-5xl tracking-tight text-content">
-                            {tr("Запустим ваш сайт сегодня?")}
-                        </h2>
-                        <p className="font-sans text-content-muted text-lg">
-                            {tr("Подберем точные настройки и поможем с переездом без головной боли.")}
-                        </p>
-                    </div>
-
-                    <Link
-                        href="/#contact"
-                        className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl bg-ink hover:bg-ink-strong text-white font-mono text-xs uppercase tracking-wider font-bold transition-all active:scale-95 shrink-0 shadow-xl"
-                    >
-                        <span>{tr("Подключить хостинг")}</span>
-                        <ArrowUpRight size={16} />
-                    </Link>
-                </div>
-
-            </div>
+            <Reveal>
+                <LeadForm
+                    id="request"
+                    service="hosting"
+                    serviceTitle="Хостинг"
+                    title="Подключить хостинг"
+                    text="Подберём тариф и перенесём сайт."
+                    points={["Перенос бесплатно при оплате за полгода", "SSL и ежедневные бэкапы включены"]}
+                />
+            </Reveal>
         </main>
     );
 }

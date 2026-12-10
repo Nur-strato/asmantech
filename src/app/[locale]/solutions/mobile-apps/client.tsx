@@ -234,12 +234,7 @@ function Hero() {
     return (
         <section className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
             <Reveal className="flex flex-col justify-center lg:col-span-6">
-                <span className="inline-flex w-fit items-center gap-2 rounded-full bg-neutral-100 px-3.5 py-1.5 text-[13px] font-semibold text-neutral-700 sm:text-[14px]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    {tr("Мобильные приложения")}
-                </span>
-
-                <h1 className="mt-6 text-[50px] font-semibold leading-[0.95] tracking-[-0.055em] text-neutral-950 min-[400px]:text-[56px] sm:text-[84px] lg:text-[70px] xl:text-[88px] 2xl:text-[100px]">
+                <h1 className="text-[50px] font-semibold leading-[0.95] tracking-[-0.055em] text-neutral-950 min-[400px]:text-[56px] sm:text-[84px] lg:text-[70px] xl:text-[88px] 2xl:text-[100px]">
                     Mobile Apps.{" "}
                     <span className="block">
                         <span className="text-neutral-300">Built for </span>

@@ -1168,7 +1168,7 @@ export const SEO_ROUTES = {
         priority: 0.7,
         changeFrequency: "monthly",
         serviceCategory: "Hosting & Server Infrastructure",
-        startingPriceKgs: 499,
+        startingPriceKgs: 360,
         priceUnit: "monthly",
         indexedLocales: ALL_LOCALES,
         locales: {
