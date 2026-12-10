@@ -182,7 +182,7 @@ export default function Solutions() {
                     <div ref={listRef} className="relative lg:col-span-7">
                         <span
                             aria-hidden
-                            className={`pointer-events-none absolute inset-x-0 top-0 rounded-[22px] bg-neutral-950 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.6)] transition-[transform,height,opacity] duration-500 ${EASE} motion-reduce:transition-none ${
+                            className={`dark-keep dark-raised pointer-events-none absolute inset-x-0 top-0 rounded-[22px] bg-neutral-950 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.6)] transition-[transform,height,opacity] duration-500 ${EASE} motion-reduce:transition-none ${
                                 indicator.ready ? "opacity-100" : "opacity-0"
                             }`}
                             style={{ transform: `translateY(${indicator.top}px)`, height: indicator.height }}
@@ -201,7 +201,7 @@ export default function Solutions() {
                                             rowRefs.current[item.id] = el;
                                         }}
                                         className={`group relative flex w-full items-center gap-3 xs:gap-4 sm:gap-6 rounded-[22px] px-3 xs:px-4 sm:px-6 py-4 sm:py-5 text-left transition-colors duration-500 ${
-                                            isActive ? "text-white" : "text-neutral-900 hover:bg-neutral-50"
+                                            isActive ? "dark-keep text-white" : "text-neutral-900 hover:bg-neutral-50"
                                         }`}
                                     >
                                         <button
@@ -261,7 +261,7 @@ export default function Solutions() {
 
                     {/* Панель деталей */}
                     <div ref={detailPanelRef} className="lg:col-span-5 lg:sticky lg:top-28 w-full scroll-mt-24">
-                        <div className="overflow-hidden rounded-[30px] bg-neutral-950 text-white shadow-[0_50px_100px_-50px_rgba(0,0,0,0.6)]">
+                        <div className="dark-keep dark-raised overflow-hidden rounded-[30px] bg-neutral-950 text-white shadow-[0_50px_100px_-50px_rgba(0,0,0,0.6)]">
 
                             {/* Медиа — без рамки, на всю ширину карточки */}
                             <div className="relative h-60 xs:h-64 sm:h-72 lg:h-[320px] overflow-hidden bg-neutral-900">

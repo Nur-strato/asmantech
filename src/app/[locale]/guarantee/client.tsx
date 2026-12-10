@@ -18,7 +18,7 @@ const EASE = "ease-[cubic-bezier(0.16,1,0.3,1)]";
 
 /* Ключевая мысль в описании — мягкий зелёный маркер (цвет плашек скидок) */
 const HL_LIGHT =
-    "font-semibold text-neutral-950 bg-[linear-gradient(transparent_58%,#E7F8EE_58%)] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]";
+    "hl-mark font-semibold text-neutral-950 bg-[linear-gradient(transparent_58%,#E7F8EE_58%)] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]";
 const HL_DARK =
     "font-semibold text-white bg-[linear-gradient(transparent_62%,rgba(52,211,153,0.28)_62%)] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]";
 
