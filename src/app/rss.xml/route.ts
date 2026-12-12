@@ -26,7 +26,7 @@ export function GET() {
     <title>${esc(`Блог ${BRAND.name}`)}</title>
     <link>${blogUrl}</link>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Цены, скорость, честные сравнения — коротко и с цифрами.</description>
+    <description>Цены, сроки, скорость сайтов и выбор решений. Коротко и с цифрами.</description>
     <language>ru</language>
 ${items}
   </channel>
