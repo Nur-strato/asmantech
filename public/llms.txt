@@ -50,10 +50,10 @@
 - [AllQuiz](https://www.asmantech.com/projects/allquiz): Jeopardy-style quiz engine with drag-and-drop board builder, tournament lobbies, and analytics.
 - [Knopka](https://www.asmantech.com/projects/knopka): Lead-generating website with pricing calculator and local technical SEO for a Bishkek accounting firm (https://knopka.kg).
 
-## Blog (verified facts only)
+## Blog
 
-- [Blog index](https://www.asmantech.com/career/blog): Pricing, site speed, honest comparisons — short, with numbers. Also in English (`/en/career/blog`) and Kyrgyz (`/kg/career/blog`). RSS: https://www.asmantech.com/rss.xml
+- [Blog index](https://www.asmantech.com/career/blog): Pricing, timelines, site speed and choosing solutions. Also in English (`/en/career/blog`) and Kyrgyz (`/kg/career/blog`). RSS: https://www.asmantech.com/rss.xml
 - [How we sped up our own website: LCP 4.3 → 1.6 s](https://www.asmantech.com/career/blog/kak-my-uskorili-sajt): Measured on 48 pages in a slow-phone emulation; four causes and fixes.
 - [What a website costs and what drives the price](https://www.asmantech.com/career/blog/skolko-stoit-sajt): Asman Tech price tiers, timelines, running costs, contract guarantees.
-- [Tilda or a coded website: an honest comparison](https://www.asmantech.com/career/blog/tilda-ili-razrabotka): When a builder is fine and when code is better.
+- [Tilda or a coded website: which to choose](https://www.asmantech.com/career/blog/tilda-ili-razrabotka): When a builder is fine and when code is better.
 - [AI chatbot for WhatsApp: what you need and the cost](https://www.asmantech.com/career/blog/chatbot-dlya-whatsapp): Requirements, launch steps, pricing.

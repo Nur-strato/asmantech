@@ -18,6 +18,8 @@ export type BlogPostLocale = {
     description: string;
     /** «Коротко» — 3–4 пункта для тех, кто не читает дальше */
     tldr: string[];
+    /** Призыв в конце статьи (крупный текст на тёмном блоке с кнопками) */
+    cta: string;
     blocks: BlogBlock[];
 };
 

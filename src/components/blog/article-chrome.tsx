@@ -32,7 +32,7 @@ export function ReadingProgress({ targetId }: { targetId: string }) {
 
     return (
         <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px]">
-            <div className="h-full origin-left bg-emerald-500 transition-transform duration-150 ease-out" style={{ transform: `scaleX(${progress})` }} />
+            <div className="h-full origin-left bg-home-fg transition-transform duration-150 ease-out" style={{ transform: `scaleX(${progress})` }} />
         </div>
     );
 }
@@ -55,7 +55,7 @@ export function TableOfContents({ items, title }: { items: { id: string; text: s
 
     return (
         <nav aria-label={title}>
-            <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.18em] text-home-subtle">{title}</p>
+            <p className="text-[14px] font-semibold text-home-fg">{title}</p>
             <ol className="mt-4 space-y-1 border-l border-home-line/10">
                 {items.map((item) => {
                     const isActive = item.id === active;
@@ -95,7 +95,7 @@ export function ShareButtons({ url, title, labels }: { url: string; title: strin
     };
     return (
         <div>
-            <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.18em] text-home-subtle">{labels.share}</p>
+            <p className="text-[14px] font-semibold text-home-fg">{labels.share}</p>
             <div className="mt-4 flex items-center gap-2">
                 <a className={btn} href={`https://t.me/share/url?url=${enc(url)}&text=${enc(title)}`} target="_blank" rel="noopener noreferrer" aria-label="Telegram">
                     <Send size={17} strokeWidth={2} aria-hidden="true" />

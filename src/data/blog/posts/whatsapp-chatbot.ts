@@ -17,6 +17,7 @@ export const whatsappChatbot: BlogPost = {
                 "Запуск — **29 000 сом**, дальше тариф от **4 900 сом в месяц**.",
                 "Не знает ответа — передаёт диалог менеджеру или берёт контакты клиента.",
             ],
+            cta: "Расскажите, какие вопросы клиенты задают чаще всего, — покажем, как бот будет на них отвечать.",
             blocks: [
                 { type: "p", text: "Клиенты пишут в WhatsApp ночью, в выходные и в час пик — когда менеджеру некогда. Часть таких сообщений остаётся без ответа, и клиент уходит туда, где ответили быстрее. AI-чатбот закрывает эту дыру." },
                 { type: "h2", id: "chto-umeet", text: "Что умеет бот" },
@@ -55,7 +56,6 @@ export const whatsappChatbot: BlogPost = {
                 { type: "callout", tone: "info", title: "Поменялись цены или условия?", text: "Обновим базу знаний по вашему запросу. В All-in-One изменения сразу действуют во всех каналах." },
                 { type: "h2", id: "komu", text: "Кому это особенно полезно" },
                 { type: "p", text: "Бизнесу, где много однотипных вопросов в мессенджере: «сколько стоит», «есть ли в наличии», «как записаться», «где вы находитесь». Типовые вопросы закрывает бот, а команда занимается сложными заявками." },
-                { type: "callout", tone: "good", title: "Начнём?", text: "Расскажите, какие вопросы клиенты задают чаще всего, — покажем, как бот будет на них отвечать." },
             ],
         },
         en: {
@@ -68,6 +68,7 @@ export const whatsappChatbot: BlogPost = {
                 "Launch is **29,000 KGS**, then a plan from **4,900 KGS per month**.",
                 "If it doesn't know the answer, it hands the chat to a manager or collects the customer's contacts.",
             ],
+            cta: "Tell us which questions customers ask most often — we'll show you how the bot will answer them.",
             blocks: [
                 { type: "p", text: "Customers message on WhatsApp at night, on weekends and at rush hour — when managers are busy. Some of those messages go unanswered, and the customer leaves for whoever replied faster. An AI chatbot closes that gap." },
                 { type: "h2", id: "chto-umeet", text: "What the bot can do" },
@@ -106,7 +107,6 @@ export const whatsappChatbot: BlogPost = {
                 { type: "callout", tone: "info", title: "Prices or terms changed?", text: "We update the knowledge base on request. With All-in-One, changes apply across all channels at once." },
                 { type: "h2", id: "komu", text: "Who benefits most" },
                 { type: "p", text: "Businesses that get lots of repetitive questions in messengers: \"how much\", \"is it in stock\", \"how do I book\", \"where are you\". The bot handles the routine questions, and the team focuses on complex requests." },
-                { type: "callout", tone: "good", title: "Shall we start?", text: "Tell us which questions customers ask most often — we'll show you how the bot will answer them." },
             ],
         },
         kg: {
@@ -119,6 +119,7 @@ export const whatsappChatbot: BlogPost = {
                 "Ишке киргизүү — **29 000 сом**, андан кийин тариф айына **4 900 сомдон**.",
                 "Жоопту билбесе — диалогду менеджерге өткөрөт же кардардын байланыштарын алат.",
             ],
+            cta: "Кардарлар эң көп кандай суроолорду беришерин айтыңыз — бот аларга кантип жооп берерин көрсөтөбүз.",
             blocks: [
                 { type: "p", text: "Кардарлар WhatsApp'ка түнү, дем алыш күндөрү жана эң бош эмес убакта жазышат — менеджерге убакыт жок кезде. Мындай билдирүүлөрдүн бир бөлүгү жоопсуз калат, кардар тезирээк жооп берген жакка кетет. AI-чатбот ушул боштукту жабат." },
                 { type: "h2", id: "chto-umeet", text: "Бот эмнелерди жасай алат" },
@@ -157,7 +158,6 @@ export const whatsappChatbot: BlogPost = {
                 { type: "callout", tone: "info", title: "Баалар же шарттар өзгөрдүбү?", text: "Билим базасын сиздин суроо-талабыңыз боюнча жаңылайбыз. All-in-One'до өзгөрүүлөр дароо бардык каналдарда иштейт." },
                 { type: "h2", id: "komu", text: "Бул кимге өзгөчө пайдалуу" },
                 { type: "p", text: "Мессенджерде бир түрдүү суроолор көп болгон бизнеске: «канча турат», «барбы», «кантип жазылам», «кайда жайгашкансыздар». Типтүү суроолорду бот жабат, ал эми команда татаал өтүнмөлөр менен алектенет." },
-                { type: "callout", tone: "good", title: "Баштайлыбы?", text: "Кардарлар эң көп кандай суроолорду беришерин айтыңыз — бот аларга кантип жооп берерин көрсөтөбүз." },
             ],
         },
     },

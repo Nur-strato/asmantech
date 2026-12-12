@@ -8,17 +8,18 @@ export const tildaVsCode: BlogPost = {
     service: { href: "/solutions/web-dev", label: { ru: "Разработка сайтов", en: "Website development", kg: "Сайт иштеп чыгуу" } },
     locales: {
         ru: {
-            title: "Tilda или сайт на коде: честное сравнение",
+            title: "Tilda или сайт на коде: что выбрать",
             description:
-                "Когда конструктор вроде Tilda — разумный выбор, а когда сайт лучше писать кодом. Без страшилок: плюсы и минусы обоих вариантов, таблица для решения за минуту.",
+                "Когда конструктор вроде Tilda — разумный выбор, а когда сайт лучше писать кодом. Плюсы и минусы обоих вариантов и таблица для решения за минуту.",
             tldr: [
                 "Конструктор хорош, чтобы **быстро проверить идею** и обойтись без разработчика.",
                 "Код выигрывает, когда важны **скорость, своя логика, интеграции и владение сайтом**.",
                 "Мы пишем сайты кодом — но если у вас уже Tilda, мы всё равно можем настроить её SEO.",
                 "Таблица ниже поможет решить за минуту.",
             ],
+            cta: "Расскажите о задаче — на бесплатной консультации разберём, что выгоднее именно вам. Базовый сайт на коде у нас стоит от 15 000 сом.",
             blocks: [
-                { type: "p", text: "Мы студия разработки, поэтому от нас ждут ответа «только код». Но честный ответ — «зависит от задачи». Конструкторы появились не зря, и в некоторых ситуациях они правда удобнее." },
+                { type: "p", text: "Мы студия разработки, поэтому от нас ждут ответа «только код». Но на самом деле всё зависит от задачи. Конструкторы появились не зря, и в некоторых ситуациях они правда удобнее." },
                 { type: "h2", id: "kogda-konstruktor", text: "Когда конструктор — нормальный выбор" },
                 {
                     type: "list",
@@ -54,21 +55,21 @@ export const tildaVsCode: BlogPost = {
                 },
                 { type: "h2", id: "pochemu-my-kod", text: "Почему мы сами пишем только кодом" },
                 { type: "p", text: "Наши гарантии — скорость 90+, передача кода, исправление ошибок 365 дней — возможны только когда мы контролируем весь код. На чужой платформе мы не можем за это отвечать. Поэтому сайты на конструкторах мы не собираем, но **SEO-оптимизацию уже готового сайта на конструкторе** делаем: настраиваем всё, что позволяет платформа." },
-                { type: "callout", tone: "good", title: "Не уверены?", text: "Расскажите о задаче — на бесплатной консультации разберём, что выгоднее именно вам. Базовый сайт на коде у нас стоит от 15 000 сом." },
             ],
         },
         en: {
-            title: "Tilda or a Coded Website: An Honest Comparison",
+            title: "Tilda or a Coded Website: Which to Choose",
             description:
-                "When a builder like Tilda is a sensible choice and when a site is better coded. Pros and cons of both, no scare tactics, plus a table to decide in a minute.",
+                "When a builder like Tilda is a sensible choice and when a site is better coded. Pros and cons of both, plus a table to decide in a minute.",
             tldr: [
                 "A builder is great for **testing an idea quickly** without a developer.",
                 "Code wins when **speed, custom logic, integrations and ownership** matter.",
                 "We build sites in code — but if you already have Tilda, we can still set up its SEO.",
                 "The table below helps you decide in a minute.",
             ],
+            cta: "Tell us about your task — in a free consultation we'll work out what's better for you. A basic coded site with us starts at 15,000 KGS.",
             blocks: [
-                { type: "p", text: "We're a development studio, so people expect us to say \"code only\". The honest answer is \"it depends on the task\". Website builders exist for a reason, and in some situations they really are more convenient." },
+                { type: "p", text: "We're a development studio, so people expect us to say \"code only\". In reality, it depends on the task. Website builders exist for a reason, and in some situations they really are more convenient." },
                 { type: "h2", id: "kogda-konstruktor", text: "When a builder is a fine choice" },
                 {
                     type: "list",
@@ -104,11 +105,10 @@ export const tildaVsCode: BlogPost = {
                 },
                 { type: "h2", id: "pochemu-my-kod", text: "Why we only build in code ourselves" },
                 { type: "p", text: "Our guarantees — 90+ speed, code handover, 365 days of bug fixes — are only possible when we control all of the code. On someone else's platform we can't stand behind them. So we don't build sites on builders, but we do **SEO optimization for existing builder sites**: we set up everything the platform allows." },
-                { type: "callout", tone: "good", title: "Not sure?", text: "Tell us about your task — in a free consultation we'll work out what's better for you. A basic coded site with us starts at 15,000 KGS." },
             ],
         },
         kg: {
-            title: "Tilda же код менен жазылган сайт: чынчыл салыштыруу",
+            title: "Tilda же код менен жазылган сайт: кайсынысын тандоо",
             description:
                 "Tilda сыяктуу конструктор качан акылдуу тандоо, сайтты качан код менен жазуу жакшы. Эки варианттын жакшы жана жаман жактары, бир мүнөттө чечүү таблицасы.",
             tldr: [
@@ -117,8 +117,9 @@ export const tildaVsCode: BlogPost = {
                 "Биз сайттарды код менен жазабыз — бирок сизде Tilda болсо, анын SEOсун баары бир тууралай алабыз.",
                 "Төмөнкү таблица бир мүнөттө чечүүгө жардам берет.",
             ],
+            cta: "Тапшырма жөнүндө айтып бериңиз — акысыз кеңешүүдө сизге эмне пайдалуу экенин талдайбыз. Бизде код менен жазылган базалык сайт 15 000 сомдон баштап турат.",
             blocks: [
-                { type: "p", text: "Биз иштеп чыгуу студиясыбыз, ошондуктан бизден «код гана» деген жоопту күтүшөт. Бирок чынчыл жооп — «тапшырмага жараша». Конструкторлор бекеринен пайда болгон эмес, айрым учурларда алар чындап ыңгайлуураак." },
+                { type: "p", text: "Биз иштеп чыгуу студиясыбыз, ошондуктан бизден «код гана» деген жоопту күтүшөт. Бирок чындыгында баары тапшырмага жараша. Конструкторлор бекеринен пайда болгон эмес, айрым учурларда алар чындап ыңгайлуураак." },
                 { type: "h2", id: "kogda-konstruktor", text: "Конструктор качан жакшы тандоо" },
                 {
                     type: "list",
@@ -154,7 +155,6 @@ export const tildaVsCode: BlogPost = {
                 },
                 { type: "h2", id: "pochemu-my-kod", text: "Эмне үчүн биз өзүбүз код менен гана жазабыз" },
                 { type: "p", text: "Биздин кепилдиктер — 90+ ылдамдык, кодду өткөрүп берүү, 365 күн каталарды оңдоо — бүт кодду көзөмөлдөгөндө гана мүмкүн. Башканын платформасында биз буга жооп бере албайбыз. Ошондуктан конструкторлордо сайт курбайбыз, бирок **конструктордогу даяр сайттын SEO-оптималдаштыруусун** жасайбыз: платформа мүмкүндүк берген баарын тууралайбыз." },
-                { type: "callout", tone: "good", title: "Ишенбей турасызбы?", text: "Тапшырма жөнүндө айтып бериңиз — акысыз кеңешүүдө сизге эмне пайдалуу экенин талдайбыз. Бизде код менен жазылган базалык сайт 15 000 сомдон баштап турат." },
             ],
         },
     },

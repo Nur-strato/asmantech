@@ -17,8 +17,9 @@ export const siteSpeed: BlogPost = {
                 "Нашли 4 причины. После исправлений таких страниц — **ноль**, средний LCP — **1,4 с**.",
                 "Ниже — что именно мешало и чек-лист для вашего сайта.",
             ],
+            cta: "Мы делаем аудит скорости за 2 дня: находим причины, даём план и делаем контрольный замер после исправлений.",
             blocks: [
-                { type: "p", text: "Мы делаем [аудиты скорости](/solutions/security-audit/performance-audit) для клиентов, поэтому было бы странно не проверить себя. Проверили — и нашли, что исправлять. Рассказываем честно, с цифрами." },
+                { type: "p", text: "Мы делаем [аудиты скорости](/solutions/security-audit/performance-audit) для клиентов, поэтому было бы странно не проверить себя. Проверили и нашли, что исправлять." },
                 { type: "h2", id: "kak-merili", text: "Как мы мерили" },
                 { type: "p", text: "Главная метрика — **LCP** (Largest Contentful Paint): через сколько секунд человек видит главный блок страницы. Google считает хорошим результат до 2,5 с, плохим — больше 4 с. Мы эмулировали недорогой телефон: медленный 4G (задержка 150 мс, 1,6 Мбит/с) и процессор в 4 раза слабее компьютера. Это стандартный мобильный профиль Google Lighthouse." },
                 {
@@ -48,7 +49,7 @@ export const siteSpeed: BlogPost = {
                     ],
                     caption: "Лабораторные замеры на эмуляции телефона. Данные реальных посетителей проверим в Google Search Console после выкладки.",
                 },
-                { type: "callout", tone: "warn", title: "Честная оговорка", text: "Это лабораторные цифры: каждый прогон немного отличается, а реальные посетители бывают и быстрее, и медленнее. Но разница «4 секунды против 1,5» — не погрешность." },
+                { type: "callout", tone: "warn", title: "Оговорка", text: "Это лабораторные цифры: каждый прогон немного отличается, а реальные посетители бывают и быстрее, и медленнее. Но разница «4 секунды против 1,5» — не погрешность." },
                 { type: "h2", id: "chek-list", text: "Проверьте свой сайт за 5 минут" },
                 {
                     type: "list",
@@ -59,7 +60,6 @@ export const siteSpeed: BlogPost = {
                         "Если есть анимации, видео или 3D на первом экране — проверьте, не ждёт ли текст их загрузки.",
                     ],
                 },
-                { type: "callout", tone: "good", title: "Хотите так же?", text: "Мы делаем аудит скорости за 2 дня: находим причины, даём план и делаем контрольный замер после исправлений." },
             ],
         },
         en: {
@@ -72,8 +72,9 @@ export const siteSpeed: BlogPost = {
                 "We found 4 causes. After the fixes there are **zero** such pages, and the average LCP is **1.4 s**.",
                 "Below: what was in the way, and a checklist for your own site.",
             ],
+            cta: "Our speed audit takes 2 days: we find the causes, give you a plan, and re-measure after the fixes.",
             blocks: [
-                { type: "p", text: "We run [speed audits](/solutions/security-audit/performance-audit) for clients, so it would be odd not to check ourselves. We did — and found things to fix. Here's the honest story, with numbers." },
+                { type: "p", text: "We run [speed audits](/solutions/security-audit/performance-audit) for clients, so it would be odd not to check ourselves. We did, and found things to fix." },
                 { type: "h2", id: "kak-merili", text: "How we measured" },
                 { type: "p", text: "The key metric is **LCP** (Largest Contentful Paint): how many seconds until a person sees the main block of the page. Google considers up to 2.5 s good and over 4 s poor. We emulated an inexpensive phone: slow 4G (150 ms latency, 1.6 Mbps) and a CPU four times slower than a laptop. That's Google Lighthouse's standard mobile profile." },
                 {
@@ -103,7 +104,7 @@ export const siteSpeed: BlogPost = {
                     ],
                     caption: "Lab measurements on an emulated phone. We'll check real-visitor data in Google Search Console after release.",
                 },
-                { type: "callout", tone: "warn", title: "An honest caveat", text: "These are lab numbers: every run differs slightly, and real visitors can be faster or slower. But \"4 seconds versus 1.5\" is not a rounding error." },
+                { type: "callout", tone: "warn", title: "A caveat", text: "These are lab numbers: every run differs slightly, and real visitors can be faster or slower. But \"4 seconds versus 1.5\" is not a rounding error." },
                 { type: "h2", id: "chek-list", text: "Check your own site in 5 minutes" },
                 {
                     type: "list",
@@ -114,7 +115,6 @@ export const siteSpeed: BlogPost = {
                         "If the first screen has animations, video or 3D — check that the text isn't waiting for them.",
                     ],
                 },
-                { type: "callout", tone: "good", title: "Want the same?", text: "Our speed audit takes 2 days: we find the causes, give you a plan, and re-measure after the fixes." },
             ],
         },
         kg: {
@@ -127,8 +127,9 @@ export const siteSpeed: BlogPost = {
                 "4 себеп таптык. Оңдоолордон кийин мындай баракчалар — **нөл**, орточо LCP — **1,4 с**.",
                 "Төмөндө — эмне тоскоол болгону жана сиздин сайт үчүн текшерүү тизмеси.",
             ],
+            cta: "Ылдамдык аудитин 2 күндө жасайбыз: себептерин табабыз, план беребиз жана оңдоолордон кийин контролдук өлчөө жүргүзөбүз.",
             blocks: [
-                { type: "p", text: "Биз кардарлар үчүн [ылдамдык аудиттерин](/solutions/security-audit/performance-audit) жасайбыз, ошондуктан өзүбүздү текшербей коюу таң калыштуу болмок. Текшердик — оңдой турган нерселерди таптык. Сандар менен чынчыл айтып беребиз." },
+                { type: "p", text: "Биз кардарлар үчүн [ылдамдык аудиттерин](/solutions/security-audit/performance-audit) жасайбыз, ошондуктан өзүбүздү текшербей коюу таң калыштуу болмок. Текшерип, оңдой турган нерселерди таптык." },
                 { type: "h2", id: "kak-merili", text: "Кантип өлчөдүк" },
                 { type: "p", text: "Негизги көрсөткүч — **LCP** (Largest Contentful Paint): адам баракчанын негизги блогун канча секунддан кийин көрөт. Google 2,5 с чейинки натыйжаны жакшы, 4 сек ашыгын начар деп эсептейт. Биз арзан телефонду эмуляциялап көрдүк: жай 4G (150 мс кечигүү, 1,6 Мбит/с) жана компьютерден 4 эсе алсыз процессор. Бул Google Lighthouse'тун стандарттык мобилдик профили." },
                 {
@@ -158,7 +159,7 @@ export const siteSpeed: BlogPost = {
                     ],
                     caption: "Телефондун эмуляциясындагы лабораториялык өлчөөлөр. Чыныгы келүүчүлөрдүн маалыматын жарыялагандан кийин Google Search Console'до текшеребиз.",
                 },
-                { type: "callout", tone: "warn", title: "Чынчыл эскертүү", text: "Булар лабораториялык сандар: ар бир өлчөө бир аз айырмаланат, чыныгы келүүчүлөр тезирээк да, жайыраак да болушу мүмкүн. Бирок «4 секундга каршы 1,5» — бул ката эмес." },
+                { type: "callout", tone: "warn", title: "Эскертүү", text: "Булар лабораториялык сандар: ар бир өлчөө бир аз айырмаланат, чыныгы келүүчүлөр тезирээк да, жайыраак да болушу мүмкүн. Бирок «4 секундга каршы 1,5» — бул ката эмес." },
                 { type: "h2", id: "chek-list", text: "Сайтыңызды 5 мүнөттө текшериңиз" },
                 {
                     type: "list",
@@ -169,7 +170,6 @@ export const siteSpeed: BlogPost = {
                         "Биринчи экранда анимация, видео же 3D болсо — текст алардын жүктөлүшүн күтүп жатпаганын текшериңиз.",
                     ],
                 },
-                { type: "callout", tone: "good", title: "Ушундай эле кылгыңыз келеби?", text: "Ылдамдык аудитин 2 күндө жасайбыз: себептерин табабыз, план беребиз жана оңдоолордон кийин контролдук өлчөө жүргүзөбүз." },
             ],
         },
     },

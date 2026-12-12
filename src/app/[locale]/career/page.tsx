@@ -101,8 +101,11 @@ export default async function CareerPage({ params }: Props) {
                         </Reveal>
                     </div>
 
-                    {/* Свежие статьи блога */}
-                    <section aria-label={BLOG_UI[normalizeLocale(locale)].latest} className={`${SHEET} mt-6 space-y-8 sm:space-y-10`}>
+                </main>
+                <PageFaq items={PAGE_FAQ["career"]} tone="home" />
+                {/* Свежие статьи блога — после FAQ */}
+                <section aria-label={BLOG_UI[normalizeLocale(locale)].latest} className={`${CONTAINER} mt-6`}>
+                    <div className={`${SHEET} space-y-8 sm:space-y-10`}>
                         <PanelHead
                             title={BLOG_UI[normalizeLocale(locale)].latest}
                             desc={BLOG_UI[normalizeLocale(locale)].lead}
@@ -117,9 +120,8 @@ export default async function CareerPage({ params }: Props) {
                                 </li>
                             ))}
                         </ul>
-                    </section>
-                </main>
-                <PageFaq items={PAGE_FAQ["career"]} tone="home" />
+                    </div>
+                </section>
             </ThemedPage>
         </TrScope>
     );

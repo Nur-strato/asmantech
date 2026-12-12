@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { ShieldCheck } from "lucide-react";
 import { getRouteMetadata, localizedUrl, normalizeLocale, SITE_URL } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { ItemListJsonLd, RouteJsonLd } from "@/components/seo/json-ld";
@@ -39,17 +38,13 @@ export default async function BlogIndexPage({ params }: Props) {
                 <Breadcrumbs routeKey="career-blog" locale={locale} />
                 <main className={`${CONTAINER} pt-28 sm:pt-32`}>
                     <div className={`${SHEET} space-y-10 sm:space-y-14`}>
-                        <header className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+                        <header>
                             <div className="reveal-in">
                                 <h1 className="text-balance text-[44px] font-semibold leading-[0.95] tracking-[-0.055em] text-home-fg sm:text-[64px] lg:text-[80px]">
                                     {H1[locale]}
                                 </h1>
                                 <p className="mt-5 max-w-[56ch] text-pretty text-[17px] leading-relaxed text-home-muted sm:text-[19px]">{ui.lead}</p>
                             </div>
-                            <span className="inline-flex items-center gap-2 justify-self-start rounded-full bg-home-raised px-4 py-2 text-[14px] font-semibold text-home-fg ring-1 ring-home-line/10 lg:justify-self-end">
-                                <ShieldCheck size={16} strokeWidth={2} aria-hidden="true" className="text-emerald-500" />
-                                {ui.honest}
-                            </span>
                         </header>
 
                         {featured && (

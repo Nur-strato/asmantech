@@ -17,6 +17,7 @@ export const websiteCost: BlogPost = {
                 "Срочно можно в 2 раза быстрее — это **+20%** к цене.",
                 "После договора цена не меняется, а за каждый день нашей просрочки — **скидка 10%**.",
             ],
+            cta: "Опишите задачу в двух предложениях — оценим бесплатно и назовём точную цену и срок.",
             blocks: [
                 { type: "p", text: "Вопрос «сколько стоит сайт» похож на «сколько стоит машина»: зависит от того, куда вы собираетесь ехать. Поэтому вместо «от и до» мы покажем, **за что именно** вы платите и где можно сэкономить без вреда для бизнеса." },
                 { type: "h2", id: "tarify", text: "Три уровня сайтов" },
@@ -64,7 +65,6 @@ export const websiteCost: BlogPost = {
                     ],
                 },
                 { type: "p", text: "Если мы ошиблись в оценке — это наши расходы, не ваши. Если продукт окажется некачественным — вернём деньги полностью. Все условия — на странице [гарантий](/guarantee)." },
-                { type: "callout", tone: "good", title: "Следующий шаг", text: "Опишите задачу в двух предложениях — оценим бесплатно и назовём точную цену и срок." },
             ],
         },
         en: {
@@ -77,6 +77,7 @@ export const websiteCost: BlogPost = {
                 "Urgent delivery is twice as fast for **+20%**.",
                 "Once signed, the price is fixed, and every day of delay on our side gives you a **10% discount**.",
             ],
+            cta: "Describe your task in two sentences — we'll estimate it for free and give you an exact price and timeline.",
             blocks: [
                 { type: "p", text: "Asking what a website costs is like asking what a car costs: it depends on where you're going. So instead of a vague range, here's **exactly what you pay for** and where you can save without hurting the business." },
                 { type: "h2", id: "tarify", text: "Three levels of websites" },
@@ -124,7 +125,6 @@ export const websiteCost: BlogPost = {
                     ],
                 },
                 { type: "p", text: "If we underestimated the work, that's our cost, not yours. If the product turns out poor quality, we refund in full. All terms are on the [guarantees](/guarantee) page." },
-                { type: "callout", tone: "good", title: "Next step", text: "Describe your task in two sentences — we'll estimate it for free and give you an exact price and timeline." },
             ],
         },
         kg: {
@@ -137,6 +137,7 @@ export const websiteCost: BlogPost = {
                 "Шашылыш — эки эсе тез, баага **+20%**.",
                 "Келишимден кийин баа өзгөрбөйт, ал эми биздин күнөөбүз менен кечиккен ар бир күн үчүн — **10% арзандатуу**.",
             ],
+            cta: "Тапшырманы эки сүйлөм менен жазыңыз — акысыз баалап, так баасын жана мөөнөтүн айтабыз.",
             blocks: [
                 { type: "p", text: "«Сайт канча турат?» деген суроо «унаа канча турат?» дегенге окшош: кайда барасыз, ошого жараша. Ошондуктан «тиги-бул» деп айтпастан, **эмне үчүн так төлөйсүз** жана бизнеске зыян келтирбей кайсы жерден үнөмдөөгө болорун көрсөтөбүз." },
                 { type: "h2", id: "tarify", text: "Сайттардын үч деңгээли" },
@@ -184,7 +185,6 @@ export const websiteCost: BlogPost = {
                     ],
                 },
                 { type: "p", text: "Эгер биз баалоодо жаңылсак — бул биздин чыгым, сиздики эмес. Эгер продукт сапатсыз болсо — акчаны толук кайтарабыз. Бардык шарттар [кепилдиктер](/guarantee) баракчасында." },
-                { type: "callout", tone: "good", title: "Кийинки кадам", text: "Тапшырманы эки сүйлөм менен жазыңыз — акысыз баалап, так баасын жана мөөнөтүн айтабыз." },
             ],
         },
     },

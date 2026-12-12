@@ -59,11 +59,9 @@ export const BLOG_UI: Record<Locale, {
     allPosts: string;
     readMore: string;
     ctaButton: string;
-    service: string;
     by: string;
     published: string;
     lead: string;
-    honest: string;
     latest: string;
 }> = {
     ru: {
@@ -77,11 +75,9 @@ export const BLOG_UI: Record<Locale, {
         allPosts: "Все статьи",
         readMore: "Читать",
         ctaButton: "Обсудить задачу",
-        service: "Услуга",
         by: "Команда Asman Tech",
         published: "Опубликовано",
-        lead: "Цены, скорость, честные сравнения — коротко и с цифрами. Пишем только то, что можем подтвердить.",
-        honest: "Только проверенные факты",
+        lead: "Цены, сроки, скорость сайтов и выбор решений. Коротко и с цифрами.",
         latest: "Новое в блоге",
     },
     en: {
@@ -95,11 +91,9 @@ export const BLOG_UI: Record<Locale, {
         allPosts: "All posts",
         readMore: "Read",
         ctaButton: "Discuss your task",
-        service: "Service",
         by: "Asman Tech team",
         published: "Published",
-        lead: "Pricing, speed, honest comparisons — short and with numbers. We only write what we can back up.",
-        honest: "Verified facts only",
+        lead: "Pricing, timelines, site speed and choosing solutions. Short and with numbers.",
         latest: "New on the blog",
     },
     kg: {
@@ -113,11 +107,9 @@ export const BLOG_UI: Record<Locale, {
         allPosts: "Бардык макалалар",
         readMore: "Окуу",
         ctaButton: "Тапшырманы талкуулоо",
-        service: "Кызмат",
         by: "Asman Tech командасы",
         published: "Жарыяланды",
-        lead: "Баалар, ылдамдык, чынчыл салыштыруулар — кыска жана сандар менен. Тастыктай алган нерсебизди гана жазабыз.",
-        honest: "Текшерилген фактылар гана",
+        lead: "Баалар, мөөнөттөр, сайттын ылдамдыгы жана чечим тандоо. Кыска жана сандар менен.",
         latest: "Блогдо жаңы",
     },
 };

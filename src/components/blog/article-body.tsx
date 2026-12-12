@@ -1,14 +1,11 @@
-import { ArrowRight, CircleAlert, Info, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { BlogBlock } from "@/data/blog";
 import { RichText } from "./rich-text";
 
-const CALLOUT = {
-    info: { icon: Info, cls: "bg-home-raised ring-home-line/10", iconCls: "text-home-fg" },
-    warn: { icon: CircleAlert, cls: "bg-amber-500/[0.08] ring-amber-500/25", iconCls: "text-amber-500" },
-    good: { icon: Sparkles, cls: "bg-emerald-500/[0.08] ring-emerald-500/25", iconCls: "text-emerald-600" },
-} as const;
-
-/** Тело статьи: каждый тип блока со своей вёрсткой. Цвета — токены home-* (светлая и тёмная тема). */
+/**
+ * Тело статьи. Стиль — как у всего сайта: чёрно-белый, без цветных акцентов и декоративных иконок.
+ * Цвета — токены home-* (светлая и тёмная тема).
+ */
 export function ArticleBody({ blocks }: { blocks: BlogBlock[] }) {
     return (
         <div className="space-y-7 text-[17px] leading-[1.75] text-home-fg/80 sm:text-[18px]">
@@ -30,27 +27,30 @@ export function ArticleBody({ blocks }: { blocks: BlogBlock[] }) {
                                 {b.text}
                             </h2>
                         );
-                    case "list": {
-                        const Tag = b.ordered ? "ol" : "ul";
-                        return (
-                            <Tag key={i} className="space-y-3.5">
+                    case "list":
+                        return b.ordered ? (
+                            <ol key={i} className="space-y-4">
                                 {b.items.map((item, j) => (
                                     <li key={j} className="flex gap-4">
-                                        {b.ordered ? (
-                                            <span className="mt-[3px] grid size-7 shrink-0 place-items-center rounded-full bg-home-fg font-mono text-[13px] font-semibold text-home-sheet">
-                                                {j + 1}
-                                            </span>
-                                        ) : (
-                                            <ArrowRight size={18} strokeWidth={2.2} aria-hidden="true" className="mt-[6px] shrink-0 text-home-fg" />
-                                        )}
+                                        <span className="w-6 shrink-0 font-semibold tabular-nums text-home-fg">{j + 1}.</span>
                                         <span className="text-pretty">
                                             <RichText text={item} />
                                         </span>
                                     </li>
                                 ))}
-                            </Tag>
+                            </ol>
+                        ) : (
+                            <ul key={i} className="space-y-3">
+                                {b.items.map((item, j) => (
+                                    <li key={j} className="flex gap-4">
+                                        <span aria-hidden="true" className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-home-fg" />
+                                        <span className="text-pretty">
+                                            <RichText text={item} />
+                                        </span>
+                                    </li>
+                                ))}
+                            </ul>
                         );
-                    }
                     case "table":
                         return (
                             <figure key={i} className="!my-10">
@@ -81,21 +81,15 @@ export function ArticleBody({ blocks }: { blocks: BlogBlock[] }) {
                                 {b.caption && <figcaption className="mt-3 text-[14px] leading-relaxed text-home-muted">{b.caption}</figcaption>}
                             </figure>
                         );
-                    case "callout": {
-                        const c = CALLOUT[b.tone];
-                        const Icon = c.icon;
+                    case "callout":
                         return (
-                            <aside key={i} className={`!my-10 flex gap-4 rounded-[22px] p-5 ring-1 sm:p-6 ${c.cls}`}>
-                                <Icon size={22} strokeWidth={2} aria-hidden="true" className={`mt-0.5 shrink-0 ${c.iconCls}`} />
-                                <div>
-                                    {b.title && <p className="font-semibold text-home-fg">{b.title}</p>}
-                                    <p className="mt-1 text-[16px] leading-relaxed sm:text-[17px]">
-                                        <RichText text={b.text} />
-                                    </p>
-                                </div>
+                            <aside key={i} className="!my-10 border-l-2 border-home-fg pl-5 sm:pl-6">
+                                {b.title && <p className="font-semibold text-home-fg">{b.title}</p>}
+                                <p className={b.title ? "mt-1" : ""}>
+                                    <RichText text={b.text} />
+                                </p>
                             </aside>
                         );
-                    }
                     case "stats":
                         return (
                             <ul key={i} className="!my-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -111,23 +105,23 @@ export function ArticleBody({ blocks }: { blocks: BlogBlock[] }) {
                         );
                     case "compare":
                         return (
-                            <figure key={i} className="!my-10 overflow-hidden rounded-[26px] bg-neutral-950 p-6 text-white ring-1 ring-white/10 sm:p-8">
+                            <figure key={i} className="!my-10 rounded-[22px] bg-home-raised p-6 ring-1 ring-home-line/10 sm:p-8">
                                 <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
                                     <div>
-                                        <span className="block font-mono text-[12px] uppercase tracking-[0.18em] text-neutral-500">{b.before.label}</span>
-                                        <span className="mt-2 block text-[52px] font-semibold leading-none tracking-[-0.05em] text-neutral-500 line-through decoration-2 tabular-nums sm:text-[68px]">
+                                        <span className="block text-[14px] text-home-muted">{b.before.label}</span>
+                                        <span className="mt-1 block text-[48px] font-semibold leading-none tracking-[-0.05em] text-home-muted tabular-nums sm:text-[60px]">
                                             {b.before.value}
                                         </span>
                                     </div>
-                                    <ArrowRight size={36} strokeWidth={1.6} aria-hidden="true" className="mb-2 text-neutral-500" />
+                                    <ArrowRight size={32} strokeWidth={1.6} aria-hidden="true" className="mb-2 text-home-subtle" />
                                     <div>
-                                        <span className="block font-mono text-[12px] uppercase tracking-[0.18em] text-emerald-400">{b.after.label}</span>
-                                        <span className="mt-2 block text-[52px] font-semibold leading-none tracking-[-0.05em] text-white tabular-nums sm:text-[68px]">
+                                        <span className="block text-[14px] text-home-fg">{b.after.label}</span>
+                                        <span className="mt-1 block text-[48px] font-semibold leading-none tracking-[-0.05em] text-home-fg tabular-nums sm:text-[60px]">
                                             {b.after.value}
                                         </span>
                                     </div>
                                 </div>
-                                <figcaption className="mt-5 text-[14px] leading-relaxed text-neutral-400">{b.caption}</figcaption>
+                                <figcaption className="mt-5 text-[14px] leading-relaxed text-home-muted">{b.caption}</figcaption>
                             </figure>
                         );
                 }

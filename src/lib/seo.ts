@@ -1386,23 +1386,23 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Блог: цены, скорость и честные разборы",
+                title: "Блог: цены, скорость и выбор решений",
                 description:
-                    "Блог IT-студии Asman Tech: сколько стоит сайт, как мы ускоряем сайты, Tilda или код, AI-чатботы для WhatsApp. Только проверенные факты.",
+                    "Блог IT-студии Asman Tech: сколько стоит сайт, как мы ускоряем сайты, Tilda или код, AI-чатботы для WhatsApp.",
                 keywords: ["блог веб-разработка", "сколько стоит сайт Бишкек", "ускорение сайта", "чатбот WhatsApp"],
                 crumb: "Блог",
             },
             en: {
-                title: "Blog: Pricing, Speed & Honest Breakdowns",
+                title: "Blog: Pricing, Speed & Choosing Solutions",
                 description:
-                    "The Asman Tech blog: what a website costs and why, how we make sites faster, Tilda vs custom code, AI chatbots for WhatsApp. Verified facts only.",
+                    "The Asman Tech blog: what a website costs and why, how we make sites faster, Tilda vs custom code, AI chatbots for WhatsApp.",
                 keywords: ["web development blog", "website cost Bishkek", "site speed", "WhatsApp chatbot"],
                 crumb: "Blog",
             },
             kg: {
-                title: "Блог: баалар, ылдамдык жана чынчыл талдоолор",
+                title: "Блог: баалар, ылдамдык жана чечим тандоо",
                 description:
-                    "Asman Tech блогу: сайт канча турат, сайттарды кантип тездетебиз, Tilda же код, WhatsApp үчүн AI-чатботтор. Текшерилген фактылар гана.",
+                    "Asman Tech блогу: сайт канча турат, сайттарды кантип тездетебиз, Tilda же код, WhatsApp үчүн AI-чатботтор.",
                 keywords: ["веб-иштеп чыгуу блогу", "сайт канча турат Бишкек", "сайтты тездетүү"],
                 crumb: "Блог",
             },
