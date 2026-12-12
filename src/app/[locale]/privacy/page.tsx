@@ -5,6 +5,7 @@ import { CONTAINER, SHEET } from "@/components/home/ui";
 import { getRouteMetadata, normalizeLocale } from "@/lib/seo";
 import { RouteJsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
+import { TrScope } from "@/i18n/tr-scope";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -92,31 +93,33 @@ export default async function PrivacyPage({ params }: Props) {
     const c = COPY[locale];
 
     return (
-        <ThemedPage>
-            <RouteJsonLd routeKey="privacy" locale={locale} pageType="WebPage" />
-            <Breadcrumbs routeKey="privacy" locale={locale} />
-            <main className={`${CONTAINER} pt-28 sm:pt-32`}>
-                <article className={`${SHEET} space-y-8`}>
-                    <header className="space-y-3 border-b border-home-line/10 pb-8">
-                        <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-home-subtle">{c.updated}</p>
-                        <h1 className="text-[36px] font-semibold leading-[1.02] tracking-[-0.045em] text-home-fg sm:text-[52px]">
-                            {c.title}
-                        </h1>
-                        <p className="max-w-3xl text-[16.5px] leading-relaxed text-home-muted sm:text-[18px]">{c.intro}</p>
-                    </header>
+        <TrScope route="privacy">
+            <ThemedPage>
+                <RouteJsonLd routeKey="privacy" locale={locale} pageType="WebPage" />
+                <Breadcrumbs routeKey="privacy" locale={locale} />
+                <main className={`${CONTAINER} pt-28 sm:pt-32`}>
+                    <article className={`${SHEET} space-y-8`}>
+                        <header className="space-y-3 border-b border-home-line/10 pb-8">
+                            <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-home-subtle">{c.updated}</p>
+                            <h1 className="text-[36px] font-semibold leading-[1.02] tracking-[-0.045em] text-home-fg sm:text-[52px]">
+                                {c.title}
+                            </h1>
+                            <p className="max-w-3xl text-[16.5px] leading-relaxed text-home-muted sm:text-[18px]">{c.intro}</p>
+                        </header>
 
-                    <div className="max-w-3xl space-y-8">
-                        {c.sections.map((sec) => (
-                            <section key={sec.h} className="space-y-2.5">
-                                <h2 className="text-[21px] font-semibold tracking-[-0.025em] text-home-fg sm:text-[24px]">
-                                    {sec.h}
-                                </h2>
-                                <p className="text-[15.5px] leading-relaxed text-home-muted sm:text-[17px]">{sec.p}</p>
-                            </section>
-                        ))}
-                    </div>
-                </article>
-            </main>
-        </ThemedPage>
+                        <div className="max-w-3xl space-y-8">
+                            {c.sections.map((sec) => (
+                                <section key={sec.h} className="space-y-2.5">
+                                    <h2 className="text-[21px] font-semibold tracking-[-0.025em] text-home-fg sm:text-[24px]">
+                                        {sec.h}
+                                    </h2>
+                                    <p className="text-[15.5px] leading-relaxed text-home-muted sm:text-[17px]">{sec.p}</p>
+                                </section>
+                            ))}
+                        </div>
+                    </article>
+                </main>
+            </ThemedPage>
+        </TrScope>
     );
 }

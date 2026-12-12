@@ -197,7 +197,7 @@ export function AuditServicePage({ slug }: { slug: AuditSlug }) {
             <ServiceHero
                 eyebrow="Audits"
                 num={a.num}
-                title={a.title}
+                title={a.heading}
                 description={a.description}
                 price={a.price}
                 facts={[

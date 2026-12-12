@@ -11,6 +11,7 @@ import dynamic from "next/dynamic";
 import { Check, Download, FileImage, Film, Hand, Box, RotateCw } from "lucide-react";
 import { useTr } from "@/i18n/tr";
 import { EASE, prefersReducedMotion } from "../seo-opt/shared";
+import { useDeferredMount } from "./three-scenes-lazy";
 
 // Ленивая загрузка Three.js для RobotLampCanvas (не раздувает First Load JS на всех 3D-страницах)
 const RobotLampCanvas = dynamic(() => import("./robot-lamp").then((m) => m.RobotLampCanvas), { ssr: false });
@@ -64,10 +65,12 @@ function Cube({ size, rotate }: { size: number; rotate?: { x: number; y: number 
 /** Разработка 3D-сайтов: живая 3D-сцена на Three.js — её можно вращать */
 export function SiteHeroVisual() {
     const tr = useTr();
+    // Первый экран: Three.js стартует после загрузки страницы, когда браузер свободен — текст и LCP не ждут WebGL
+    const ready = useDeferredMount(true);
     return (
         <div className="relative">
             <div className="h-[340px] w-full sm:h-[400px]">
-                <RobotLampCanvas />
+                {ready && <RobotLampCanvas />}
             </div>
             <span className="pointer-events-none absolute bottom-0 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/10 px-3 py-1.5 text-[12px] font-semibold text-neutral-200 ring-1 ring-white/15 backdrop-blur">
                 <Hand size={13} aria-hidden="true" />

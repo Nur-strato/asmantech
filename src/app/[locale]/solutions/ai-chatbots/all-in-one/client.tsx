@@ -106,7 +106,7 @@ function Hero() {
 
     return (
         <section className="space-y-10 sm:space-y-12">
-            <Reveal>
+            <Reveal immediate>
                 <Link
                     href={AI_BASE}
                     className={`group inline-flex items-center gap-2 rounded-full text-[14px] font-semibold text-neutral-500 transition-colors duration-300 hover:text-neutral-950 ${FOCUS}`}
@@ -118,7 +118,7 @@ function Hero() {
 
             <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
                 {/* Текст */}
-                <Reveal className="flex flex-col justify-center lg:col-span-5">
+                <Reveal immediate className="flex flex-col justify-center lg:col-span-5">
                     <ChannelLogo id="all-in-one" size={40} ring="ring-white" />
 
                     <h1 className="mt-8 text-[52px] font-semibold leading-[0.95] tracking-[-0.055em] text-neutral-950 sm:text-[80px] lg:text-[72px] xl:text-[88px]">
@@ -180,7 +180,7 @@ function Hero() {
                 </Reveal>
 
                 {/* Схема: 3 канала → 1 AI → 1 окно диалогов */}
-                <Reveal delay={120} className="lg:col-span-7">
+                <Reveal immediate delay={120} className="lg:col-span-7">
                     <div
                         ref={visualRef}
                         className="relative flex h-[220px] items-center justify-center overflow-hidden rounded-[28px] bg-neutral-950 min-[420px]:h-[250px] sm:h-[340px] md:h-[400px] lg:h-full lg:min-h-[560px]"

@@ -4,6 +4,7 @@ import { getRouteMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { RouteJsonLd } from "@/components/seo/json-ld";
 import SeoPromotionClient from "../seo-promotion";
+import { TrScope } from "@/i18n/tr-scope";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -16,10 +17,10 @@ export default async function Page({ params }: Props) {
     const { locale } = await params;
     setRequestLocale(locale);
     return (
-        <>
+        <TrScope route="solutions/seo-opt/seo-promotion">
             <RouteJsonLd routeKey="solutions-seo-promotion" locale={locale} />
             <Breadcrumbs routeKey="solutions-seo-promotion" locale={locale} />
             <SeoPromotionClient />
-        </>
+        </TrScope>
     );
 }

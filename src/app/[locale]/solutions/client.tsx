@@ -156,7 +156,7 @@ export default function Solutions() {
                         </div>
 
                         <h1 className="text-[48px] xs:text-[56px] sm:text-7xl lg:text-[96px] font-semibold tracking-[-0.055em] leading-[0.92] text-neutral-950">
-                            {tr("ASMAN TECH")}
+                            <span className="whitespace-nowrap">{tr("IT-решения")}</span> {tr("под ключ")}
                         </h1>
                     </div>
 

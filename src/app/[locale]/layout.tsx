@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Header } from "@/components/sections/header";
@@ -10,6 +10,8 @@ import { fontVariables } from "@/app/fonts";
 import { HOME_THEME_SCRIPT } from "@/lib/home-theme-script";
 import { BRAND, LOCALE_SEO, SEO_ROUTES, SITE_URL, normalizeLocale } from "@/lib/seo";
 import { SiteJsonLd } from "@/components/seo/json-ld";
+import { Analytics } from "@/components/seo/analytics";
+import { LayoutIntlProvider } from "@/i18n/tr-scope";
 
 type Props = {
     children: React.ReactNode;
@@ -127,13 +129,14 @@ export default async function LocaleLayout({ children, params }: Props) {
                 <SiteJsonLd locale={locale} />
             </head>
             <body className="min-h-screen flex flex-col bg-surface text-content font-sans antialiased selection:bg-ink selection:text-white">
-                <NextIntlClientProvider>
+                <LayoutIntlProvider>
                     <SmoothScrollProvider>
                         <Header />
                         <div className="flex-1">{children}</div>
                         <Footer />
                     </SmoothScrollProvider>
-                </NextIntlClientProvider>
+                </LayoutIntlProvider>
+                <Analytics />
             </body>
         </html>
     );

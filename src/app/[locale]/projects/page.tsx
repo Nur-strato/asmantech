@@ -5,6 +5,9 @@ import { ItemListJsonLd, RouteJsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { PROJECTS } from "@/data/projects";
 import PageClient from "./client";
+import { TrScope } from "@/i18n/tr-scope";
+import { PageFaq } from "@/components/faq/page-faq";
+import { PAGE_FAQ } from "@/data/faq";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -25,11 +28,12 @@ export default async function Page({ params }: Props) {
     }));
 
     return (
-        <>
+        <TrScope route="projects">
             <RouteJsonLd routeKey="projects" locale={locale} pageType="CollectionPage" />
             <Breadcrumbs routeKey="projects" locale={locale} />
             <ItemListJsonLd name={SEO_ROUTES.projects.locales[locale].title} items={items} />
             <PageClient />
-        </>
+            <PageFaq items={PAGE_FAQ["projects"]} />
+        </TrScope>
     );
 }

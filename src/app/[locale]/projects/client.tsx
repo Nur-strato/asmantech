@@ -119,7 +119,7 @@ export default function ProjectsPage() {
                 {/* Заголовок и подзаголовок */}
                 <div className="text-center max-w-4xl mx-auto space-y-4 sm:space-y-5">
                     <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[96px] font-bold tracking-[-0.045em] leading-[0.98] text-black">
-                        {tr("Our projects")}
+                        {tr("Portfolio & case studies")}
                     </h1>
                     <p className="text-black text-[22px] sm:text-[25px] lg:text-[26.5px] tracking-[-0.015em] font-normal max-w-3xl mx-auto leading-relaxed">
                         {tr("We help bring ideas to life and create digital products that work.")}

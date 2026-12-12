@@ -53,6 +53,7 @@ export function SiteJsonLd({ locale: rawLocale }: { locale: string }) {
                 "@type": "Organization",
                 "@id": ORG_ID,
                 name: BRAND.name,
+                alternateName: ["AsmanTech", "Asman Tech IT"],
                 legalName: BRAND.legalName,
                 url: SITE_URL,
                 logo: {
@@ -113,6 +114,8 @@ export function SiteJsonLd({ locale: rawLocale }: { locale: string }) {
                 "@id": WEBSITE_ID,
                 url: SITE_URL,
                 name: BRAND.name,
+                // Google использует name/alternateName для «названия сайта» в выдаче
+                alternateName: ["AsmanTech", "asmantech.com"],
                 description: homeCopy.description,
                 inLanguage: ["ru", "en", "ky"],
                 publisher: { "@id": ORG_ID },

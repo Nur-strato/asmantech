@@ -4,6 +4,7 @@ import { getRouteMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { RouteJsonLd } from "@/components/seo/json-ld";
 import { AuditServicePage } from "../audit-service";
+import { TrScope } from "@/i18n/tr-scope";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -17,10 +18,10 @@ export default async function Page({ params }: Props) {
     const { locale } = await params;
     setRequestLocale(locale);
     return (
-        <>
+        <TrScope route="solutions/security-audit/ui-ux-audit">
             <RouteJsonLd routeKey="solutions-audit-ui-ux" locale={locale} />
             <Breadcrumbs routeKey="solutions-audit-ui-ux" locale={locale} />
             <AuditServicePage slug="ui-ux-audit" />
-        </>
+        </TrScope>
     );
 }

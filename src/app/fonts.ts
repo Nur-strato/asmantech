@@ -13,12 +13,16 @@ export const fontSerif = Source_Serif_4({
     subsets: ["latin", "cyrillic", "cyrillic-ext"],
     variable: "--font-serif",
     display: "swap",
+    // Используется точечно (партнёры, отдельные кейсы) — не тратим на него канал при загрузке каждой страницы
+    preload: false,
 });
 
 export const fontMono = JetBrains_Mono({
     subsets: ["latin", "cyrillic", "cyrillic-ext"],
     variable: "--font-mono",
     display: "swap",
+    // Мелкие подписи и цифры: фолбэк-шрифт с подогнанными метриками до загрузки — без предзагрузки ~150 КБ
+    preload: false,
 });
 
 export const fontVariables = `${fontSans.variable} ${fontSerif.variable} ${fontMono.variable}`;

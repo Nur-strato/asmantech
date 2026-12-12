@@ -71,6 +71,8 @@ export function LocaleSwitcher({ className = "", dark = false }: { className?: s
                         key={l.code}
                         href={localizedPath(l.code, pathname)}
                         hrefLang={l.hreflang}
+                        // Не скачиваем EN/KG-версию страницы заранее при каждой загрузке (~20 КБ на язык)
+                        prefetch={false}
                         replace
                         onClick={() => setIsOpen(false)}
                         className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-[15px] transition-colors cursor-pointer ${

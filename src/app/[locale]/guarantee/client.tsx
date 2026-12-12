@@ -497,7 +497,7 @@ export default function Guarantee() {
                         </div>
 
                         <h1 className="text-[56px] xs:text-[64px] sm:text-[80px] lg:text-[112px] font-semibold tracking-[-0.055em] leading-[0.92] text-neutral-950">
-                            {tr("ГАРАНТИИ")}
+                            {tr("ГАРАНТИИ КАЧЕСТВА")}
                         </h1>
                     </div>
 

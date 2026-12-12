@@ -54,6 +54,8 @@ export interface AuditService {
     slug: AuditSlug;
     num: string;
     title: string;
+    /** H1 страницы услуги — с ключевым запросом на русском */
+    heading: string;
     description: string;
     format: string;
     /** Цена услуги, например «11 900 сом» */
@@ -89,6 +91,7 @@ export const AUDITS: AuditService[] = [
         slug: "code-audit",
         num: "01",
         title: "Code Audit",
+        heading: "Аудит кода",
         description: "Проверка качества кода и архитектуры: технический долг, ошибки и риски, которые мешают развивать проект.",
         format: "Разовая работа",
         price: "11 900 сом",
@@ -163,6 +166,7 @@ export const AUDITS: AuditService[] = [
         slug: "security-audit",
         num: "02",
         title: "Security Audit",
+        heading: "Аудит безопасности",
         description: "Поиск уязвимостей и проверка безопасности сайта, приложения и сервера — до того, как их найдут злоумышленники.",
         format: "Разовая работа",
         price: "29 900 сом",
@@ -242,6 +246,7 @@ export const AUDITS: AuditService[] = [
         slug: "performance-audit",
         num: "03",
         title: "Performance Audit",
+        heading: "Аудит скорости сайта",
         description: "Анализ скорости и производительности: находим, что замедляет загрузку и работу сайта или приложения.",
         format: "Разовая работа",
         price: "9 900 сом",
@@ -312,6 +317,7 @@ export const AUDITS: AuditService[] = [
         slug: "ui-ux-audit",
         num: "04",
         title: "UI/UX Audit",
+        heading: "UI/UX-аудит",
         description: "Проверка интерфейса и пользовательского опыта: находим, что мешает клиентам оставить заявку или купить.",
         format: "Разовая работа",
         price: "11 900 сом",

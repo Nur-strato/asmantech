@@ -176,12 +176,12 @@ function Hero() {
 
     return (
         <section className="space-y-10 sm:space-y-12">
-            <Reveal>
+            <Reveal immediate>
                 <BackLink href="/solutions/mobile-apps" label="Мобильные приложения" />
             </Reveal>
 
             <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-                <Reveal className="flex flex-col justify-center lg:col-span-6">
+                <Reveal immediate className="flex flex-col justify-center lg:col-span-6">
                     <span className="inline-flex w-fit items-center gap-2 rounded-full bg-neutral-100 py-1 pl-1 pr-3.5 text-[13px] font-semibold text-neutral-700 sm:text-[14px]">
                         <PlatformLogo id="android" size={22} />
                         Android App Development
@@ -230,7 +230,7 @@ function Hero() {
                     </div>
                 </Reveal>
 
-                <Reveal delay={120} className="lg:col-span-6">
+                <Reveal immediate delay={120} className="lg:col-span-6">
                     <div
                         ref={visualRef}
                         className="relative flex h-[300px] items-center justify-center overflow-hidden rounded-[28px] bg-neutral-950 min-[420px]:h-[340px] sm:h-[480px] md:h-[560px] lg:h-full lg:min-h-[600px]"

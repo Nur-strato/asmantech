@@ -90,7 +90,7 @@ function Hero() {
 
     return (
         <section className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-            <Reveal className="flex flex-col justify-center lg:col-span-6">
+            <Reveal immediate className="flex flex-col justify-center lg:col-span-6">
 
                 <h1 className="text-[50px] font-semibold leading-[0.95] tracking-[-0.055em] text-neutral-950 min-[400px]:text-[56px] sm:text-[84px] lg:text-[70px] xl:text-[88px] 2xl:text-[100px]">
                     {tr("Хостинг")}
@@ -118,7 +118,7 @@ function Hero() {
                 </div>
             </Reveal>
 
-            <Reveal delay={120} className="lg:col-span-6">
+            <Reveal immediate delay={120} className="lg:col-span-6">
                 <div className="relative flex h-full items-center justify-center overflow-hidden rounded-[28px] bg-neutral-950 px-5 py-12 sm:py-16 lg:min-h-[480px]">
                     <div aria-hidden className="absolute inset-0" style={gridLines("center")} />
                     <div className="relative w-full flex justify-center">

@@ -86,8 +86,26 @@ export function useCountUp(target: number, run: boolean, duration = 1500) {
 // ============================================================
 // ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ
 // ============================================================
-export function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
+export function Reveal({
+    children,
+    delay = 0,
+    className = "",
+    immediate = false,
+}: {
+    children: React.ReactNode;
+    delay?: number;
+    className?: string;
+    /** Первый экран: появляется CSS-анимацией сразу при загрузке, не дожидаясь JS (быстрый LCP) */
+    immediate?: boolean;
+}) {
     const [ref, shown] = useInView<HTMLDivElement>(0.12);
+    if (immediate) {
+        return (
+            <div className={`reveal-in ${className}`} style={{ animationDelay: `${delay}ms` }}>
+                {children}
+            </div>
+        );
+    }
     return (
         <div
             ref={ref}
@@ -201,7 +219,7 @@ export function ServiceHero({
     return (
         <section className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Текст */}
-            <Reveal className="flex flex-col lg:col-span-7">
+            <Reveal immediate className="flex flex-col lg:col-span-7">
                 <div className="flex items-center gap-3">
                     <span className="inline-flex items-center gap-2 rounded-full bg-neutral-100 px-3.5 py-1.5 text-[13px] font-semibold text-neutral-700 sm:text-[14px]">
                         {tr(eyebrow)}
@@ -261,7 +279,7 @@ export function ServiceHero({
             </Reveal>
 
             {/* Визуал */}
-            <Reveal delay={120} className="lg:col-span-5">
+            <Reveal immediate delay={120} className="lg:col-span-5">
                 <div className="group relative flex h-full min-h-[380px] items-center justify-center overflow-hidden rounded-[28px] bg-neutral-950 p-6 sm:min-h-[460px] sm:p-10">
                     <div aria-hidden className="absolute inset-0" style={gridLines("center")} />
                     <div

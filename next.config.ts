@@ -14,6 +14,14 @@ const nextConfig: NextConfig = {
             },
         ],
     },
+    // Русский живёт без префикса. Иначе next-intl отвечает на /ru временным 307 — делаем постоянный 308,
+    // чтобы поисковики склеили /ru/... с основными адресами.
+    async redirects() {
+        return [
+            { source: "/ru", destination: "/", permanent: true },
+            { source: "/ru/:path*", destination: "/:path*", permanent: true },
+        ];
+    },
     async headers() {
         const securityHeaders = [
             { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },

@@ -286,7 +286,7 @@ export default function ThreeInteractivePage() {
 
             {/* 01 / НАШИ УСЛУГИ */}
             <section className="space-y-14 sm:space-y-20">
-                <SectionHeader num="01" label="Наши услуги" title="3D Interactive" muted="сайты, товары и интерьеры" as="h1" />
+                <SectionHeader num="01" label="Наши услуги" title="3D-визуализация" muted="сайты, товары и интерьеры" as="h1" />
 
                 <ServiceCards />
             </section>

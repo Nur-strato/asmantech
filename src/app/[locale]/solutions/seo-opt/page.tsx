@@ -4,6 +4,9 @@ import { getRouteMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { RouteJsonLd } from "@/components/seo/json-ld";
 import PageClient from "./client";
+import { TrScope } from "@/i18n/tr-scope";
+import { PageFaq } from "@/components/faq/page-faq";
+import { PAGE_FAQ } from "@/data/faq";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -16,10 +19,11 @@ export default async function Page({ params }: Props) {
     const { locale } = await params;
     setRequestLocale(locale);
     return (
-        <>
+        <TrScope route="solutions/seo-opt">
             <RouteJsonLd routeKey="solutions-seo-opt" locale={locale} />
             <Breadcrumbs routeKey="solutions-seo-opt" locale={locale} />
             <PageClient />
-        </>
+            <PageFaq items={PAGE_FAQ["solutions/seo-opt"]} />
+        </TrScope>
     );
 }

@@ -114,8 +114,26 @@ export function useInView<T extends Element>(threshold = 0.35) {
     return [ref, inView] as const;
 }
 
-export function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
+export function Reveal({
+    children,
+    delay = 0,
+    className = "",
+    immediate = false,
+}: {
+    children: React.ReactNode;
+    delay?: number;
+    className?: string;
+    /** Первый экран: появляется CSS-анимацией сразу при загрузке, не дожидаясь JS (быстрый LCP) */
+    immediate?: boolean;
+}) {
     const [ref, shown] = useInView<HTMLDivElement>(0.12);
+    if (immediate) {
+        return (
+            <div className={`reveal-in ${className}`} style={{ animationDelay: `${delay}ms` }}>
+                {children}
+            </div>
+        );
+    }
     return (
         <div
             ref={ref}

@@ -49,7 +49,7 @@ export default function AdminPanelPage() {
                     </div>
 
                     <h1 className="font-sans font-black text-6xl sm:text-8xl lg:text-[100px] tracking-[-0.045em] leading-[0.93] text-content">
-                        {tr("Меняйте сайт сами.")} <br />
+                        {tr("Админ-панель для сайта.")} <br />
                         <span className="text-content-subtle font-normal">{tr("Без программистов.")}</span>
                     </h1>
 

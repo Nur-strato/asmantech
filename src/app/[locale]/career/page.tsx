@@ -8,6 +8,9 @@ import { ThemedPage } from "@/components/home/themed-page";
 import { GlowLink } from "@/components/home/glow-link";
 import { Reveal } from "@/components/home/reveal";
 import { CARD, CONTAINER, DARK_CARD, DarkCardBackdrop, EASE, FOCUS, PrimaryButton, SHEET } from "@/components/home/ui";
+import { TrScope } from "@/i18n/tr-scope";
+import { PageFaq } from "@/components/faq/page-faq";
+import { PAGE_FAQ } from "@/data/faq";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -31,69 +34,72 @@ export default async function CareerPage({ params }: Props) {
     const t = await getTranslations({ locale, namespace: "Career" });
 
     return (
-        <ThemedPage>
-            <RouteJsonLd routeKey="career" locale={locale} pageType="WebPage" />
-            <Breadcrumbs routeKey="career" locale={locale} />
-            <main className={`${CONTAINER} pt-28 sm:pt-32`}>
-                <div className={`${SHEET} space-y-10 sm:space-y-12`}>
-                    <div>
-                        <h1 className="text-balance text-[44px] font-semibold leading-[0.95] tracking-[-0.055em] text-home-fg sm:text-[64px] lg:text-[80px]">
-                            {t("title")}
-                        </h1>
-                        <p className="mt-4 max-w-[52ch] text-pretty text-[17px] leading-relaxed text-home-muted sm:text-[19px]">{t("lead")}</p>
-                    </div>
-
-                    <ul className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-3">
-                        {SECTIONS.map(({ id, key, icon: Icon, href }, i) => {
-                            const featured = i === 0;
-                            return (
-                                <li key={id} id={id} className="scroll-mt-28">
-                                    <Reveal delay={i * 80} className="h-full">
-                                        <GlowLink
-                                            href={href}
-                                            dark={featured}
-                                            className={`flex h-full min-h-[260px] flex-col p-6 sm:min-h-[300px] sm:p-8 ${featured ? DARK_CARD : `${CARD} text-home-fg`} ${FOCUS}`}
-                                        >
-                                            {featured && <DarkCardBackdrop />}
-                                            <Icon size={28} strokeWidth={1.6} aria-hidden="true" className={`relative ${featured ? "text-white" : "text-home-fg"}`} />
-                                            <span
-                                                className={`relative mt-auto block pt-12 text-[26px] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-[30px] ${
-                                                    featured ? "text-white" : ""
-                                                }`}
-                                            >
-                                                {t(`${key}Title`)}
-                                            </span>
-                                            <span className={`relative mt-2 block text-[15px] leading-snug sm:text-[16px] ${featured ? "text-neutral-400" : "text-home-muted"}`}>
-                                                {t(`${key}Text`)}
-                                            </span>
-                                            {/* Что произойдёт по нажатию — сразу видно, куда ведёт карточка */}
-                                            <span
-                                                className={`relative mt-6 flex items-center justify-between gap-3 border-t pt-4 text-[15px] font-semibold sm:text-[16px] ${
-                                                    featured ? "border-white/10 text-white" : "border-home-line/10 text-home-fg"
-                                                }`}
-                                            >
-                                                {t(`${key}Action`)}
-                                                <ArrowRight
-                                                    size={18}
-                                                    strokeWidth={2}
-                                                    aria-hidden="true"
-                                                    className={`transition-transform duration-500 ${EASE} group-hover:translate-x-1`}
-                                                />
-                                            </span>
-                                        </GlowLink>
-                                    </Reveal>
-                                </li>
-                            );
-                        })}
-                    </ul>
-
-                    <Reveal>
-                        <div className="flex justify-start">
-                            <PrimaryButton href="/contacts">{t("cta")}</PrimaryButton>
+        <TrScope route="career">
+            <ThemedPage>
+                <RouteJsonLd routeKey="career" locale={locale} pageType="WebPage" />
+                <Breadcrumbs routeKey="career" locale={locale} />
+                <main className={`${CONTAINER} pt-28 sm:pt-32`}>
+                    <div className={`${SHEET} space-y-10 sm:space-y-12`}>
+                        <div>
+                            <h1 className="text-balance text-[44px] font-semibold leading-[0.95] tracking-[-0.055em] text-home-fg sm:text-[64px] lg:text-[80px]">
+                                {t("title")}
+                            </h1>
+                            <p className="mt-4 max-w-[52ch] text-pretty text-[17px] leading-relaxed text-home-muted sm:text-[19px]">{t("lead")}</p>
                         </div>
-                    </Reveal>
-                </div>
-            </main>
-        </ThemedPage>
+
+                        <ul className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-3">
+                            {SECTIONS.map(({ id, key, icon: Icon, href }, i) => {
+                                const featured = i === 0;
+                                return (
+                                    <li key={id} id={id} className="scroll-mt-28">
+                                        <Reveal delay={i * 80} className="h-full">
+                                            <GlowLink
+                                                href={href}
+                                                dark={featured}
+                                                className={`flex h-full min-h-[260px] flex-col p-6 sm:min-h-[300px] sm:p-8 ${featured ? DARK_CARD : `${CARD} text-home-fg`} ${FOCUS}`}
+                                            >
+                                                {featured && <DarkCardBackdrop />}
+                                                <Icon size={28} strokeWidth={1.6} aria-hidden="true" className={`relative ${featured ? "text-white" : "text-home-fg"}`} />
+                                                <span
+                                                    className={`relative mt-auto block pt-12 text-[26px] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-[30px] ${
+                                                        featured ? "text-white" : ""
+                                                    }`}
+                                                >
+                                                    {t(`${key}Title`)}
+                                                </span>
+                                                <span className={`relative mt-2 block text-[15px] leading-snug sm:text-[16px] ${featured ? "text-neutral-400" : "text-home-muted"}`}>
+                                                    {t(`${key}Text`)}
+                                                </span>
+                                                {/* Что произойдёт по нажатию — сразу видно, куда ведёт карточка */}
+                                                <span
+                                                    className={`relative mt-6 flex items-center justify-between gap-3 border-t pt-4 text-[15px] font-semibold sm:text-[16px] ${
+                                                        featured ? "border-white/10 text-white" : "border-home-line/10 text-home-fg"
+                                                    }`}
+                                                >
+                                                    {t(`${key}Action`)}
+                                                    <ArrowRight
+                                                        size={18}
+                                                        strokeWidth={2}
+                                                        aria-hidden="true"
+                                                        className={`transition-transform duration-500 ${EASE} group-hover:translate-x-1`}
+                                                    />
+                                                </span>
+                                            </GlowLink>
+                                        </Reveal>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+
+                        <Reveal>
+                            <div className="flex justify-start">
+                                <PrimaryButton href="/contacts">{t("cta")}</PrimaryButton>
+                            </div>
+                        </Reveal>
+                    </div>
+                </main>
+                <PageFaq items={PAGE_FAQ["career"]} tone="home" />
+            </ThemedPage>
+        </TrScope>
     );
 }

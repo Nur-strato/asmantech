@@ -8,6 +8,7 @@ import { Guarantees } from "@/components/home/guarantees";
 import { ContactCta } from "@/components/home/contact-cta";
 import { TrustedBy } from "@/components/sections/trusted-by";
 import { getRouteMetadata } from "@/lib/seo";
+import { TrScope } from "@/i18n/tr-scope";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -22,18 +23,20 @@ export default async function Home({ params }: Props) {
     setRequestLocale(locale);
 
     return (
-        <main className="home w-full overflow-x-clip pb-0">
-            <Hero />
-            <div className="mt-16 sm:mt-20">
-                <TrustedBy />
-            </div>
-            <div className="mt-16 space-y-8 pb-20 sm:mt-24 sm:space-y-12 sm:pb-28 lg:space-y-16">
-                <Services />
-                <Work />
-                <Process />
-                <Guarantees />
-                <ContactCta />
-            </div>
-        </main>
+        <TrScope route="">
+            <main className="home w-full overflow-x-clip pb-0">
+                <Hero />
+                <div className="mt-16 sm:mt-20">
+                    <TrustedBy />
+                </div>
+                <div className="mt-16 space-y-8 pb-20 sm:mt-24 sm:space-y-12 sm:pb-28 lg:space-y-16">
+                    <Services />
+                    <Work />
+                    <Process />
+                    <Guarantees />
+                    <ContactCta />
+                </div>
+            </main>
+        </TrScope>
     );
 }

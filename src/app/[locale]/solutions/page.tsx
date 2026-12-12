@@ -4,6 +4,9 @@ import { SEO_ROUTES, getRouteMetadata, localizedUrl, normalizeLocale } from "@/l
 import { ItemListJsonLd, RouteJsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import PageClient from "./client";
+import { TrScope } from "@/i18n/tr-scope";
+import { PageFaq } from "@/components/faq/page-faq";
+import { PAGE_FAQ } from "@/data/faq";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -40,11 +43,12 @@ export default async function Page({ params }: Props) {
     });
 
     return (
-        <>
+        <TrScope route="solutions">
             <RouteJsonLd routeKey="solutions" locale={locale} pageType="CollectionPage" />
             <Breadcrumbs routeKey="solutions" locale={locale} />
             <ItemListJsonLd name={SEO_ROUTES.solutions.locales[locale].title} items={items} />
             <PageClient />
-        </>
+            <PageFaq items={PAGE_FAQ["solutions"]} />
+        </TrScope>
     );
 }

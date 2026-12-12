@@ -6,6 +6,7 @@ import { translate } from "@/i18n/tr";
 import { ALL_LOCALES, BRAND, buildPageMetadata, normalizeLocale, unpackTrDict } from "@/lib/seo";
 import { ProjectJsonLd } from "@/components/seo/json-ld";
 import { ProjectView } from "./project-view";
+import { TrScope } from "@/i18n/tr-scope";
 
 /* /projects/<slug>: полноценная видимая страница кейса (задача, решение, результат, стек)
    + встроенный Interactive Demo и кнопка полноэкранного режима. Проекты — src/data/projects.ts */
@@ -98,7 +99,7 @@ export default async function Page({ params }: Props) {
     const description = localizedProjectDescription(locale, p.title, summaryText);
 
     return (
-        <>
+        <TrScope route="projects/[slug]">
             <ProjectJsonLd
                 locale={locale}
                 slug={p.slug}
@@ -110,6 +111,6 @@ export default async function Page({ params }: Props) {
                 externalUrl={p.link}
             />
             <ProjectView slug={slug} />
-        </>
+        </TrScope>
     );
 }

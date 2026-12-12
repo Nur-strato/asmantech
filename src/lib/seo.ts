@@ -1575,6 +1575,8 @@ export function getRouteMetadata(routeKey: StaticRouteKey, rawLocale: string): M
         keywords: copy.keywords,
         absoluteTitle: entry.absoluteTitle,
         indexedLocales: entry.indexedLocales,
+        // Своя OG-картинка у каждой страницы (src/app/og/[file]/route.tsx); у главной — фирменная og-image.png
+        ...(routeKey === "home" ? {} : { image: `/og/${routeKey}.${locale}.png`, imageAlt: copy.title }),
     });
 }
 

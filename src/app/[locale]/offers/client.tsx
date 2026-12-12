@@ -599,7 +599,7 @@ export default function OffersPage() {
 
                 {/* ================= ШАПКА ================= */}
                 <h1 className="text-[30px] min-[375px]:text-[34px] xs:text-[36px] sm:text-[56px] md:text-[64px] lg:text-[84px] xl:text-[96px] font-semibold leading-[0.92] tracking-[-0.055em] text-home-fg">
-                    {tr("Спецпредложения")}
+                    {tr("Акции и скидки")}
                 </h1>
 
                 {/* ================= ВЫБОР: 3 КАРТОЧКИ ================= */}
