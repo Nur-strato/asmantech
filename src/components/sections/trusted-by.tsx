@@ -23,8 +23,9 @@ const TRUSTED_BRANDS: TrustedBrand[] = [
         id: "konurat",
         logo: (
             <div className="flex items-center gap-2.5 leading-none">
-                <BrandImg src="/images/partners/konurat.png" alt="" width={337} height={237} className="h-7 sm:h-8" />
-                <span className="flex flex-col leading-none text-content">
+                <BrandImg src="/images/partners/konurat.png" alt="Konurat Construction" width={337} height={237} className="h-7 sm:h-8" />
+                {/* Название уже в alt логотипа — текст рядом скрываем от экранных дикторов, чтобы не читалось дважды */}
+                <span aria-hidden="true" className="flex flex-col leading-none text-content">
                     <span className="font-sans text-xs font-semibold uppercase leading-none tracking-[0.14em] sm:text-sm">Konurat</span>
                     <span className="mt-1 font-sans text-[8px] font-medium uppercase leading-none tracking-[0.2em] sm:text-[9px]">Construction</span>
                 </span>

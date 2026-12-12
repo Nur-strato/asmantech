@@ -540,7 +540,7 @@ export function Header() {
                                 <div className="relative flex h-[29px] w-[118px] items-center sm:h-[34px] sm:w-[134px]">
                                     <Image
                                         src="/images/logo.png?v=2"
-                                        alt=""
+                                        alt="Asman Tech"
                                         fill
                                         priority
                                         sizes="(max-width: 640px) 136px, 158px"
