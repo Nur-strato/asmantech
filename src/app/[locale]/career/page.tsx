@@ -7,10 +7,13 @@ import { RouteJsonLd } from "@/components/seo/json-ld";
 import { ThemedPage } from "@/components/home/themed-page";
 import { GlowLink } from "@/components/home/glow-link";
 import { Reveal } from "@/components/home/reveal";
-import { CARD, CONTAINER, DARK_CARD, DarkCardBackdrop, EASE, FOCUS, PrimaryButton, SHEET } from "@/components/home/ui";
+import { CARD, CONTAINER, DARK_CARD, DarkCardBackdrop, EASE, FOCUS, GhostButton, PanelHead, PrimaryButton, SHEET } from "@/components/home/ui";
 import { TrScope } from "@/i18n/tr-scope";
 import { PageFaq } from "@/components/faq/page-faq";
 import { PAGE_FAQ } from "@/data/faq";
+import { BLOG_BASE, BLOG_POSTS, BLOG_UI } from "@/data/blog";
+import { PostCard } from "@/components/blog/post-card";
+import { normalizeLocale } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -97,6 +100,24 @@ export default async function CareerPage({ params }: Props) {
                             </div>
                         </Reveal>
                     </div>
+
+                    {/* Свежие статьи блога */}
+                    <section aria-label={BLOG_UI[normalizeLocale(locale)].latest} className={`${SHEET} mt-6 space-y-8 sm:space-y-10`}>
+                        <PanelHead
+                            title={BLOG_UI[normalizeLocale(locale)].latest}
+                            desc={BLOG_UI[normalizeLocale(locale)].lead}
+                            aside={<GhostButton href={BLOG_BASE}>{BLOG_UI[normalizeLocale(locale)].allPosts}</GhostButton>}
+                        />
+                        <ul className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3">
+                            {BLOG_POSTS.slice(0, 3).map((post, i) => (
+                                <li key={post.slug}>
+                                    <Reveal delay={i * 80} className="h-full">
+                                        <PostCard post={post} locale={normalizeLocale(locale)} headingLevel="h3" />
+                                    </Reveal>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
                 </main>
                 <PageFaq items={PAGE_FAQ["career"]} tone="home" />
             </ThemedPage>

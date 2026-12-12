@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { routing, type Locale } from "@/i18n/routing";
 import { ALL_LOCALES, LOCALE_SEO, SEO_ROUTES, SITE_URL, localizedUrl, type RouteSeoEntry } from "@/lib/seo";
 import { PROJECTS } from "@/data/projects";
+import { BLOG_BASE, BLOG_POSTS } from "@/data/blog";
 
 type ChangeFreq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
@@ -71,6 +72,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
                 project.cover.startsWith("/") ? toAbsoluteImageUrl(project.cover) : undefined
             )
         );
+    }
+
+    // 3. Статьи блога — с датой публикации/обновления статьи
+    for (const post of BLOG_POSTS) {
+        const modified = new Date(`${post.updated ?? post.date}T00:00:00.000Z`);
+        entries.push(
+            ...buildEntriesForLocales(`${BLOG_BASE}/${post.slug}`, ALL_LOCALES, 0.7, "monthly", [`${SITE_URL}/og/blog-${post.slug}.ru.png`]).map((e) => ({
+                ...e,
+                lastModified: modified,
+            })),
+        )
     }
 
     return entries;

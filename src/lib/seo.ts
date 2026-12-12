@@ -1378,6 +1378,36 @@ export const SEO_ROUTES = {
             },
         },
     },
+    "career-blog": {
+        path: "/career/blog",
+        parent: "career",
+        priority: 0.7,
+        changeFrequency: "weekly",
+        indexedLocales: ALL_LOCALES,
+        locales: {
+            ru: {
+                title: "Блог: цены, скорость и честные разборы",
+                description:
+                    "Блог IT-студии Asman Tech: сколько стоит сайт, как мы ускоряем сайты, Tilda или код, AI-чатботы для WhatsApp. Только проверенные факты.",
+                keywords: ["блог веб-разработка", "сколько стоит сайт Бишкек", "ускорение сайта", "чатбот WhatsApp"],
+                crumb: "Блог",
+            },
+            en: {
+                title: "Blog: Pricing, Speed & Honest Breakdowns",
+                description:
+                    "The Asman Tech blog: what a website costs and why, how we make sites faster, Tilda vs custom code, AI chatbots for WhatsApp. Verified facts only.",
+                keywords: ["web development blog", "website cost Bishkek", "site speed", "WhatsApp chatbot"],
+                crumb: "Blog",
+            },
+            kg: {
+                title: "Блог: баалар, ылдамдык жана чынчыл талдоолор",
+                description:
+                    "Asman Tech блогу: сайт канча турат, сайттарды кантип тездетебиз, Tilda же код, WhatsApp үчүн AI-чатботтор. Текшерилген фактылар гана.",
+                keywords: ["веб-иштеп чыгуу блогу", "сайт канча турат Бишкек", "сайтты тездетүү"],
+                crumb: "Блог",
+            },
+        },
+    },
     "career-vacancies": {
         path: "/career/vacancies",
         parent: "career",

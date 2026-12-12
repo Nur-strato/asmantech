@@ -433,3 +433,56 @@ export function ItemListJsonLd({
     };
     return <JsonLdScript data={data} />;
 }
+
+/** Статья блога: BlogPosting + хлебные крошки (Главная → Карьера → Блог → статья) */
+export function BlogPostingJsonLd({
+    locale: rawLocale,
+    path,
+    title,
+    description,
+    image,
+    datePublished,
+    dateModified,
+    wordCount,
+}: {
+    locale: string;
+    path: string;
+    title: string;
+    description: string;
+    image: string;
+    datePublished: string;
+    dateModified: string;
+    wordCount: number;
+}) {
+    const locale = normalizeLocale(rawLocale);
+    const url = localizedUrl(locale, path);
+    const crumbs = [...getRouteBreadcrumbs("career-blog", locale), { name: title, url }];
+    const data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "@id": `${url}#breadcrumb`,
+                itemListElement: crumbs.map((item, idx) => ({ "@type": "ListItem", position: idx + 1, name: item.name, item: item.url })),
+            },
+            {
+                "@type": "BlogPosting",
+                "@id": `${url}#article`,
+                headline: title,
+                description,
+                url,
+                mainEntityOfPage: url,
+                image: image.startsWith("http") ? image : `${SITE_URL}${image}`,
+                datePublished,
+                dateModified,
+                inLanguage: LOCALE_SEO[locale].inLanguage,
+                wordCount,
+                author: { "@id": ORG_ID },
+                publisher: { "@id": ORG_ID },
+                isPartOf: { "@type": "Blog", "@id": `${localizedUrl(locale, "/career/blog")}#blog`, name: SEO_ROUTES["career-blog"].locales[locale].title },
+                breadcrumb: { "@id": `${url}#breadcrumb` },
+            },
+        ],
+    };
+    return <JsonLdScript data={data} />;
+}

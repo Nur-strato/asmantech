@@ -30,6 +30,7 @@ const COMPANY_LINKS = [
     { key: "guarantee", href: "/guarantee" },
     { key: "offers", href: "/offers" },
     { key: "career", href: "/career" },
+    { key: "blog", href: "/career/blog" },
     { key: "contacts", href: "/contacts" },
 ] as const;
 
