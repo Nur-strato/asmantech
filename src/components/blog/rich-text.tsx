@@ -1,10 +1,10 @@
 import { Fragment, type ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 
-/** Мини-разметка статей: **жирный** и [текст](/путь). Внутренние ссылки получают язык автоматически. */
+/** Мини-разметка статей: **жирный**, `код` и [текст](/путь). Внутренние ссылки получают язык автоматически. */
 export function RichText({ text }: { text: string }) {
     const parts: ReactNode[] = [];
-    const re = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]+)\)/g;
+    const re = /\*\*(.+?)\*\*|`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)/g;
     let last = 0;
     let m: RegExpExecArray | null;
     let i = 0;
@@ -16,17 +16,23 @@ export function RichText({ text }: { text: string }) {
                     {m[1]}
                 </strong>,
             );
+        } else if (m[2]) {
+            parts.push(
+                <code key={i++} className="rounded-md bg-home-raised px-1.5 py-0.5 font-mono text-[0.9em] text-home-fg ring-1 ring-home-line/10">
+                    {m[2]}
+                </code>,
+            );
         } else {
-            const href = m[3];
+            const href = m[4];
             const cls = "font-medium text-home-fg underline decoration-home-line/30 underline-offset-4 transition-colors hover:decoration-home-fg";
             parts.push(
                 href.startsWith("/") ? (
                     <Link key={i++} href={href} className={cls}>
-                        {m[2]}
+                        {m[3]}
                     </Link>
                 ) : (
                     <a key={i++} href={href} className={cls} target="_blank" rel="noopener noreferrer">
-                        {m[2]}
+                        {m[3]}
                     </a>
                 ),
             );
@@ -39,5 +45,5 @@ export function RichText({ text }: { text: string }) {
 
 /** Текст без разметки — для meta description, JSON-LD, подсчёта слов */
 export function plainText(text: string): string {
-    return text.replace(/\*\*(.+?)\*\*/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+    return text.replace(/\*\*(.+?)\*\*/g, "$1").replace(/`([^`]+)`/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
 }

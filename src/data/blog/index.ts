@@ -4,11 +4,15 @@ import { siteSpeed } from "./posts/site-speed";
 import { websiteCost } from "./posts/website-cost";
 import { tildaVsCode } from "./posts/tilda-vs-code";
 import { whatsappChatbot } from "./posts/whatsapp-chatbot";
+import { mobileAppCost } from "./posts/mobile-app-cost";
+import { seoStart } from "./posts/seo-start";
+import { hostingPlan } from "./posts/hosting-plan";
+import { whichAudit } from "./posts/which-audit";
 
 export type { BlogBlock, BlogPost } from "./types";
 
 /** Все статьи, новые сверху. Новая статья = новый файл в ./posts + строка здесь. */
-export const BLOG_POSTS: BlogPost[] = [siteSpeed, websiteCost, tildaVsCode, whatsappChatbot].sort((a, b) => b.date.localeCompare(a.date));
+export const BLOG_POSTS: BlogPost[] = [siteSpeed, websiteCost, mobileAppCost, seoStart, whichAudit, hostingPlan, tildaVsCode, whatsappChatbot].sort((a, b) => b.date.localeCompare(a.date));
 
 export const BLOG_BASE = "/career/blog";
 
@@ -46,6 +50,9 @@ export const CATEGORY_LABELS: Record<BlogCategory, Record<Locale, string>> = {
     speed: { ru: "Скорость", en: "Speed", kg: "Ылдамдык" },
     choice: { ru: "Выбор решения", en: "Choosing", kg: "Тандоо" },
     ai: { ru: "AI", en: "AI", kg: "AI" },
+    seo: { ru: "SEO", en: "SEO", kg: "SEO" },
+    infra: { ru: "Инфраструктура", en: "Infrastructure", kg: "Инфраструктура" },
+    audit: { ru: "Аудит", en: "Audit", kg: "Аудит" },
 };
 
 export const BLOG_UI: Record<Locale, {

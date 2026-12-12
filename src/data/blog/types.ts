@@ -23,7 +23,7 @@ export type BlogPostLocale = {
     blocks: BlogBlock[];
 };
 
-export type BlogCategory = "prices" | "speed" | "choice" | "ai";
+export type BlogCategory = "prices" | "speed" | "choice" | "ai" | "seo" | "infra" | "audit";
 
 export type BlogPost = {
     slug: string;

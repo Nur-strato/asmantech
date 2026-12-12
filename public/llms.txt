@@ -35,7 +35,7 @@
 
 ## Infrastructure Services
 
-- [Hosting & VPS Servers](https://www.asmantech.com/solutions/additional/hosting-server): Cloud hosting and VPS setup from 499 KGS/mo with backups, CDN, and CI/CD.
+- [Hosting & VPS Servers](https://www.asmantech.com/solutions/additional/hosting-server): Hosting from 360 KGS/mo with SSL, daily backups and 24/7 monitoring.
 - [Domains & DNS](https://www.asmantech.com/solutions/additional/domains): International domain registration (.com, .net, .org, .io, .dev) from 1,899 KGS and DNS/email configuration.
 - [Custom Admin Panels & CRM](https://www.asmantech.com/solutions/additional/admin-panel): Tailored dashboards for content, orders, roles, and analytics.
 - [Technical Maintenance](https://www.asmantech.com/solutions/additional/technical-maintenance): Ongoing SLA support, monitoring, security patches, and feature updates.
@@ -55,5 +55,9 @@
 - [Blog index](https://www.asmantech.com/career/blog): Pricing, timelines, site speed and choosing solutions. Also in English (`/en/career/blog`) and Kyrgyz (`/kg/career/blog`). RSS: https://www.asmantech.com/rss.xml
 - [How we sped up our own website: LCP 4.3 → 1.6 s](https://www.asmantech.com/career/blog/kak-my-uskorili-sajt): Measured on 48 pages in a slow-phone emulation; four causes and fixes.
 - [What a website costs and what drives the price](https://www.asmantech.com/career/blog/skolko-stoit-sajt): Asman Tech price tiers, timelines, running costs, contract guarantees.
+- [What a mobile app costs: iOS, Android or both](https://www.asmantech.com/career/blog/skolko-stoit-mobilnoe-prilozhenie): Package prices and timelines, native vs cross-platform, store accounts.
+- [SEO: where to start and when to expect results](https://www.asmantech.com/career/blog/seo-s-chego-nachat): Audit → optimization → promotion with prices, real H1 fixes, checklist.
+- [Which audit does your website need](https://www.asmantech.com/career/blog/kakoj-audit-nuzhen): Speed, UI/UX, code and security audits by symptom, with prices and timelines.
+- [Website hosting: which plan to choose](https://www.asmantech.com/career/blog/hosting-kakoj-tarif-vybrat): Three plans from 360 KGS/mo, what's included, free migration with a 6-month payment.
 - [Tilda or a coded website: which to choose](https://www.asmantech.com/career/blog/tilda-ili-razrabotka): When a builder is fine and when code is better.
 - [AI chatbot for WhatsApp: what you need and the cost](https://www.asmantech.com/career/blog/chatbot-dlya-whatsapp): Requirements, launch steps, pricing.
