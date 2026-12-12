@@ -9,7 +9,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "gen:tr": "node scripts/gen-tr-routes.mjs"
+    "gen:tr": "node scripts/gen-tr-routes.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

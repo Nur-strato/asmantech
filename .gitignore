@@ -35,3 +35,6 @@ pnpm-debug.log*
 # Системные файлы
 .DS_Store
 Thumbs.db.env*.local
+
+# IndexNow: состояние последней отправки (в CI хранится в кэше GitHub Actions)
+.indexnow-state.json
