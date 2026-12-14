@@ -1,14 +1,15 @@
 "use client";
 
 /* ============================================================
-   СТРАНИЦА КЕЙСА: хлебные крошки → шапка + кнопка «Открыть демо» →
-   Interactive Demo → О проекте → Что сделали → Следующий проект
+   СТРАНИЦА КЕЙСА — спокойно и по делу, как в портфолио студии:
+   крошки → название, одна фраза, факты (год, стек, услуга, сайт) →
+   живое демо в простой рамке → Задача / Что сделали / Итог → следующий проект
    Данные — src/data/projects.ts
    ============================================================ */
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowUpRight, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Maximize2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useTr } from "@/i18n/tr";
 import { PROJECTS_BASE, findProject, nextProject, projectDomain } from "@/data/projects";
@@ -17,6 +18,7 @@ import { DemoViewer } from "./demo-viewer";
 
 const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/40 focus-visible:ring-offset-2";
 const EASE = "ease-[cubic-bezier(0.16,1,0.3,1)]";
+const ABOUT_LABELS = ["Задача", "Что сделали", "Итог"];
 
 export function ProjectView({ slug }: { slug: string }) {
     const tr = useTr();
@@ -25,190 +27,136 @@ export function ProjectView({ slug }: { slug: string }) {
     if (!p) return null;
     const next = nextProject(slug);
     const shots = p.shots ?? [];
-    const hasAbout = Boolean(p.about?.length || p.services?.length);
+
+    const facts: { label: string; value: React.ReactNode }[] = [
+        { label: "Год", value: p.year },
+        { label: "Стек", value: p.services.map((s) => tr(s)).join(", ") },
+        {
+            label: "Услуга",
+            value: (
+                <Link href={p.relatedServiceHref} className={`underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900 ${FOCUS}`}>
+                    {tr(p.relatedServiceLabel)}
+                </Link>
+            ),
+        },
+    ];
+    if (p.link) {
+        facts.push({
+            label: "Сайт",
+            value: (
+                <a href={p.link} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900 ${FOCUS}`}>
+                    {projectDomain(p)}
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+            ),
+        });
+    }
 
     return (
-        <main className="min-h-screen w-full bg-white pb-24 pt-28 text-black sm:pb-32 sm:pt-36 lg:pt-40">
+        <main className="min-h-screen w-full bg-white pb-24 pt-28 text-neutral-950 sm:pb-32 sm:pt-36">
             {demoOpen && p.demo && <FullscreenDemo src={p.demo} title={p.title} onClose={() => setDemoOpen(false)} />}
 
-            <div className="mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12">
-                {/* ── Хлебные крошки ── */}
-                <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-[14px] text-neutral-500">
-                    <Link href="/" className={`transition-colors hover:text-black ${FOCUS}`}>
-                        {tr("Главная")}
-                    </Link>
-                    <span aria-hidden="true">/</span>
-                    <Link href={PROJECTS_BASE} className={`transition-colors hover:text-black ${FOCUS}`}>
+            <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
+                {/* Крошки */}
+                <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[14px] text-neutral-500">
+                    <Link href={PROJECTS_BASE} className={`transition-colors hover:text-neutral-950 ${FOCUS}`}>
                         {tr("Проекты")}
                     </Link>
                     <span aria-hidden="true">/</span>
-                    <span className="font-medium text-neutral-900" aria-current="page">
+                    <span className="text-neutral-900" aria-current="page">
                         {tr(p.title)}
                     </span>
                 </nav>
 
-                {/* ── Назад ── */}
-                <Link
-                    href={PROJECTS_BASE}
-                    className={`group inline-flex items-center gap-2 rounded-full text-[15px] font-medium text-neutral-500 transition-colors hover:text-black ${FOCUS}`}
-                >
-                    <ArrowLeft size={17} className={`transition-transform duration-300 ${EASE} group-hover:-translate-x-1`} aria-hidden="true" />
-                    {tr("Все проекты")}
-                </Link>
+                {/* Название и одна фраза */}
+                <header className="mt-8 sm:mt-10">
+                    <h1 className="text-[40px] font-semibold leading-[1.02] tracking-[-0.04em] [overflow-wrap:anywhere] sm:text-[56px] lg:text-[64px]">{tr(p.title)}</h1>
+                    <p className="mt-4 max-w-2xl text-[18px] leading-relaxed text-neutral-600 sm:text-[20px]">{tr(p.summary)}</p>
+                </header>
 
-                <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-end">
-                    <div className="lg:col-span-8">
-                        <div className="flex flex-wrap items-center gap-2">
-                            <span className="rounded-full bg-neutral-100 px-3.5 py-1.5 text-[13px] font-semibold text-neutral-700">{tr(p.type)}</span>
-                            {p.year && <span className="rounded-full bg-neutral-100 px-3.5 py-1.5 text-[13px] font-semibold text-neutral-700">{p.year}</span>}
-                            {p.demo && (
-                                <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-950 px-3.5 py-1.5 text-[13px] font-semibold text-white">
-                                    <span className="h-1.5 w-1.5 rounded-full" style={{ background: p.accent }} />
-                                    Interactive Demo
-                                </span>
-                            )}
+                {/* Факты */}
+                <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-neutral-200 pt-6 sm:mt-12 md:grid-cols-4">
+                    {facts.map((f) => (
+                        <div key={f.label} className="min-w-0">
+                            <dt className="text-[13px] text-neutral-500">{tr(f.label)}</dt>
+                            <dd className="mt-1 text-[15px] leading-snug text-neutral-900 [overflow-wrap:anywhere]">{f.value}</dd>
                         </div>
-                        <h1 className="mt-5 text-[44px] font-bold leading-[0.98] tracking-[-0.045em] [overflow-wrap:anywhere] sm:text-7xl lg:text-[88px]">
-                            {tr(p.title)}
-                        </h1>
-                        <p className="mt-5 max-w-3xl text-[18px] leading-relaxed tracking-[-0.015em] text-neutral-600 sm:text-[21px]">{tr(p.summary)}</p>
-                    </div>
+                    ))}
+                </dl>
 
-                    <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+                {/* Демо */}
+                <section id="demo" aria-label={tr("Демо проекта")} className="mt-12 scroll-mt-28 sm:mt-16">
+                    <div className="mb-4 flex items-end justify-between gap-4">
+                        <h2 className="text-[15px] font-medium text-neutral-900">{tr(p.demo ? "Живое демо — можно листать и нажимать" : "Демо скоро появится")}</h2>
                         {p.demo && (
                             <button
                                 type="button"
                                 onClick={() => setDemoOpen(true)}
-                                className={`group inline-flex cursor-pointer items-center gap-2 rounded-full bg-neutral-950 px-5 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-neutral-800 ${FOCUS}`}
+                                className={`inline-flex shrink-0 cursor-pointer items-center gap-2 text-[14px] font-medium text-neutral-600 transition-colors hover:text-neutral-950 ${FOCUS}`}
                             >
-                                <Play size={15} fill="currentColor" aria-hidden="true" />
-                                {tr("Открыть интерактивное демо")}
+                                <Maximize2 size={14} aria-hidden="true" />
+                                {tr("На весь экран")}
                             </button>
                         )}
-                        {p.link && (
-                            <a
-                                href={p.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={`group inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-[15px] font-semibold text-neutral-800 ring-1 ring-neutral-200 transition-colors hover:bg-neutral-50 hover:text-black ${FOCUS}`}
-                            >
-                                {tr("Открыть сайт")}
-                                <ArrowUpRight size={17} className={`transition-transform duration-300 ${EASE} group-hover:-translate-y-0.5 group-hover:translate-x-0.5`} aria-hidden="true" />
-                            </a>
-                        )}
-                        <Link
-                            href="/contacts"
-                            className={`group inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-[15px] font-semibold text-neutral-800 ring-1 ring-neutral-200 transition-colors hover:bg-neutral-50 hover:text-black ${FOCUS}`}
-                        >
-                            {tr("Хочу такой же")}
-                            <ArrowUpRight size={17} className={`transition-transform duration-300 ${EASE} group-hover:-translate-y-0.5 group-hover:translate-x-0.5`} aria-hidden="true" />
-                        </Link>
                     </div>
-                </div>
-
-                {/* ── Interactive Demo ── */}
-                <section id="demo" aria-label="Interactive Demo" className="mt-10 scroll-mt-28 sm:mt-14">
-                    <DemoViewer src={p.demo} title={p.title} domain={projectDomain(p)} cover={p.cover} accent={p.accent} />
+                    <DemoViewer src={p.demo} title={p.title} domain={projectDomain(p)} cover={p.cover} />
                 </section>
 
-                {/* ── О проекте ── */}
-                {hasAbout && (
-                    <section className="mt-20 grid gap-8 lg:mt-28 lg:grid-cols-12 lg:gap-12">
-                        <h2 className="text-3xl font-bold tracking-[-0.035em] sm:text-4xl lg:col-span-4">{tr("О проекте")}</h2>
-                        <div className="space-y-8 lg:col-span-8">
-                            {p.about?.map((text, i) => (
-                                <p key={i} className="text-[18px] leading-relaxed tracking-[-0.01em] text-neutral-700 sm:text-[20px]">
-                                    {tr(text)}
-                                </p>
-                            ))}
-                            {p.services?.length ? (
-                                <div className="border-t border-neutral-200 pt-7">
-                                    <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em] text-neutral-400">{tr("Что сделали")}</h3>
-                                    <ul className="mt-4 flex flex-wrap gap-2">
-                                        {p.services.map((s) => (
-                                            <li key={s} className="rounded-full bg-neutral-100 px-3.5 py-1.5 text-[14px] font-medium text-neutral-800">
-                                                {tr(s)}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                    {p.relatedServiceHref && (
-                                        <div className="mt-6">
-                                            <Link
-                                                href={p.relatedServiceHref}
-                                                className={`group inline-flex items-center gap-2 text-[15px] font-semibold text-neutral-950 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-950 ${FOCUS}`}
-                                            >
-                                                <span>
-                                                    {tr("Подробнее об услуге")}: {tr(p.relatedServiceLabel)}
-                                                </span>
-                                                <ArrowUpRight size={16} aria-hidden="true" />
-                                            </Link>
-                                        </div>
-                                    )}
-                                </div>
-                            ) : null}
-                        </div>
-                    </section>
-                )}
-
-                {/* ── Скриншоты ── */}
-                {shots.length > 0 && (
-                    <section className="mt-20 lg:mt-28">
-                        <h2 className="text-3xl font-bold tracking-[-0.035em] sm:text-4xl">{tr("Скриншоты")}</h2>
-                        <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-6">
-                            {shots.map((src, i) => (
-                                <div
-                                    key={src}
-                                    className={`relative aspect-[16/10] overflow-hidden rounded-[22px] bg-neutral-100 sm:rounded-[28px] ${
-                                        i === 0 && shots.length % 2 === 1 ? "sm:col-span-2 sm:aspect-[21/9]" : ""
-                                    }`}
-                                >
-                                    <Image
-                                        src={src}
-                                        alt={`${tr(p.title)} — ${tr("скриншот")} ${i + 1}`}
-                                        fill
-                                        sizes="(max-width: 640px) 100vw, 50vw"
-                                        className="object-cover object-top"
-                                    />
-                                </div>
-                            ))}
-                        </div>
-                    </section>
-                )}
-
-                {/* ── Следующий проект ── */}
-                {next && next.slug !== p.slug && (
-                    <section className="mt-20 lg:mt-28" aria-label={tr("Следующий проект")}>
-                        <Link
-                            href={`${PROJECTS_BASE}/${next.slug}`}
-                            className={`group relative block overflow-hidden rounded-[26px] bg-neutral-950 text-white sm:rounded-[34px] ${FOCUS}`}
-                        >
-                            <div className="relative aspect-[4/3] sm:aspect-[21/9]">
-                                <Image
-                                    src={next.cover}
-                                    alt=""
-                                    fill
-                                    sizes="(max-width: 1380px) 100vw, 1300px"
-                                    className={`object-cover opacity-60 transition-[transform,opacity] duration-700 ${EASE} group-hover:scale-[1.04] group-hover:opacity-75`}
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/30 to-transparent" />
-                                <div className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-5 sm:inset-x-10 sm:bottom-10">
-                                    <div className="min-w-0">
-                                        <span className="text-[14px] font-medium text-white/60">{tr("Следующий проект")}</span>
-                                        <span className="mt-1.5 block text-[34px] font-bold leading-none tracking-[-0.04em] [overflow-wrap:anywhere] sm:text-6xl">
-                                            {tr(next.title)}
-                                        </span>
-                                        <span className="mt-2.5 block text-[15px] text-white/70">{tr(next.type)}</span>
-                                    </div>
-                                    <span
-                                        className={`grid h-14 w-14 shrink-0 place-items-center rounded-full text-neutral-950 transition-transform duration-500 ${EASE} group-hover:scale-110 sm:h-20 sm:w-20`}
-                                        style={{ background: next.accent }}
-                                    >
-                                        <ArrowUpRight size={26} aria-hidden="true" />
-                                    </span>
-                                </div>
+                {/* Задача / Что сделали / Итог */}
+                {p.about.length > 0 && (
+                    <section aria-label={tr("О проекте")} className="mt-16 grid gap-10 border-t border-neutral-200 pt-10 sm:mt-24 md:grid-cols-3 md:gap-8">
+                        {p.about.map((text, i) => (
+                            <div key={i}>
+                                <h2 className="text-[13px] text-neutral-500">{tr(ABOUT_LABELS[i] ?? "")}</h2>
+                                <p className="mt-2 text-[17px] leading-relaxed text-neutral-800">{tr(text)}</p>
                             </div>
-                        </Link>
+                        ))}
                     </section>
+                )}
+
+                {/* Скриншоты */}
+                {shots.length > 0 && (
+                    <section className="mt-16 sm:mt-24">
+                        <h2 className="text-[13px] text-neutral-500">{tr("Скриншоты")}</h2>
+                        <div className="mt-4 grid gap-4 sm:grid-cols-2 sm:gap-6">
+                            {shots.map((src, i) => (
+                                <div key={src} className="relative aspect-[16/10] overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100">
+                                    <Image src={src} alt={`${tr(p.title)} — ${tr("скриншот")} ${i + 1}`} fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover object-top" />
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                )}
+
+                {/* Призыв — без давления */}
+                <div className="mt-16 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-neutral-50 px-6 py-6 sm:mt-24 sm:px-8">
+                    <p className="text-[17px] text-neutral-800">{tr("Нужен похожий проект? Расскажите о задаче — ответим в течение дня.")}</p>
+                    <Link
+                        href="/contacts"
+                        className={`group inline-flex items-center gap-2 rounded-full bg-neutral-950 px-5 py-3 text-[15px] font-medium text-white transition-colors hover:bg-neutral-800 ${FOCUS}`}
+                    >
+                        {tr("Обсудить проект")}
+                        <ArrowRight size={16} className={`transition-transform duration-300 ${EASE} group-hover:translate-x-0.5`} aria-hidden="true" />
+                    </Link>
+                </div>
+
+                {/* Следующий проект */}
+                {next && next.slug !== p.slug && (
+                    <Link
+                        href={`${PROJECTS_BASE}/${next.slug}`}
+                        aria-label={`${tr("Следующий проект")}: ${tr(next.title)}`}
+                        className={`group mt-16 flex items-center gap-5 border-t border-neutral-200 pt-8 sm:mt-24 sm:gap-8 ${FOCUS}`}
+                    >
+                        <div className="min-w-0 flex-1">
+                            <span className="text-[13px] text-neutral-500">{tr("Следующий проект")}</span>
+                            <span className="mt-1 block text-[28px] font-semibold leading-tight tracking-[-0.03em] [overflow-wrap:anywhere] sm:text-[40px]">{tr(next.title)}</span>
+                            <span className="mt-1 block text-[15px] text-neutral-500">{tr(next.type)}</span>
+                        </div>
+                        <div className="relative hidden aspect-[16/10] w-[240px] shrink-0 overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 sm:block">
+                            <Image src={next.cover} alt="" fill sizes="240px" className={`object-cover transition-transform duration-700 ${EASE} group-hover:scale-[1.04]`} />
+                        </div>
+                        <ArrowRight size={22} className={`shrink-0 text-neutral-400 transition-[transform,color] duration-300 ${EASE} group-hover:translate-x-1 group-hover:text-neutral-950`} aria-hidden="true" />
+                    </Link>
                 )}
             </div>
         </main>
