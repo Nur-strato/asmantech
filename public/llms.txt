@@ -50,6 +50,18 @@
 - [AllQuiz](https://www.asmantech.com/projects/allquiz): Jeopardy-style quiz engine with drag-and-drop board builder, tournament lobbies, and analytics.
 - [Knopka](https://www.asmantech.com/projects/knopka): Lead-generating website with pricing calculator and local technical SEO for a Bishkek accounting firm (https://knopka.kg).
 
+## Team
+
+Developers page: https://www.asmantech.com/career#developers
+
+- Nurmukhamed Abdumomun uulu — Founder (Instagram: https://www.instagram.com/nurmukhamed_ab/)
+- Nurmukhammed Umarov — Co-founder
+- Azaz Nurbekov — Senior Developer
+- Nursultan Elemanov — Machine Learning Specialist
+- Adil Akhmetov — Frontend Developer
+- Aktan Asankulov — Backend Developer
+- Temirmyrza — Frontend Developer
+
 ## Blog
 
 - [Blog index](https://www.asmantech.com/career/blog): Pricing, timelines, site speed and choosing solutions. Also in English (`/en/career/blog`) and Kyrgyz (`/kg/career/blog`). RSS: https://www.asmantech.com/rss.xml

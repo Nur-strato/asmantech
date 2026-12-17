@@ -14,6 +14,8 @@ import { PAGE_FAQ } from "@/data/faq";
 import { BLOG_BASE, BLOG_POSTS, BLOG_UI } from "@/data/blog";
 import { PostCard } from "@/components/blog/post-card";
 import { normalizeLocale } from "@/lib/seo";
+import { TEAM, TEAM_COPY, formatPhone, initials, profileLabel } from "@/data/team";
+import { TeamJsonLd } from "@/components/seo/json-ld";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -116,6 +118,63 @@ export default async function CareerPage({ params }: Props) {
                                 <li key={post.slug}>
                                     <Reveal delay={i * 80} className="h-full">
                                         <PostCard post={post} locale={normalizeLocale(locale)} headingLevel="h3" />
+                                    </Reveal>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </section>
+
+                {/* Developers — команда, в самом низу «Карьеры» */}
+                <section id="developers" aria-labelledby="developers-title" className={`${CONTAINER} mt-6 scroll-mt-28`}>
+                    <TeamJsonLd locale={locale} />
+                    <div className={`${SHEET} space-y-8 sm:space-y-10`}>
+                        <div>
+                            <h2 id="developers-title" className="text-[36px] font-semibold leading-[0.98] tracking-[-0.05em] text-home-fg sm:text-[52px] lg:text-[60px]">
+                                {TEAM_COPY[normalizeLocale(locale)].title}
+                            </h2>
+                            <p className="mt-4 max-w-[52ch] text-pretty text-[17px] leading-relaxed text-home-muted sm:text-[19px]">
+                                {TEAM_COPY[normalizeLocale(locale)].lead}
+                            </p>
+                        </div>
+                        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+                            {TEAM.map((m, i) => (
+                                <li key={m.slug} id={m.slug} className="scroll-mt-28">
+                                    <Reveal delay={(i % 4) * 60} className="h-full">
+                                        <article className="flex h-full items-center gap-4 rounded-[26px] bg-home-raised/80 p-5 ring-1 ring-home-line/[0.08] sm:p-6">
+                                            <span
+                                                aria-hidden="true"
+                                                className={`grid size-14 shrink-0 place-items-center rounded-full text-[17px] font-semibold tracking-[-0.02em] ${
+                                                    m.founder ? "bg-home-fg text-home-sheet" : "text-home-fg ring-1 ring-home-line/20"
+                                                }`}
+                                            >
+                                                {initials(m.name)}
+                                            </span>
+                                            <div className="min-w-0">
+                                                <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.02em] text-home-fg sm:text-[18px]">{m.name}</h3>
+                                                <p className="mt-1 text-[15px] leading-snug text-home-muted">{m.role[normalizeLocale(locale)]}</p>
+                                                {(m.phone || m.sameAs?.length) && (
+                                                    <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[14px] leading-snug">
+                                                        {m.phone && (
+                                                            <a href={`tel:${m.phone}`} className={`whitespace-nowrap rounded font-medium text-home-fg underline decoration-home-line/25 underline-offset-4 hover:decoration-home-fg ${FOCUS}`}>
+                                                                {formatPhone(m.phone)}
+                                                            </a>
+                                                        )}
+                                                        {m.sameAs?.map((url) => (
+                                                            <a
+                                                                key={url}
+                                                                href={url}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer me"
+                                                                className={`rounded font-medium text-home-fg underline decoration-home-line/25 underline-offset-4 hover:decoration-home-fg ${FOCUS}`}
+                                                            >
+                                                                {profileLabel(url)}
+                                                            </a>
+                                                        ))}
+                                                    </p>
+                                                )}
+                                            </div>
+                                        </article>
                                     </Reveal>
                                 </li>
                             ))}

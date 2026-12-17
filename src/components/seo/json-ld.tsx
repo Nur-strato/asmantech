@@ -10,8 +10,11 @@ import {
     type BreadcrumbItem,
     type StaticRouteKey,
 } from "@/lib/seo";
+import { TEAM } from "@/data/team";
 
 const ORG_ID = `${SITE_URL}/#organization`;
+/** Постоянный @id человека: его карточка в блоке Developers на /career */
+const personId = (slug: string) => `${SITE_URL}/career#${slug}`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const AREA_SERVED = [
@@ -108,6 +111,7 @@ export function SiteJsonLd({ locale: rawLocale }: { locale: string }) {
                     }),
                 },
                 sameAs: [BRAND.telegram],
+                founder: TEAM.filter((m) => m.founder).map((m) => ({ "@type": "Person", "@id": personId(m.slug), name: m.name })),
             },
             {
                 "@type": "WebSite",
@@ -483,6 +487,26 @@ export function BlogPostingJsonLd({
                 breadcrumb: { "@id": `${url}#breadcrumb` },
             },
         ],
+    };
+    return <JsonLdScript data={data} />;
+}
+
+/** Команда (блок Developers на /career): Person для каждого — так поисковики связывают имя человека с Asman Tech */
+export function TeamJsonLd({ locale: rawLocale }: { locale: string }) {
+    const locale = normalizeLocale(rawLocale);
+    const pageUrl = localizedUrl(locale, "/career");
+    const data = {
+        "@context": "https://schema.org",
+        "@graph": TEAM.map((m) => ({
+            "@type": "Person",
+            "@id": personId(m.slug),
+            name: m.name,
+            jobTitle: m.jobTitle,
+            url: `${pageUrl}#${m.slug}`,
+            worksFor: { "@id": ORG_ID },
+            ...(m.phone ? { telephone: m.phone } : {}),
+            ...(m.sameAs && m.sameAs.length > 0 ? { sameAs: m.sameAs } : {}),
+        })),
     };
     return <JsonLdScript data={data} />;
 }
