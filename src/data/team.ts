@@ -38,6 +38,8 @@ export type TeamMember = {
     cyrillic: { given: string; family?: string };
     /** Телефон в международном формате (для ссылки tel: и Schema.org) */
     phone?: string;
+    /** Другие компании человека, кроме Asman Tech (Schema.org worksFor) */
+    organizations?: string[];
     /** Профили в соцсетях: показываются на карточке и попадают в sameAs */
     sameAs?: string[];
 
@@ -57,15 +59,16 @@ export const TEAM: TeamMember[] = [
         slug: "nurmukhamed-abdumomun-uulu",
         name: "Nurmukhamed Abdumomun uulu",
         cyrillic: { given: "Нурмухамед", family: "Абдумомун уулу" },
-        role: { ru: "Основатель", en: "Founder", kg: "Негиздөөчү" },
-        jobTitle: "Founder",
+        role: { ru: "Основатель и CEO", en: "Founder & CEO", kg: "Негиздөөчү жана CEO" },
+        jobTitle: "Founder & CEO",
+        organizations: ["Asman Group"],
         founder: true,
         phone: "+996778300405",
         sameAs: ["https://www.instagram.com/nurmukhamed_ab/"],
         bio: {
-            ru: "Основал Asman Tech — студию в Бишкеке, которая делает сайты, мобильные приложения и ИИ-чатботы.",
-            en: "Founded Asman Tech, a Bishkek studio building websites, mobile apps and AI chatbots.",
-            kg: "Asman Tech студиясын негиздеген — Бишкекте сайттарды, мобилдик тиркемелерди жана ИИ-чатботторду жасайбыз.",
+            ru: "Основатель и CEO Asman Group и Asman Tech — студий в Кыргызстане. Делаем сайты, мобильные приложения и ИИ-чатботы.",
+            en: "Founder & CEO of Asman Group and Asman Tech, studios in Kyrgyzstan. We build websites, mobile apps and AI chatbots.",
+            kg: "Кыргызстандагы Asman Group жана Asman Tech студияларынын негиздөөчүсү жана CEO. Сайттарды, мобилдик тиркемелерди жана ИИ-чатботторду жасайбыз.",
         },
         education: [
             {
@@ -81,7 +84,7 @@ export const TEAM: TeamMember[] = [
                 },
                 url: "https://auca.kg",
             },
-            { school: "MITx", program: "MicroMasters", url: "https://micromasters.mit.edu" },
+            { school: "MITx", program: "MicroMasters · Data Science", url: "https://micromasters.mit.edu" },
         ],
     },
     {
@@ -93,9 +96,9 @@ export const TEAM: TeamMember[] = [
         founder: true,
     },
     {
-        slug: "azaz-nurbekov",
-        name: "Azaz Nurbekov",
-        cyrillic: { given: "Азаз", family: "Нурбеков" },
+        slug: "azat-nurbekov",
+        name: "Azat Nurbekov",
+        cyrillic: { given: "Азат", family: "Нурбеков" },
         role: { ru: "Senior-разработчик", en: "Senior Developer", kg: "Senior-иштеп чыгуучу" },
         jobTitle: "Senior Developer",
     },
@@ -158,7 +161,7 @@ export const PROFILE_UI: Record<
         skills: "Навыки",
         team: "Команда",
         soon: "Профиль скоро дополним.",
-        description: (name, role) => `${name} — ${role.toLowerCase()} в Asman Tech, студии разработки в Бишкеке.`,
+        description: (name, role) => `${name} — ${role[0].toLowerCase() + role.slice(1)} в Asman Tech, студии разработки в Бишкеке.`,
     },
     en: {
         education: "Education",
@@ -176,7 +179,7 @@ export const PROFILE_UI: Record<
         skills: "Көндүмдөр",
         team: "Команда",
         soon: "Профиль жакында толукталат.",
-        description: (name, role) => `${name} — Asman Tech студиясында ${role.toLowerCase()}, Бишкек.`,
+        description: (name, role) => `${name} — Asman Tech студиясында ${role[0].toLowerCase() + role.slice(1)}, Бишкек.`,
     },
 };
 

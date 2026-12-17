@@ -502,7 +502,9 @@ function personNode(m: TeamMember, locale: Locale, full = false) {
         alternateName: alternateNames(m),
         jobTitle: m.jobTitle,
         url: localizedUrl(locale, profilePath(m)),
-        worksFor: { "@id": ORG_ID },
+        worksFor: m.organizations?.length
+            ? [{ "@id": ORG_ID }, ...m.organizations.map((name) => ({ "@type": "Organization", name }))]
+            : { "@id": ORG_ID },
         ...(m.phone ? { telephone: m.phone } : {}),
         ...(m.sameAs && m.sameAs.length > 0 ? { sameAs: m.sameAs } : {}),
         ...(full && m.photo ? { image: abs(m.photo) } : {}),

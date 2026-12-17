@@ -54,9 +54,9 @@
 
 Developers page: https://www.asmantech.com/career#developers
 
-- Nurmukhamed Abdumomun uulu (Нурмухамед Абдумомун уулу) — Founder: https://www.asmantech.com/career/team/nurmukhamed-abdumomun-uulu (Instagram: https://www.instagram.com/nurmukhamed_ab/)
+- Nurmukhamed Abdumomun uulu (Нурмухамед Абдумомун уулу) — Founder & CEO (Asman Tech, Asman Group): https://www.asmantech.com/career/team/nurmukhamed-abdumomun-uulu (Instagram: https://www.instagram.com/nurmukhamed_ab/)
 - Nurmukhammed Umarov (Нурмухаммед Умаров) — Co-founder
-- Azaz Nurbekov — Senior Developer
+- Azat Nurbekov — Senior Developer
 - Nursultan Elemanov — Machine Learning Specialist
 - Adil Akhmetov — Frontend Developer
 - Aktan Asankulov — Backend Developer
