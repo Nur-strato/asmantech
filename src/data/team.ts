@@ -38,6 +38,8 @@ export type TeamMember = {
     cyrillic: { given: string; family?: string };
     /** Телефон в международном формате (для ссылки tel: и Schema.org) */
     phone?: string;
+    /** Этот же номер есть в WhatsApp — рядом с телефоном появится ссылка wa.me */
+    whatsapp?: boolean;
     /** Другие компании человека, кроме Asman Tech (Schema.org worksFor) */
     organizations?: string[];
     /** Профили в соцсетях: показываются на карточке и попадают в sameAs */
@@ -64,11 +66,11 @@ export const TEAM: TeamMember[] = [
         organizations: ["Asman Group"],
         founder: true,
         phone: "+996778300405",
-        sameAs: ["https://www.instagram.com/nurmukhamed_ab/"],
+        whatsapp: true,
         bio: {
-            ru: "Основатель и CEO Asman Group и Asman Tech — студий в Кыргызстане. Делаем сайты, мобильные приложения и ИИ-чатботы.",
-            en: "Founder & CEO of Asman Group and Asman Tech, studios in Kyrgyzstan. We build websites, mobile apps and AI chatbots.",
-            kg: "Кыргызстандагы Asman Group жана Asman Tech студияларынын негиздөөчүсү жана CEO. Сайттарды, мобилдик тиркемелерди жана ИИ-чатботторду жасайбыз.",
+            ru: "Основатель и CEO Asman Group и Asman Tech в Кыргызстане.",
+            en: "Founder & CEO of Asman Group and Asman Tech in Kyrgyzstan.",
+            kg: "Кыргызстандагы Asman Group жана Asman Tech компанияларынын негиздөөчүсү жана CEO.",
         },
         education: [
             {
@@ -205,6 +207,9 @@ export function initials(name: string): string {
         .map((w) => w[0])
         .join("");
 }
+
+/** Ссылка на чат в WhatsApp по номеру телефона */
+export const whatsappUrl = (phone: string) => `https://wa.me/${phone.replace(/\D/g, "")}`;
 
 /** «+996778300405» → «+996 778 300 405» */
 export function formatPhone(phone: string): string {

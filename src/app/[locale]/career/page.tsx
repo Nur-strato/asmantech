@@ -14,7 +14,7 @@ import { PAGE_FAQ } from "@/data/faq";
 import { BLOG_BASE, BLOG_POSTS, BLOG_UI } from "@/data/blog";
 import { PostCard } from "@/components/blog/post-card";
 import { normalizeLocale } from "@/lib/seo";
-import { TEAM, TEAM_COPY, displayName, formatPhone, initials, profileLabel, profilePath } from "@/data/team";
+import { TEAM, TEAM_COPY, displayName, formatPhone, initials, profileLabel, profilePath, whatsappUrl } from "@/data/team";
 import { Link } from "@/i18n/navigation";
 import { TeamJsonLd } from "@/components/seo/json-ld";
 
@@ -168,6 +168,16 @@ export default async function CareerPage({ params }: Props) {
                                                         {m.phone && (
                                                             <a href={`tel:${m.phone}`} className={`whitespace-nowrap rounded font-medium text-home-fg underline decoration-home-line/25 underline-offset-4 hover:decoration-home-fg ${FOCUS}`}>
                                                                 {formatPhone(m.phone)}
+                                                            </a>
+                                                        )}
+                                                        {m.phone && m.whatsapp && (
+                                                            <a
+                                                                href={whatsappUrl(m.phone)}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className={`rounded font-medium text-home-fg underline decoration-home-line/25 underline-offset-4 hover:decoration-home-fg ${FOCUS}`}
+                                                            >
+                                                                WhatsApp
                                                             </a>
                                                         )}
                                                         {m.sameAs?.map((url) => (

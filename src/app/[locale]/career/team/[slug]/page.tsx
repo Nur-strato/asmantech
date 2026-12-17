@@ -21,6 +21,7 @@ import {
     profileLabel,
     profilePath,
     text,
+    whatsappUrl,
     type TeamMember,
 } from "@/data/team";
 import { TrScope } from "@/i18n/tr-scope";
@@ -146,6 +147,12 @@ export default async function TeamMemberPage({ params }: Props) {
                                     {m.phone && (
                                         <a href={`tel:${m.phone}`} className={LINK}>
                                             {formatPhone(m.phone)}
+                                        </a>
+                                    )}
+                                    {m.phone && m.whatsapp && (
+                                        <a href={whatsappUrl(m.phone)} target="_blank" rel="noopener noreferrer" className={LINK}>
+                                            WhatsApp
+                                            <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
                                         </a>
                                     )}
                                     {m.sameAs?.map((url) => (
