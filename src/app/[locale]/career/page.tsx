@@ -14,7 +14,7 @@ import { PAGE_FAQ } from "@/data/faq";
 import { BLOG_BASE, BLOG_POSTS, BLOG_UI } from "@/data/blog";
 import { PostCard } from "@/components/blog/post-card";
 import { normalizeLocale } from "@/lib/seo";
-import { TEAM, TEAM_COPY, formatPhone, initials, profileLabel } from "@/data/team";
+import { TEAM, TEAM_COPY, displayName, formatPhone, initials, profileLabel } from "@/data/team";
 import { TeamJsonLd } from "@/components/seo/json-ld";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -148,10 +148,10 @@ export default async function CareerPage({ params }: Props) {
                                                     m.founder ? "bg-home-fg text-home-sheet" : "text-home-fg ring-1 ring-home-line/20"
                                                 }`}
                                             >
-                                                {initials(m.name)}
+                                                {initials(displayName(m, normalizeLocale(locale)))}
                                             </span>
                                             <div className="min-w-0">
-                                                <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.02em] text-home-fg sm:text-[18px]">{m.name}</h3>
+                                                <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.02em] text-home-fg sm:text-[18px]">{displayName(m, normalizeLocale(locale))}</h3>
                                                 <p className="mt-1 text-[15px] leading-snug text-home-muted">{m.role[normalizeLocale(locale)]}</p>
                                                 {(m.phone || m.sameAs?.length) && (
                                                     <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[14px] leading-snug">

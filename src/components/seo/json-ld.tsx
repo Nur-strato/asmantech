@@ -10,7 +10,7 @@ import {
     type BreadcrumbItem,
     type StaticRouteKey,
 } from "@/lib/seo";
-import { TEAM } from "@/data/team";
+import { TEAM, alternateNames } from "@/data/team";
 
 const ORG_ID = `${SITE_URL}/#organization`;
 /** Постоянный @id человека: его карточка в блоке Developers на /career */
@@ -501,6 +501,7 @@ export function TeamJsonLd({ locale: rawLocale }: { locale: string }) {
             "@type": "Person",
             "@id": personId(m.slug),
             name: m.name,
+            alternateName: alternateNames(m),
             jobTitle: m.jobTitle,
             url: `${pageUrl}#${m.slug}`,
             worksFor: { "@id": ORG_ID },
