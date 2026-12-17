@@ -79,9 +79,10 @@ function Title({ href, children }: { href?: string; children: React.ReactNode })
     const cls = "text-[17px] font-semibold leading-snug tracking-[-0.02em] text-home-fg";
     if (!href) return <p className={cls}>{children}</p>;
     return (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={`${cls} group inline-flex items-center gap-1 rounded hover:underline hover:underline-offset-4 ${FOCUS}`}>
+        <a href={href} target="_blank" rel="noopener noreferrer" className={`${cls} group rounded hover:underline hover:underline-offset-4 ${FOCUS}`}>
             {children}
-            <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" className="text-home-subtle transition-colors group-hover:text-home-fg" />
+            {/* Стрелка в строке текста: при переносе остаётся рядом с последним словом */}
+            <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" className="ml-1 inline align-[-1px] text-home-subtle transition-colors group-hover:text-home-fg" />
         </a>
     );
 }

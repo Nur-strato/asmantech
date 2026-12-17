@@ -67,6 +67,22 @@ export const TEAM: TeamMember[] = [
             en: "Founded Asman Tech, a Bishkek studio building websites, mobile apps and AI chatbots.",
             kg: "Asman Tech студиясын негиздеген — Бишкекте сайттарды, мобилдик тиркемелерди жана ИИ-чатботторду жасайбыз.",
         },
+        education: [
+            {
+                school: {
+                    ru: "Американский университет в Центральной Азии (АУЦА)",
+                    en: "American University of Central Asia (AUCA)",
+                    kg: "Борбордук Азиядагы Америка университети (АУЦА)",
+                },
+                program: {
+                    ru: "Прикладная математика и информатика",
+                    en: "Applied Mathematics & Informatics",
+                    kg: "Колдонмо математика жана информатика",
+                },
+                url: "https://auca.kg",
+            },
+            { school: "MITx", program: "MicroMasters", url: "https://micromasters.mit.edu" },
+        ],
     },
     {
         slug: "nurmukhammed-umarov",
