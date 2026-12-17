@@ -1,11 +1,29 @@
 import type { Locale } from "@/i18n/routing";
 
 /**
- * Команда Asman Tech (блок «Developers» внизу /career + разметка Person для поиска по имени).
+ * Команда Asman Tech: блок «Developers» внизу /career и личные страницы /career/team/<slug>.
  * Имена — латиницей, как их пишут сами люди; так же их стоит указывать в LinkedIn/GitHub,
  * чтобы поисковики связали профили. slug — якорь на странице: /career#<slug>.
  * sameAs — ссылки на профили (LinkedIn, GitHub, Telegram), когда человек их даст.
  */
+/** Текст: одна строка для всех языков (название вуза, курса) или перевод на каждый */
+export type Text = string | Record<Locale, string>;
+
+export type Education = {
+    school: Text;
+    /** Направление / степень */
+    program?: Text;
+    /** «2023 — 2027» */
+    years?: string;
+    /** Логотип: файл в public/team/, например "/team/auca.png" (квадратный, от 96×96) */
+    logo?: string;
+    url?: string;
+};
+
+export type Course = { title: Text; provider?: string; year?: string; url?: string };
+
+export type Achievement = { title: Text; note?: Text; year?: string; url?: string };
+
 export type TeamMember = {
     slug: string;
     name: string;
@@ -22,6 +40,16 @@ export type TeamMember = {
     phone?: string;
     /** Профили в соцсетях: показываются на карточке и попадают в sameAs */
     sameAs?: string[];
+
+    // ---- Личная страница. Пустые разделы не показываются. Только правда: что не подтверждено — не пишем ----
+    /** Фото: файл в public/team/, например "/team/nurmukhamed.jpg" (квадратное, от 400×400) */
+    photo?: string;
+    /** 1–2 предложения о человеке */
+    bio?: Record<Locale, string>;
+    education?: Education[];
+    courses?: Course[];
+    achievements?: Achievement[];
+    skills?: string[];
 };
 
 export const TEAM: TeamMember[] = [
@@ -34,6 +62,11 @@ export const TEAM: TeamMember[] = [
         founder: true,
         phone: "+996778300405",
         sameAs: ["https://www.instagram.com/nurmukhamed_ab/"],
+        bio: {
+            ru: "Основал Asman Tech — студию в Бишкеке, которая делает сайты, мобильные приложения и ИИ-чатботы.",
+            en: "Founded Asman Tech, a Bishkek studio building websites, mobile apps and AI chatbots.",
+            kg: "Asman Tech студиясын негиздеген — Бишкекте сайттарды, мобилдик тиркемелерди жана ИИ-чатботторду жасайбыз.",
+        },
     },
     {
         slug: "nurmukhammed-umarov",
@@ -84,6 +117,51 @@ export const TEAM_COPY: Record<Locale, { title: string; lead: string }> = {
     ru: { title: "Developers", lead: "Люди, которые делают проекты Asman Tech." },
     en: { title: "Developers", lead: "The people who build Asman Tech projects." },
     kg: { title: "Developers", lead: "Asman Tech долбоорлорун жасаган адамдар." },
+};
+
+export const TEAM_BASE = "/career/team";
+
+export const getMember = (slug: string) => TEAM.find((m) => m.slug === slug);
+
+export const profilePath = (m: TeamMember) => `${TEAM_BASE}/${m.slug}`;
+
+export const text = (t: Text, locale: Locale) => (typeof t === "string" ? t : t[locale]);
+
+/** Есть ли на странице что-то кроме имени и роли. Пустые профили закрыты от индексации и не попадают в sitemap */
+export const hasProfile = (m: TeamMember) =>
+    Boolean(m.bio || m.education?.length || m.courses?.length || m.achievements?.length || m.skills?.length);
+
+export const PROFILE_UI: Record<
+    Locale,
+    { education: string; courses: string; achievements: string; skills: string; team: string; soon: string; description: (name: string, role: string) => string }
+> = {
+    ru: {
+        education: "Образование",
+        courses: "Курсы и сертификаты",
+        achievements: "Достижения",
+        skills: "Навыки",
+        team: "Команда",
+        soon: "Профиль скоро дополним.",
+        description: (name, role) => `${name} — ${role.toLowerCase()} в Asman Tech, студии разработки в Бишкеке.`,
+    },
+    en: {
+        education: "Education",
+        courses: "Courses & certificates",
+        achievements: "Achievements",
+        skills: "Skills",
+        team: "Team",
+        soon: "More on this profile soon.",
+        description: (name, role) => `${name}, ${role} at Asman Tech, a development studio in Bishkek.`,
+    },
+    kg: {
+        education: "Билими",
+        courses: "Курстар жана сертификаттар",
+        achievements: "Жетишкендиктер",
+        skills: "Көндүмдөр",
+        team: "Команда",
+        soon: "Профиль жакында толукталат.",
+        description: (name, role) => `${name} — Asman Tech студиясында ${role.toLowerCase()}, Бишкек.`,
+    },
 };
 
 /** Имя для страницы: en — латиницей; ru — «Абдумомун уулу Нурмухамед»; kg — «Нурмухамед Абдумомун уулу» */

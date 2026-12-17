@@ -14,7 +14,8 @@ import { PAGE_FAQ } from "@/data/faq";
 import { BLOG_BASE, BLOG_POSTS, BLOG_UI } from "@/data/blog";
 import { PostCard } from "@/components/blog/post-card";
 import { normalizeLocale } from "@/lib/seo";
-import { TEAM, TEAM_COPY, displayName, formatPhone, initials, profileLabel } from "@/data/team";
+import { TEAM, TEAM_COPY, displayName, formatPhone, initials, profileLabel, profilePath } from "@/data/team";
+import { Link } from "@/i18n/navigation";
 import { TeamJsonLd } from "@/components/seo/json-ld";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -141,7 +142,7 @@ export default async function CareerPage({ params }: Props) {
                             {TEAM.map((m, i) => (
                                 <li key={m.slug} id={m.slug} className="scroll-mt-28">
                                     <Reveal delay={(i % 4) * 60} className="h-full">
-                                        <article className="flex h-full items-center gap-4 rounded-[26px] bg-home-raised/80 p-5 ring-1 ring-home-line/[0.08] sm:p-6">
+                                        <article className={`relative flex h-full items-center gap-4 rounded-[26px] bg-home-raised/80 p-5 ring-1 ring-home-line/[0.08] transition-[background-color,box-shadow] duration-300 has-[a[data-profile]:hover]:bg-home-sheet has-[a[data-profile]:hover]:ring-home-line/20 sm:p-6`}>
                                             <span
                                                 aria-hidden="true"
                                                 className={`grid size-14 shrink-0 place-items-center rounded-full text-[17px] font-semibold tracking-[-0.02em] ${
@@ -151,10 +152,19 @@ export default async function CareerPage({ params }: Props) {
                                                 {initials(displayName(m, normalizeLocale(locale)))}
                                             </span>
                                             <div className="min-w-0">
-                                                <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.02em] text-home-fg sm:text-[18px]">{displayName(m, normalizeLocale(locale))}</h3>
+                                                <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.02em] text-home-fg sm:text-[18px]">
+                                                    {/* Растянутая ссылка: вся карточка ведёт на личную страницу */}
+                                                    <Link
+                                                        href={profilePath(m)}
+                                                        data-profile
+                                                        className={`rounded after:absolute after:inset-0 after:rounded-[26px] after:content-[''] ${FOCUS}`}
+                                                    >
+                                                        {displayName(m, normalizeLocale(locale))}
+                                                    </Link>
+                                                </h3>
                                                 <p className="mt-1 text-[15px] leading-snug text-home-muted">{m.role[normalizeLocale(locale)]}</p>
                                                 {(m.phone || m.sameAs?.length) && (
-                                                    <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[14px] leading-snug">
+                                                    <p className="relative z-10 mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[14px] leading-snug">
                                                         {m.phone && (
                                                             <a href={`tel:${m.phone}`} className={`whitespace-nowrap rounded font-medium text-home-fg underline decoration-home-line/25 underline-offset-4 hover:decoration-home-fg ${FOCUS}`}>
                                                                 {formatPhone(m.phone)}

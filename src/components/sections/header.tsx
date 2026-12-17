@@ -315,7 +315,7 @@ export function Header() {
     const overDark = useDarkSectionBelow(pathname);
     const homeTheme = useHomeTheme(pathname);
     // Страницы в стиле главной: светлая/тёмная тема и переключатель в шапке
-    const isHome = THEMED_PATHS.includes(pathname) || pathname.startsWith("/career/blog");
+    const isHome = THEMED_PATHS.includes(pathname) || pathname.startsWith("/career/blog") || pathname.startsWith("/career/team");
 
     useBodyScrollLock(mobileOpen);
 

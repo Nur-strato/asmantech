@@ -101,7 +101,7 @@ export interface PageMetadataOptions {
     imageHeight?: number;
     imageAlt?: string;
     absoluteTitle?: boolean;
-    ogType?: "website" | "article";
+    ogType?: "website" | "article" | "profile";
     noIndex?: boolean;
     followOnNoIndex?: boolean;
     indexedLocales?: readonly Locale[];

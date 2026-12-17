@@ -4,6 +4,7 @@ import { ImageResponse } from "next/og";
 import { ALL_LOCALES, BRAND, SEO_ROUTES, type StaticRouteKey } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 import { BLOG_POSTS, CATEGORY_LABELS, getPost } from "@/data/blog";
+import { TEAM, displayName, getMember } from "@/data/team";
 
 /**
  * OG-картинки 1200×630 для каждой страницы и языка: /og/solutions-web-dev.ru.png
@@ -20,6 +21,7 @@ export function generateStaticParams() {
     return [
         ...OG_ROUTES.flatMap((key) => ALL_LOCALES.map((locale) => ({ file: `${key}.${locale}.png` }))),
         ...BLOG_POSTS.flatMap((post) => ALL_LOCALES.map((locale) => ({ file: `blog-${post.slug}.${locale}.png` }))),
+        ...TEAM.flatMap((m) => ALL_LOCALES.map((locale) => ({ file: `team-${m.slug}.${locale}.png` }))),
     ];
 }
 
@@ -35,7 +37,11 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
     let fullTitle: string;
     let section: string | null;
     const post = name.startsWith("blog-") ? getPost(name.slice(5)) : undefined;
-    if (post) {
+    const member = name.startsWith("team-") ? getMember(name.slice(5)) : undefined;
+    if (member) {
+        fullTitle = displayName(member, locale);
+        section = member.role[locale];
+    } else if (post) {
         fullTitle = post.locales[locale].title;
         section = `${SEO_ROUTES["career-blog"].locales[locale].crumb} · ${CATEGORY_LABELS[post.category][locale]}`;
     } else {

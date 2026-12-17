@@ -1,3 +1,4 @@
+import type { Locale } from "@/i18n/routing";
 import {
     BRAND,
     LOCALE_SEO,
@@ -10,11 +11,11 @@ import {
     type BreadcrumbItem,
     type StaticRouteKey,
 } from "@/lib/seo";
-import { TEAM, alternateNames } from "@/data/team";
+import { TEAM, alternateNames, displayName, hasProfile, profilePath, text, type TeamMember } from "@/data/team";
 
 const ORG_ID = `${SITE_URL}/#organization`;
-/** Постоянный @id человека: его карточка в блоке Developers на /career */
-const personId = (slug: string) => `${SITE_URL}/career#${slug}`;
+/** Постоянный @id человека: его личная страница /career/team/<slug> */
+const personId = (slug: string) => `${SITE_URL}/career/team/${slug}#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const AREA_SERVED = [
@@ -491,23 +492,71 @@ export function BlogPostingJsonLd({
     return <JsonLdScript data={data} />;
 }
 
+/** Person для Schema.org. `full` — со всем, что есть в профиле (для личной страницы) */
+function personNode(m: TeamMember, locale: Locale, full = false) {
+    const abs = (src: string) => (src.startsWith("http") ? src : `${SITE_URL}${src}`);
+    return {
+        "@type": "Person",
+        "@id": personId(m.slug),
+        name: m.name,
+        alternateName: alternateNames(m),
+        jobTitle: m.jobTitle,
+        url: localizedUrl(locale, profilePath(m)),
+        worksFor: { "@id": ORG_ID },
+        ...(m.phone ? { telephone: m.phone } : {}),
+        ...(m.sameAs && m.sameAs.length > 0 ? { sameAs: m.sameAs } : {}),
+        ...(full && m.photo ? { image: abs(m.photo) } : {}),
+        ...(full && m.bio ? { description: m.bio[locale] } : {}),
+        ...(full && m.education?.length
+            ? { alumniOf: m.education.map((e) => ({ "@type": "EducationalOrganization", name: text(e.school, locale), ...(e.url ? { url: e.url } : {}) })) }
+            : {}),
+        ...(full && m.courses?.length
+            ? {
+                  hasCredential: m.courses.map((c) => ({
+                      "@type": "EducationalOccupationalCredential",
+                      name: text(c.title, locale),
+                      ...(c.provider ? { recognizedBy: { "@type": "Organization", name: c.provider } } : {}),
+                      ...(c.url ? { url: c.url } : {}),
+                  })),
+              }
+            : {}),
+        ...(full && m.achievements?.length ? { award: m.achievements.map((a) => text(a.title, locale)) } : {}),
+        ...(full && m.skills?.length ? { knowsAbout: m.skills } : {}),
+    };
+}
+
 /** Команда (блок Developers на /career): Person для каждого — так поисковики связывают имя человека с Asman Tech */
 export function TeamJsonLd({ locale: rawLocale }: { locale: string }) {
     const locale = normalizeLocale(rawLocale);
-    const pageUrl = localizedUrl(locale, "/career");
+    const data = { "@context": "https://schema.org", "@graph": TEAM.map((m) => personNode(m, locale)) };
+    return <JsonLdScript data={data} />;
+}
+
+/** Личная страница: ProfilePage + Person + хлебные крошки (Главная → Карьера → имя) */
+export function ProfilePageJsonLd({ member, locale: rawLocale }: { member: TeamMember; locale: string }) {
+    const locale = normalizeLocale(rawLocale);
+    const url = localizedUrl(locale, profilePath(member));
+    const name = displayName(member, locale);
+    const crumbs = [...getRouteBreadcrumbs("career", locale), { name, url }];
     const data = {
         "@context": "https://schema.org",
-        "@graph": TEAM.map((m) => ({
-            "@type": "Person",
-            "@id": personId(m.slug),
-            name: m.name,
-            alternateName: alternateNames(m),
-            jobTitle: m.jobTitle,
-            url: `${pageUrl}#${m.slug}`,
-            worksFor: { "@id": ORG_ID },
-            ...(m.phone ? { telephone: m.phone } : {}),
-            ...(m.sameAs && m.sameAs.length > 0 ? { sameAs: m.sameAs } : {}),
-        })),
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "@id": `${url}#breadcrumb`,
+                itemListElement: crumbs.map((item, idx) => ({ "@type": "ListItem", position: idx + 1, name: item.name, item: item.url })),
+            },
+            {
+                "@type": "ProfilePage",
+                "@id": url,
+                url,
+                name,
+                inLanguage: LOCALE_SEO[locale].inLanguage,
+                isPartOf: { "@id": WEBSITE_ID },
+                breadcrumb: { "@id": `${url}#breadcrumb` },
+                mainEntity: personNode(member, locale, hasProfile(member)),
+            },
+        ],
     };
     return <JsonLdScript data={data} />;
 }

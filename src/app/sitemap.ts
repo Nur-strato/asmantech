@@ -3,6 +3,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import { ALL_LOCALES, LOCALE_SEO, SEO_ROUTES, SITE_URL, localizedUrl, type RouteSeoEntry } from "@/lib/seo";
 import { PROJECTS } from "@/data/projects";
 import { BLOG_BASE, BLOG_POSTS } from "@/data/blog";
+import { TEAM, hasProfile, profilePath } from "@/data/team";
 
 type ChangeFreq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
@@ -83,6 +84,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
                 lastModified: modified,
             })),
         )
+    }
+
+    // 4. Личные страницы команды — только заполненные (пустые закрыты noindex)
+    for (const member of TEAM.filter(hasProfile)) {
+        entries.push(
+            ...buildEntriesForLocales(profilePath(member), ALL_LOCALES, 0.5, "monthly", member.photo ? toAbsoluteImageUrl(member.photo) : undefined)
+        );
     }
 
     return entries;
