@@ -46,7 +46,7 @@ export type TeamMember = {
     sameAs?: string[];
 
     // ---- Личная страница. Пустые разделы не показываются. Только правда: что не подтверждено — не пишем ----
-    /** Фото: файл в public/team/, например "/team/nurmukhamed.jpg" (квадратное, от 400×400) */
+    /** Фото: файл в public/team/, например "/team/nurmukhamed.jpg" (квадратное, 800×800) — оно же превью ссылки */
     photo?: string;
     /** 1–2 предложения о человеке */
     bio?: Record<Locale, string>;
@@ -85,6 +85,7 @@ export const TEAM: TeamMember[] = [
                     kg: "Колдонмо математика жана информатика",
                 },
                 url: "https://auca.kg",
+                logo: "/images/partners/auca.png",
             },
             { school: "MITx", program: "MicroMasters · Data Science", url: "https://micromasters.mit.edu" },
         ],

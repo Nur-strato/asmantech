@@ -47,8 +47,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: `${name} — ${role}`,
         description: m.bio?.[locale] ?? PROFILE_UI[locale].description(name, role),
         ogType: "profile",
-        image: `/og/team-${m.slug}.${locale}.png`,
-        imageAlt: `${name} — ${role}, Asman Tech`,
+        // Превью ссылки: настоящее фото, а без него — общая картинка бренда.
+        // Карточку с текстом не генерируем: Google показывает её рядом с именем как будто это фото человека
+        ...(m.photo ? { image: m.photo, imageWidth: 800, imageHeight: 800, imageAlt: name } : {}),
         // Пока в профиле только имя и роль — страница слишком пустая для поиска
         noIndex: !hasProfile(m),
     });

@@ -4,7 +4,6 @@ import { ImageResponse } from "next/og";
 import { ALL_LOCALES, BRAND, SEO_ROUTES, type StaticRouteKey } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 import { BLOG_POSTS, CATEGORY_LABELS, getPost } from "@/data/blog";
-import { TEAM, displayName, getMember } from "@/data/team";
 
 /**
  * OG-картинки 1200×630 для каждой страницы и языка: /og/solutions-web-dev.ru.png
@@ -21,11 +20,9 @@ export function generateStaticParams() {
     return [
         ...OG_ROUTES.flatMap((key) => ALL_LOCALES.map((locale) => ({ file: `${key}.${locale}.png` }))),
         ...BLOG_POSTS.flatMap((post) => ALL_LOCALES.map((locale) => ({ file: `blog-${post.slug}.${locale}.png` }))),
-        ...TEAM.flatMap((m) => ALL_LOCALES.map((locale) => ({ file: `team-${m.slug}.${locale}.png` }))),
     ];
 }
 
-const LABELS: Record<Locale, string> = { ru: "Бишкек · по договору · с гарантией", en: "Bishkek · under contract · guaranteed", kg: "Бишкек · келишим менен · кепилдик менен" };
 
 export async function GET(_req: Request, { params }: { params: Promise<{ file: string }> }) {
     const { file } = await params;
@@ -37,11 +34,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
     let fullTitle: string;
     let section: string | null;
     const post = name.startsWith("blog-") ? getPost(name.slice(5)) : undefined;
-    const member = name.startsWith("team-") ? getMember(name.slice(5)) : undefined;
-    if (member) {
-        fullTitle = displayName(member, locale);
-        section = member.role[locale];
-    } else if (post) {
+    if (post) {
         fullTitle = post.locales[locale].title;
         section = `${SEO_ROUTES["career-blog"].locales[locale].crumb} · ${CATEGORY_LABELS[post.category][locale]}`;
     } else {
@@ -51,9 +44,13 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
         const parent = "parent" in SEO_ROUTES[key] ? (SEO_ROUTES[key] as { parent?: StaticRouteKey }).parent : undefined;
         section = parent && parent !== "home" ? SEO_ROUTES[parent].locales[locale].crumb : null;
     }
-    const font = await readFile(path.join(process.cwd(), "src/app/og/NotoSans-Bold.ttf"));
+    const [font, logo] = await Promise.all([
+        readFile(path.join(process.cwd(), "src/app/og/NotoSans-Bold.ttf")),
+        readFile(path.join(process.cwd(), "public/images/logo.png")),
+    ]);
     const title = fullTitle.length > 70 ? `${fullTitle.slice(0, 68)}…` : fullTitle;
 
+    // Чёрно-белая карточка в стиле сайта: настоящий логотип, раздел, заголовок, адрес. Без градиентов и слоганов
     return new ImageResponse(
         (
             <div
@@ -63,26 +60,22 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
-                    padding: "72px 80px",
-                    background: "radial-gradient(120% 120% at 100% 0%, #123524 0%, #0a0a0a 55%)",
-                    color: "#fff",
+                    padding: "64px 80px 60px",
+                    background: "#ffffff",
+                    color: "#0a0a0a",
                     fontFamily: "Noto Sans",
                 }}
             >
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-                        <div style={{ width: 18, height: 18, borderRadius: 9, background: "#1fbf75" }} />
-                        <div style={{ fontSize: 34, letterSpacing: -0.5 }}>{BRAND.name}</div>
-                    </div>
-                    {section && <div style={{ fontSize: 26, color: "#a3a3a3" }}>{section}</div>}
+                    {/* logo.png 1284×336; next/image в ImageResponse не работает */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`data:image/png;base64,${logo.toString("base64")}`} width={214} height={56} alt="" />
+                    {section && <div style={{ fontSize: 26, color: "#737373" }}>{section}</div>}
                 </div>
 
-                <div style={{ display: "flex", fontSize: title.length > 40 ? 68 : 82, lineHeight: 1.05, letterSpacing: -2.5, maxWidth: 1040 }}>{title}</div>
+                <div style={{ display: "flex", fontSize: title.length > 40 ? 66 : 80, lineHeight: 1.06, letterSpacing: -2.5, maxWidth: 1040 }}>{title}</div>
 
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 26, color: "#a3a3a3" }}>
-                    <div>{LABELS[locale]}</div>
-                    <div style={{ color: "#fff" }}>asmantech.com</div>
-                </div>
+                <div style={{ display: "flex", borderTop: "2px solid #0a0a0a", paddingTop: 26, fontSize: 26 }}>asmantech.com</div>
             </div>
         ),
         {
