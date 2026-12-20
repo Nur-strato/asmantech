@@ -553,10 +553,14 @@ function SwiftVisual({ active }: VisualProps) {
 
 function SwiftUIVisual({ active }: VisualProps) {
     const tr = useTr();
+    const swiftUiCode: Tok[][] = [
+        [["Button", "t"], ["(", "p"], [`"${tr("Оформить заказ")}"`, "s"], [") {", "p"]],
+        ...SWIFTUI_CODE.slice(1),
+    ];
     return (
         <div className="flex w-full flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <div className="w-full max-w-[290px]">
-                <CodeBlock lines={SWIFTUI_CODE} active={active} title="CartView.swift" />
+                <CodeBlock lines={swiftUiCode} active={active} title="CartView.swift" />
             </div>
             <ArrowRight size={18} className="shrink-0 rotate-90 text-neutral-400 sm:rotate-0" aria-hidden="true" />
             <div className="w-[150px] rounded-[18px] bg-[#F2F2F7] p-3 ring-1 ring-neutral-200">

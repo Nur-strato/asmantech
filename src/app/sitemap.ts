@@ -21,7 +21,7 @@ function buildEntriesForLocales(
     locales: readonly Locale[],
     priority: number,
     changeFrequency: ChangeFreq,
-    images?: string[]
+    images?: string[] | ((locale: Locale) => string[] | undefined)
 ): MetadataRoute.Sitemap {
     if (locales.length === 0) return [];
 
@@ -36,14 +36,17 @@ function buildEntriesForLocales(
         alternates = { languages };
     }
 
-    return locales.map((locale) => ({
-        url: localizedUrl(locale, path),
-        lastModified: LAST_MODIFIED,
-        changeFrequency,
-        priority,
-        ...(alternates ? { alternates } : {}),
-        ...(images && images.length > 0 ? { images } : {}),
-    }));
+    return locales.map((locale) => {
+        const localeImages = typeof images === "function" ? images(locale) : images;
+        return {
+            url: localizedUrl(locale, path),
+            lastModified: LAST_MODIFIED,
+            changeFrequency,
+            priority,
+            ...(alternates ? { alternates } : {}),
+            ...(localeImages && localeImages.length > 0 ? { images: localeImages } : {}),
+        };
+    });
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -75,11 +78,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         );
     }
 
-    // 3. Статьи блога — с датой публикации/обновления статьи
+    // 3. Статьи блога — с датой публикации/обновления статьи и локализованной OG-картинкой
     for (const post of BLOG_POSTS) {
         const modified = new Date(`${post.updated ?? post.date}T00:00:00.000Z`);
         entries.push(
-            ...buildEntriesForLocales(`${BLOG_BASE}/${post.slug}`, ALL_LOCALES, 0.7, "monthly", [`${SITE_URL}/og/blog-${post.slug}.ru.png`]).map((e) => ({
+            ...buildEntriesForLocales(`${BLOG_BASE}/${post.slug}`, ALL_LOCALES, 0.7, "monthly", (locale) => [`${SITE_URL}/og/blog-${post.slug}.${locale}.png`]).map((e) => ({
                 ...e,
                 lastModified: modified,
             })),

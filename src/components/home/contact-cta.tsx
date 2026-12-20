@@ -55,8 +55,8 @@ export function ContactCta() {
                                     <li key={c.key} className="group flex items-center gap-4 border-b border-home-line/10 py-4 sm:py-5">
                                         <span className="w-7 shrink-0 font-mono text-[11px] tabular-nums text-home-subtle">
                                             {String(i + 1).padStart(2, "0")}
-                                        </span>
-                                        <span className="w-24 shrink-0 text-[15px] text-home-muted sm:w-32">{t(`channels.${c.key}`)}</span>
+                                        </span>{" "}
+                                        <span className="w-24 shrink-0 text-[15px] text-home-muted sm:w-32">{t(`channels.${c.key}`)}</span>{" "}
                                         <a
                                             href={c.href}
                                             target={c.href.startsWith("http") ? "_blank" : undefined}

@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { getRouteMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { RouteJsonLd } from "@/components/seo/json-ld";
+import { ServiceRelated } from "@/components/seo/service-related";
 import SeoPromotionClient from "../seo-promotion";
 import { TrScope } from "@/i18n/tr-scope";
 
@@ -21,6 +22,7 @@ export default async function Page({ params }: Props) {
             <RouteJsonLd routeKey="solutions-seo-promotion" locale={locale} />
             <Breadcrumbs routeKey="solutions-seo-promotion" locale={locale} />
             <SeoPromotionClient />
+            <ServiceRelated serviceHref="/solutions/seo-opt/seo-promotion" locale={locale} />
         </TrScope>
     );
 }

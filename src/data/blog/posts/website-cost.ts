@@ -4,13 +4,14 @@ import type { BlogPost } from "../types";
 export const websiteCost: BlogPost = {
     slug: "skolko-stoit-sajt",
     date: "2026-12-13",
+    updated: "2026-12-19",
     category: "prices",
     service: { href: "/solutions/web-dev", label: { ru: "Разработка сайтов", en: "Website development", kg: "Сайт иштеп чыгуу" } },
     locales: {
         ru: {
-            title: "Сколько стоит сайт и из чего складывается цена",
+            title: "Сколько стоит сайт в Бишкеке: цены и сроки",
             description:
-                "Реальные цены на сайты: от 15 000 сом за лендинг до 100 000+ за платформу. Сроки, что входит в цену, расходы на содержание и почему цена не вырастет.",
+                "Цены на сайты в Бишкеке: от 15 000 сом за лендинг до 100 000+ за платформу. Сроки, что входит в цену, содержание и как сравнить предложения.",
             tldr: [
                 "Сайт у нас стоит от **15 000 сом** (лендинг) до **100 000+ сом** (платформа с личными кабинетами).",
                 "Цену определяет функциональность, а не количество «красивостей»: каталог, база данных, кабинеты, интеграции.",
@@ -55,6 +56,20 @@ export const websiteCost: BlogPost = {
                 },
                 { type: "h2", id: "soderzhanie", text: "Сколько стоит содержать сайт" },
                 { type: "p", text: "После запуска остаются два платежа. **Хостинг** — от 360 сом в месяц, SSL и ежедневные бэкапы уже включены. **Домен** — раз в год, по официальной цене реестра, без нашей наценки. Больше обязательных платежей нет." },
+                { type: "h2", id: "kak-sravnit", text: "Как сравнить предложения в Бишкеке" },
+                { type: "p", text: "Сайт в Бишкеке можно заказать у фрилансера, в студии или собрать самому на конструкторе — цены сильно отличаются. Чтобы сравнивать честно, задайте каждому исполнителю пять вопросов:" },
+                {
+                    type: "list",
+                    ordered: true,
+                    items: [
+                        "**Цена итоговая или «от»?** Сумма — в сомах и закреплена в договоре.",
+                        "**Чей домен и код?** Домен оформлен на вас, код передан вам — иначе вы привязаны к исполнителю.",
+                        "**Что со сроками?** Срок и ответственность за просрочку — в договоре, а не на словах.",
+                        "**Сколько стоит содержание?** Хостинг, домен и поддержка оплачиваются каждый год — узнайте суммы заранее.",
+                        "**Где живые проекты?** Откройте сайты из портфолио и проверьте их в Google PageSpeed. Наши — в разделе [проекты](/projects).",
+                    ],
+                },
+                { type: "callout", tone: "info", title: "Конструктор или разработка?", text: "Разобрали отдельно: [Tilda или разработка с нуля](/career/blog/tilda-ili-razrabotka)." },
                 { type: "h2", id: "riski", text: "Почему цена не вырастет" },
                 {
                     type: "stats",
@@ -68,9 +83,9 @@ export const websiteCost: BlogPost = {
             ],
         },
         en: {
-            title: "What a Website Costs and What Drives the Price",
+            title: "Website Cost in Bishkek: Prices and Timelines",
             description:
-                "Real website prices: from 15,000 KGS for a landing page to 100,000+ for a platform. Timelines, what's included, running costs, and why the price won't grow.",
+                "Website prices in Bishkek: from 15,000 KGS for a landing page to 100,000+ for a platform. Timelines, what's included, running costs and how to compare offers.",
             tldr: [
                 "A website with us costs from **15,000 KGS** (landing page) to **100,000+ KGS** (a platform with user accounts).",
                 "Functionality drives the price — catalog, database, accounts, integrations — not decoration.",
@@ -115,6 +130,20 @@ export const websiteCost: BlogPost = {
                 },
                 { type: "h2", id: "soderzhanie", text: "What it costs to keep a site running" },
                 { type: "p", text: "After launch, two payments remain. **Hosting** — from 360 KGS per month, with SSL and daily backups included. **Domain** — once a year at the official registry price, with no markup from us. There are no other mandatory payments." },
+                { type: "h2", id: "kak-sravnit", text: "How to compare offers in Bishkek" },
+                { type: "p", text: "In Bishkek you can order a website from a freelancer or a studio, or build it yourself on a website builder — prices vary a lot. To compare fairly, ask every contractor five questions:" },
+                {
+                    type: "list",
+                    ordered: true,
+                    items: [
+                        "**Is it the final price or a “from” price?** The amount should be in KGS and fixed in the contract.",
+                        "**Who owns the domain and the code?** The domain is registered to you and the code is handed over — otherwise you're tied to the contractor.",
+                        "**What about deadlines?** The deadline and the penalty for delay are in the contract, not just promised.",
+                        "**What does upkeep cost?** Hosting, domain and support are paid every year — get the numbers up front.",
+                        "**Where are the live projects?** Open the portfolio sites and test them in Google PageSpeed. Ours are in [projects](/projects).",
+                    ],
+                },
+                { type: "callout", tone: "info", title: "Website builder or custom build?", text: "We covered it separately: [Tilda or custom development](/career/blog/tilda-ili-razrabotka)." },
                 { type: "h2", id: "riski", text: "Why the price won't grow" },
                 {
                     type: "stats",
@@ -128,9 +157,9 @@ export const websiteCost: BlogPost = {
             ],
         },
         kg: {
-            title: "Сайт канча турат жана баасы эмнеден турат",
+            title: "Бишкекте сайт канча турат: баалар жана мөөнөттөр",
             description:
-                "Сайттардын чыныгы баалары: лендинг 15 000 сомдон, платформа 100 000+ сомдон. Мөөнөттөр, баага эмне кирет, кармоо чыгымы жана эмне үчүн баа өспөйт.",
+                "Бишкектеги сайттардын баалары: лендинг 15 000 сомдон, платформа 100 000+ сомдон. Мөөнөттөр, баага эмне кирет, кармоо чыгымы жана сунуштарды салыштыруу.",
             tldr: [
                 "Бизде сайт **15 000 сомдон** (лендинг) **100 000+ сомго** чейин (жеке кабинеттери бар платформа) турат.",
                 "Бааны кооздук эмес, функционал аныктайт: каталог, маалымат базасы, кабинеттер, интеграциялар.",
@@ -175,6 +204,20 @@ export const websiteCost: BlogPost = {
                 },
                 { type: "h2", id: "soderzhanie", text: "Сайтты кармоо канча турат" },
                 { type: "p", text: "Ишке киргизгенден кийин эки төлөм калат. **Хостинг** — айына 360 сомдон, SSL жана күнүмдүк бэкаптар кошулган. **Домен** — жылына бир жолу, реестрдин расмий баасы менен, биздин үстөк баасыз. Башка милдеттүү төлөмдөр жок." },
+                { type: "h2", id: "kak-sravnit", text: "Бишкекте сунуштарды кантип салыштыруу керек" },
+                { type: "p", text: "Бишкекте сайтты фрилансерден же студиядан буйрутма кылса болот, же конструктордо өзү жасаса болот — баалар абдан ар түрдүү. Адилет салыштыруу үчүн ар бир аткаруучуга беш суроо бериңиз:" },
+                {
+                    type: "list",
+                    ordered: true,
+                    items: [
+                        "**Баа акыркыбы же «...дан башталат»?** Сумма сом менен жазылып, келишимде бекитилиши керек.",
+                        "**Домен жана код кимдики?** Домен сиздин атыңызга катталып, код сизге берилиши керек — болбосо аткаруучуга байланып каласыз.",
+                        "**Мөөнөттөр кандай?** Мөөнөт жана кечиктирүү үчүн жоопкерчилик оозеки эмес, келишимде жазылышы керек.",
+                        "**Кармоо канча турат?** Хостинг, домен жана колдоо жыл сайын төлөнөт — суммаларды алдын ала билип алыңыз.",
+                        "**Иштеп жаткан долбоорлор кайда?** Портфолиодогу сайттарды ачып, Google PageSpeed аркылуу текшериңиз. Биздикилер — [долбоорлор](/projects) бөлүмүндө.",
+                    ],
+                },
+                { type: "callout", tone: "info", title: "Конструкторбу же иштеп чыгуубу?", text: "Өзүнчө талдадык: [Tilda же нөлдөн иштеп чыгуу](/career/blog/tilda-ili-razrabotka)." },
                 { type: "h2", id: "riski", text: "Эмне үчүн баа өспөйт" },
                 {
                     type: "stats",

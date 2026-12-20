@@ -11,6 +11,8 @@ import { ArrowUpRight, ArrowRight, Check, Plus, X, Loader2, Clock } from "lucide
 import { useTr } from "@/i18n/tr";
 import { PromoStack } from "@/components/ui/promo-price";
 import { FaqJsonLd } from "@/components/seo/json-ld";
+import { Reveal } from "@/components/home/reveal";
+export { Reveal };
 
 // ============================================================
 // ДИЗАЙН-КОНСТАНТЫ
@@ -83,41 +85,7 @@ export function useCountUp(target: number, run: boolean, duration = 1500) {
     return value;
 }
 
-// ============================================================
-// ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ
-// ============================================================
-export function Reveal({
-    children,
-    delay = 0,
-    className = "",
-    immediate = false,
-}: {
-    children: React.ReactNode;
-    delay?: number;
-    className?: string;
-    /** Первый экран: появляется CSS-анимацией сразу при загрузке, не дожидаясь JS (быстрый LCP) */
-    immediate?: boolean;
-}) {
-    const [ref, shown] = useInView<HTMLDivElement>(0.12);
-    if (immediate) {
-        return (
-            <div className={`reveal-in ${className}`} style={{ animationDelay: `${delay}ms` }}>
-                {children}
-            </div>
-        );
-    }
-    return (
-        <div
-            ref={ref}
-            style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
-            className={`transition-[opacity,transform] duration-1000 ${EASE} motion-reduce:transition-none ${
-                shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 motion-reduce:opacity-100 motion-reduce:translate-y-0"
-            } ${className}`}
-        >
-            {children}
-        </div>
-    );
-}
+// Reveal реэкспортируется из @/components/home/reveal (SSR-видимый, без opacity-0 для ботов)
 
 // ============================================================
 // ЗАГОЛОВОК РАЗДЕЛА: номер + подпись + крупный заголовок
@@ -230,9 +198,12 @@ export function ServiceHero({
                 <h1 className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 text-[44px] font-semibold leading-[0.95] tracking-[-0.055em] text-neutral-950 min-[375px]:text-[48px] xs:text-[60px] sm:text-[84px] lg:text-[88px] xl:text-[104px]">
                     {tr(title)}
                     {badge && (
-                        <span className="rounded-full bg-neutral-950 px-3.5 py-1.5 font-mono text-[18px] font-bold tracking-wider text-white sm:text-[22px]">
-                            {badge}
-                        </span>
+                        <>
+                            {" "}
+                            <span className="rounded-full bg-neutral-950 px-3.5 py-1.5 font-mono text-[18px] font-bold tracking-wider text-white sm:text-[22px]">
+                                {badge}
+                            </span>
+                        </>
                     )}
                 </h1>
 

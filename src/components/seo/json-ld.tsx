@@ -19,10 +19,11 @@ const personId = (slug: string) => `${SITE_URL}/career/team/${slug}#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const AREA_SERVED = [
+    { "@type": "City", name: "Bishkek" },
+    { "@type": "City", name: "Osh" },
+    { "@type": "City", name: "Jalal-Abad" },
+    { "@type": "City", name: "Karakol" },
     { "@type": "Country", name: "Kyrgyzstan" },
-    { "@type": "Country", name: "Kazakhstan" },
-    { "@type": "Country", name: "Uzbekistan" },
-    { "@type": "Country", name: "United States" },
 ];
 
 const OFFER_CATALOG_KEYS = [
@@ -54,10 +55,10 @@ export function SiteJsonLd({ locale: rawLocale }: { locale: string }) {
         "@context": "https://schema.org",
         "@graph": [
             {
-                "@type": "Organization",
+                "@type": ["Organization", "ProfessionalService"],
                 "@id": ORG_ID,
                 name: BRAND.name,
-                alternateName: ["AsmanTech", "Asman Tech IT"],
+                alternateName: ["AsmanTech", "Asman Tech IT", "Asman Tech Бишкек"],
                 legalName: BRAND.legalName,
                 url: SITE_URL,
                 logo: {
@@ -70,10 +71,18 @@ export function SiteJsonLd({ locale: rawLocale }: { locale: string }) {
                 description: homeCopy.description,
                 telephone: BRAND.phone,
                 email: BRAND.email,
+                priceRange: "$$",
+                currenciesAccepted: "KGS",
                 address: {
                     "@type": "PostalAddress",
                     addressLocality: BRAND.city,
+                    addressRegion: "Bishkek",
                     addressCountry: BRAND.country,
+                },
+                geo: {
+                    "@type": "GeoCoordinates",
+                    latitude: 42.8746,
+                    longitude: 74.5698,
                 },
                 contactPoint: [
                     {
@@ -81,8 +90,8 @@ export function SiteJsonLd({ locale: rawLocale }: { locale: string }) {
                         telephone: BRAND.phone,
                         email: BRAND.email,
                         contactType: "sales",
-                        availableLanguage: ["Russian", "English", "Kyrgyz"],
-                        areaServed: ["KG", "KZ", "UZ", "US"],
+                        availableLanguage: ["Russian", "Kyrgyz", "English"],
+                        areaServed: ["KG"],
                     },
                 ],
                 areaServed: AREA_SERVED,
@@ -111,8 +120,10 @@ export function SiteJsonLd({ locale: rawLocale }: { locale: string }) {
                         };
                     }),
                 },
-                sameAs: [BRAND.telegram],
-                founder: TEAM.filter((m) => m.founder).map((m) => ({ "@type": "Person", "@id": personId(m.slug), name: m.name })),
+                sameAs: [BRAND.telegram, BRAND.instagram, BRAND.twogis],
+                founder: TEAM.filter((m) => m.founder).map((m) =>
+                    hasProfile(m) ? { "@type": "Person", "@id": personId(m.slug), name: m.name } : { "@type": "Person", name: m.name }
+                ),
             },
             {
                 "@type": "WebSite",
@@ -146,15 +157,30 @@ export function BreadcrumbJsonLd({ items }: { items: BreadcrumbItem[] }) {
     return <JsonLdScript data={data} />;
 }
 
-function buildServiceOffer(url: string, priceKgs: number, priceUnit: "flat" | "from" | "monthly" | "per_sqm" = "flat") {
+/** Текущая акция −50% (синхронизирована с src/components/ui/promo-price.tsx) */
+const PROMO_ACTIVE = true;
+const PROMO_MULTIPLIER = 0.5;
+const PROMO_VALID_UNTIL = "2026-12-31";
+
+function buildServiceOffer(
+    url: string,
+    priceKgs: number,
+    priceUnit: "flat" | "from" | "monthly" | "per_sqm" = "flat",
+    promoDiscount = true
+) {
+    const applyPromo = PROMO_ACTIVE && promoDiscount;
+    const effectivePrice = applyPromo ? Math.round(priceKgs * PROMO_MULTIPLIER) : priceKgs;
+    const validUntil = applyPromo ? { priceValidUntil: PROMO_VALID_UNTIL } : {};
+
     if (priceUnit === "monthly") {
         return {
             "@type": "Offer",
             url,
             availability: "https://schema.org/InStock",
+            ...validUntil,
             priceSpecification: {
                 "@type": "UnitPriceSpecification",
-                price: String(priceKgs),
+                price: String(effectivePrice),
                 priceCurrency: "KGS",
                 unitCode: "MON",
                 referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
@@ -166,11 +192,13 @@ function buildServiceOffer(url: string, priceKgs: number, priceUnit: "flat" | "f
             "@type": "Offer",
             url,
             availability: "https://schema.org/InStock",
+            ...validUntil,
             priceSpecification: {
                 "@type": "UnitPriceSpecification",
-                minPrice: String(priceKgs),
+                price: String(effectivePrice),
                 priceCurrency: "KGS",
                 unitCode: "MTK",
+                referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MTK" },
             },
         };
     }
@@ -179,18 +207,20 @@ function buildServiceOffer(url: string, priceKgs: number, priceUnit: "flat" | "f
             "@type": "Offer",
             url,
             availability: "https://schema.org/InStock",
+            ...validUntil,
             priceSpecification: {
                 "@type": "PriceSpecification",
-                minPrice: String(priceKgs),
+                minPrice: String(effectivePrice),
                 priceCurrency: "KGS",
             },
         };
     }
     return {
         "@type": "Offer",
-        price: String(priceKgs),
+        price: String(effectivePrice),
         priceCurrency: "KGS",
         availability: "https://schema.org/InStock",
+        ...validUntil,
         url,
     };
 }
@@ -243,7 +273,9 @@ export function RouteJsonLd({
             url: svc.url,
             provider: { "@id": ORG_ID },
             areaServed: AREA_SERVED,
-            ...(svc.startingPriceKgs ? { offers: buildServiceOffer(svc.url, svc.startingPriceKgs, svc.priceUnit) } : {}),
+            ...(svc.startingPriceKgs
+                ? { offers: buildServiceOffer(svc.url, svc.startingPriceKgs, svc.priceUnit, svc.promoDiscount) }
+                : {}),
         });
     }
 
@@ -471,12 +503,23 @@ export function BlogPostingJsonLd({
                 itemListElement: crumbs.map((item, idx) => ({ "@type": "ListItem", position: idx + 1, name: item.name, item: item.url })),
             },
             {
+                "@type": "WebPage",
+                "@id": `${url}#webpage`,
+                url,
+                name: title,
+                description,
+                inLanguage: LOCALE_SEO[locale].inLanguage,
+                isPartOf: { "@id": WEBSITE_ID },
+                breadcrumb: { "@id": `${url}#breadcrumb` },
+                mainEntity: { "@id": `${url}#article` },
+            },
+            {
                 "@type": "BlogPosting",
                 "@id": `${url}#article`,
                 headline: title,
                 description,
                 url,
-                mainEntityOfPage: url,
+                mainEntityOfPage: { "@id": `${url}#webpage` },
                 image: image.startsWith("http") ? image : `${SITE_URL}${image}`,
                 datePublished,
                 dateModified,
@@ -485,7 +528,6 @@ export function BlogPostingJsonLd({
                 author: { "@id": ORG_ID },
                 publisher: { "@id": ORG_ID },
                 isPartOf: { "@type": "Blog", "@id": `${localizedUrl(locale, "/career/blog")}#blog`, name: SEO_ROUTES["career-blog"].locales[locale].title },
-                breadcrumb: { "@id": `${url}#breadcrumb` },
             },
         ],
     };

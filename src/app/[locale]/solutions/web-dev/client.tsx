@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { useTr } from "@/i18n/tr";
 import { PromoOldPrice, PromoPrice } from "@/components/ui/promo-price";
+import { Reveal } from "@/components/home/reveal";
 
 // ============================================================
 // ДЕКОРАТИВНЫЕ ФОНЫ
@@ -102,51 +103,7 @@ function useCountUp(target: number, run: boolean, duration = 1600) {
     return value;
 }
 
-// ============================================================
-// АНИМАЦИЯ ПОЯВЛЕНИЯ ПРИ СКРОЛЛЕ
-// ============================================================
-function Reveal({
-                    children,
-                    delay = 0,
-                    className = "",
-                }: {
-    children: React.ReactNode;
-    delay?: number;
-    className?: string;
-}) {
-    const ref = useRef<HTMLDivElement>(null);
-    const [shown, setShown] = useState(false);
-
-    useEffect(() => {
-        const el = ref.current;
-        if (!el) return;
-        const io = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    setShown(true);
-                    io.disconnect();
-                }
-            },
-            { threshold: 0.12 }
-        );
-        io.observe(el);
-        return () => io.disconnect();
-    }, []);
-
-    return (
-        <div
-            ref={ref}
-            style={{ transitionDelay: `${delay}ms` }}
-            className={`transition-all duration-1000 ${EASE} motion-reduce:transition-none ${
-                shown
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-10 motion-reduce:opacity-100 motion-reduce:translate-y-0"
-            } ${className}`}
-        >
-            {children}
-        </div>
-    );
-}
+// Reveal импортирован из @/components/home/reveal (SSR-видимый)
 
 // ============================================================
 // КАРТОЧКА С ПОДСВЕТКОЙ ЗА КУРСОРОМ (glow={false} — без подсветки)

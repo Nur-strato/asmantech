@@ -9,9 +9,11 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { useLocale } from "next-intl";
 import { ArrowRight, ArrowUpRight, Maximize2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useTr } from "@/i18n/tr";
+import { SEO_ROUTES, normalizeLocale } from "@/lib/seo";
 import { PROJECTS_BASE, findProject, nextProject, projectDomain } from "@/data/projects";
 import { FullscreenDemo } from "@/components/ui/fullscreen-demo";
 import { DemoViewer } from "./demo-viewer";
@@ -22,6 +24,7 @@ const ABOUT_LABELS = ["Задача", "Что сделали", "Итог"];
 
 export function ProjectView({ slug }: { slug: string }) {
     const tr = useTr();
+    const locale = normalizeLocale(useLocale());
     const [demoOpen, setDemoOpen] = useState(false);
     const p = findProject(slug);
     if (!p) return null;
@@ -57,15 +60,27 @@ export function ProjectView({ slug }: { slug: string }) {
             {demoOpen && p.demo && <FullscreenDemo src={p.demo} title={p.title} onClose={() => setDemoOpen(false)} />}
 
             <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-                {/* Крошки */}
-                <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[14px] text-neutral-500">
-                    <Link href={PROJECTS_BASE} className={`transition-colors hover:text-neutral-950 ${FOCUS}`}>
-                        {tr("Проекты")}
-                    </Link>
-                    <span aria-hidden="true">/</span>
-                    <span className="text-neutral-900" aria-current="page">
-                        {tr(p.title)}
-                    </span>
+                {/* Крошки (1-в-1 совпадают с BreadcrumbList JSON-LD) */}
+                <nav aria-label="Breadcrumb">
+                    <ol className="flex flex-wrap items-center gap-2 text-[14px] text-neutral-500">
+                        <li className="inline-flex items-center gap-2">
+                            <Link href="/" className={`transition-colors hover:text-neutral-950 ${FOCUS}`}>
+                                {SEO_ROUTES.home.locales[locale].crumb}
+                            </Link>
+                        </li>
+                        <li className="inline-flex items-center gap-2">
+                            <span aria-hidden="true">/</span>
+                            <Link href={PROJECTS_BASE} className={`transition-colors hover:text-neutral-950 ${FOCUS}`}>
+                                {SEO_ROUTES.projects.locales[locale].crumb}
+                            </Link>
+                        </li>
+                        <li className="inline-flex items-center gap-2">
+                            <span aria-hidden="true">/</span>
+                            <span className="text-neutral-900" aria-current="page">
+                                {tr(p.title)}
+                            </span>
+                        </li>
+                    </ol>
                 </nav>
 
                 {/* Название и одна фраза */}

@@ -15,8 +15,10 @@ type Props = { params: Promise<{ locale: string }> };
 const H1 = { ru: "Блог о сайтах, скорости и AI", en: "A blog on websites, speed and AI", kg: "Сайттар, ылдамдык жана AI жөнүндө блог" } as const;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const { locale } = await params;
+    const { locale: rawLocale } = await params;
+    const locale = normalizeLocale(rawLocale);
     const meta = getRouteMetadata("career-blog", locale);
+    if (locale !== "ru") return meta;
     return { ...meta, alternates: { ...meta.alternates, types: { "application/rss+xml": `${SITE_URL}/rss.xml` } } };
 }
 

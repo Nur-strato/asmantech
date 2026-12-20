@@ -102,33 +102,47 @@ function useDarkSectionBelow(pathname: string) {
 
     useEffect(() => {
         let frame: number | null = null;
+        let attached = false;
         const probe = 44; // примерно середина капсулы по высоте
+        let sections: HTMLElement[] = [];
 
         const update = () => {
             frame = null;
-            const sections = document.querySelectorAll<HTMLElement>('[data-header-theme="dark"]');
             let next = false;
-            sections.forEach((el) => {
+            for (const el of sections) {
                 const r = el.getBoundingClientRect();
-                if (r.top <= probe && r.bottom >= probe) next = true;
-            });
+                if (r.top <= probe && r.bottom >= probe) {
+                    next = true;
+                    break;
+                }
+            }
             setDark(next);
         };
 
-        update();
         const onScroll = () => {
             if (frame !== null) return;
             frame = window.requestAnimationFrame(update);
         };
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onScroll);
-        // Шапка монтируется раньше, чем приходит содержимое страницы — перепроверяем, когда оно появится
-        const observer = new MutationObserver(onScroll);
-        observer.observe(document.body, { childList: true, subtree: true });
+
+        // Проверяем наличие тёмных секций один раз после монтирования маршрута — без MutationObserver на document.body
+        const initFrame = window.requestAnimationFrame(() => {
+            sections = Array.from(document.querySelectorAll<HTMLElement>('[data-header-theme="dark"]'));
+            if (sections.length === 0) {
+                setDark(false);
+                return;
+            }
+            update();
+            attached = true;
+            window.addEventListener("scroll", onScroll, { passive: true });
+            window.addEventListener("resize", onScroll);
+        });
+
         return () => {
-            window.removeEventListener("scroll", onScroll);
-            window.removeEventListener("resize", onScroll);
-            observer.disconnect();
+            window.cancelAnimationFrame(initFrame);
+            if (attached) {
+                window.removeEventListener("scroll", onScroll);
+                window.removeEventListener("resize", onScroll);
+            }
             if (frame !== null) window.cancelAnimationFrame(frame);
         };
     }, [pathname]);

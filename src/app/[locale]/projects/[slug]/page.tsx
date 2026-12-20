@@ -5,6 +5,7 @@ import { PROJECTS, findProject, type ProjectCategory } from "@/data/projects";
 import { translate } from "@/i18n/tr";
 import { ALL_LOCALES, BRAND, buildPageMetadata, normalizeLocale, unpackTrDict } from "@/lib/seo";
 import { ProjectJsonLd } from "@/components/seo/json-ld";
+import { ProjectRelatedPosts } from "@/components/seo/service-related";
 import { ProjectView } from "./project-view";
 import { TrScope } from "@/i18n/tr-scope";
 
@@ -74,7 +75,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         path: `/projects/${p.slug}`,
         title,
         description,
-        keywords: [p.title, typeText, ...p.services, "Asman Tech"],
+        keywords: [p.title, typeText, ...p.services.map(tr), "Asman Tech"],
         image: hasLocalCover ? p.cover : BRAND.ogImage,
         imageWidth,
         imageHeight,
@@ -111,6 +112,7 @@ export default async function Page({ params }: Props) {
                 externalUrl={p.link}
             />
             <ProjectView slug={slug} />
+            <ProjectRelatedPosts serviceHref={p.relatedServiceHref} locale={locale} />
         </TrScope>
     );
 }

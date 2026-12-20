@@ -227,9 +227,9 @@ export default function DomainsPage() {
                         <span className="font-sans font-black text-6xl sm:text-7xl lg:text-8xl tracking-tight text-content block">
                             {tr("2 часа")}
                         </span>
-                        <h3 className="font-sans font-bold text-2xl text-content">
+                        <h2 className="font-sans font-bold text-2xl text-content">
                             {tr("Экспресс (+1 000 сом)")}
-                        </h3>
+                        </h2>
                         <p className="font-sans text-content-muted text-lg leading-relaxed">
                             {tr("Если проект горит к запуску рекламной кампании — регистрируем и передаем управление в приоритетном порядке.")}
                         </p>
@@ -239,9 +239,9 @@ export default function DomainsPage() {
                         <span className="font-sans font-black text-6xl sm:text-7xl lg:text-8xl tracking-tight text-content block">
                             {tr("1 899 сом")}
                         </span>
-                        <h3 className="font-sans font-bold text-2xl text-content">
+                        <h2 className="font-sans font-bold text-2xl text-content">
                             {tr("Полный Setup под ключ")}
-                        </h3>
+                        </h2>
                         <p className="font-sans text-content-muted text-lg leading-relaxed">
                             {tr("Разовая привязка к серверу, настройка почты и защита от спама. Никаких скрытых ежемесячных платежей.")}
                         </p>
@@ -251,9 +251,9 @@ export default function DomainsPage() {
                         <span className="font-sans font-black text-6xl sm:text-7xl lg:text-8xl tracking-tight text-content block">
                             100%
                         </span>
-                        <h3 className="font-sans font-bold text-2xl text-content">
+                        <h2 className="font-sans font-bold text-2xl text-content">
                             {tr("Права на вашей стороне")}
-                        </h3>
+                        </h2>
                         <p className="font-sans text-content-muted text-lg leading-relaxed">
                             {tr("Домен регистрируется строго на ваши данные или компанию. Никакого оформления на сторонних лиц.")}
                         </p>

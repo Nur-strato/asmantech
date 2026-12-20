@@ -4,13 +4,14 @@ import { setRequestLocale } from "next-intl/server";
 import { ALL_LOCALES, buildPageMetadata, localizedUrl, normalizeLocale, SITE_URL } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { BlogPostingJsonLd } from "@/components/seo/json-ld";
+import { BlogRelatedCases } from "@/components/seo/service-related";
 import { ThemedPage } from "@/components/home/themed-page";
 import { CONTAINER, DARK_CARD, DarkCardBackdrop, GhostButton, PrimaryButton, SHEET } from "@/components/home/ui";
 import { ArticleBody } from "@/components/blog/article-body";
 import { ReadingProgress, ShareButtons, TableOfContents } from "@/components/blog/article-chrome";
 import { PostCard } from "@/components/blog/post-card";
 import { RichText } from "@/components/blog/rich-text";
-import { BLOG_BASE, BLOG_POSTS, BLOG_UI, CATEGORY_LABELS, formatDate, getPost, readingMinutes } from "@/data/blog";
+import { BLOG_BASE, BLOG_POSTS, BLOG_UI, CATEGORY_LABELS, formatDate, getPost, postWordCount, readingMinutes } from "@/data/blog";
 import { TrScope } from "@/i18n/tr-scope";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
         ...meta,
         openGraph: { ...meta.openGraph, type: "article", publishedTime: post.date, modifiedTime: post.updated ?? post.date },
-        alternates: { ...meta.alternates, types: { "application/rss+xml": `${SITE_URL}/rss.xml` } },
+        ...(locale === "ru" ? { alternates: { ...meta.alternates, types: { "application/rss+xml": `${SITE_URL}/rss.xml` } } } : {}),
     };
 }
 
@@ -57,7 +58,7 @@ export default async function BlogPostPage({ params }: Props) {
     const toc = copy.blocks.flatMap((b) => (b.type === "h2" ? [{ id: b.id, text: b.text }] : []));
     const url = localizedUrl(locale, `${BLOG_BASE}/${post.slug}`);
     const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
-    const words = [copy.title, ...copy.tldr, ...copy.blocks.map((b) => JSON.stringify(b))].join(" ").split(/\s+/).length;
+    const words = postWordCount(post, locale);
 
     return (
         <TrScope route="career/blog/[slug]">
@@ -151,6 +152,9 @@ export default async function BlogPostPage({ params }: Props) {
                             <ShareButtons url={url} title={copy.title} labels={ui} />
                         </div>
                     </article>
+
+                    {/* Релевантные кейсы */}
+                    <BlogRelatedCases serviceHref={post.service.href} locale={locale} />
 
                     {/* Читайте также */}
                     <section aria-labelledby="related-title" className="mt-6">

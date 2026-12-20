@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useTr } from "@/i18n/tr";
 import { PromoOldPrice, PromoPrice } from "@/components/ui/promo-price";
+import { Reveal } from "@/components/home/reveal";
 
 // ============================================================
 // ДЕКОРАТИВНЫЕ ФОНЫ (как на странице web-dev)
@@ -82,23 +83,7 @@ function useCountUp(target: number, run: boolean, duration = 1500) {
     return value;
 }
 
-// ============================================================
-// АНИМАЦИЯ ПОЯВЛЕНИЯ ПРИ СКРОЛЛЕ
-// ============================================================
-function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
-    const [ref, shown] = useInView<HTMLDivElement>(0.12);
-    return (
-        <div
-            ref={ref}
-            style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
-            className={`transition-[opacity,transform] duration-1000 ${EASE} motion-reduce:transition-none ${
-                shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 motion-reduce:opacity-100 motion-reduce:translate-y-0"
-            } ${className}`}
-        >
-            {children}
-        </div>
-    );
-}
+// Reveal импортирован из @/components/home/reveal (SSR-видимый)
 
 // ============================================================
 // ОКНО БРАУЗЕРА ДЛЯ МОКАПОВ

@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { getRouteMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { RouteJsonLd } from "@/components/seo/json-ld";
+import { ServiceRelated } from "@/components/seo/service-related";
 import PageClient from "./client";
 import { TrScope } from "@/i18n/tr-scope";
 import { PageFaq } from "@/components/faq/page-faq";
@@ -24,6 +25,7 @@ export default async function Page({ params }: Props) {
             <Breadcrumbs routeKey="solutions-add-domains" locale={locale} />
             <PageClient />
             <PageFaq items={PAGE_FAQ["solutions/additional/domains"]} />
+            <ServiceRelated serviceHref="/solutions/additional/domains" locale={locale} />
         </TrScope>
     );
 }

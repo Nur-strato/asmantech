@@ -55,41 +55,9 @@ export function useInView<T extends Element>(threshold = 0.35) {
     return [ref, inView] as const;
 }
 
-// ============================================================
-// АНИМАЦИЯ ПОЯВЛЕНИЯ ПРИ СКРОЛЛЕ
-// ============================================================
-export function Reveal({
-    children,
-    delay = 0,
-    className = "",
-    immediate = false,
-}: {
-    children: React.ReactNode;
-    delay?: number;
-    className?: string;
-    /** Первый экран: появляется CSS-анимацией сразу при загрузке, не дожидаясь JS (быстрый LCP) */
-    immediate?: boolean;
-}) {
-    const [ref, shown] = useInView<HTMLDivElement>(0.12);
-    if (immediate) {
-        return (
-            <div className={`reveal-in ${className}`} style={{ animationDelay: `${delay}ms` }}>
-                {children}
-            </div>
-        );
-    }
-    return (
-        <div
-            ref={ref}
-            style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
-            className={`transition-[opacity,transform] duration-1000 ${EASE} motion-reduce:transition-none ${
-                shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 motion-reduce:opacity-100 motion-reduce:translate-y-0"
-            } ${className}`}
-        >
-            {children}
-        </div>
-    );
-}
+// Reveal из @/components/home/reveal (SSR-видимый)
+import { Reveal } from "@/components/home/reveal";
+export { Reveal };
 
 export type DirectionId = ChannelId | "all-in-one";
 

@@ -15,6 +15,8 @@ export const BRAND = {
     logo: "/icon.png",
     telegram: "https://t.me/AsmanTech",
     whatsapp: "https://wa.me/996755275270",
+    instagram: "https://www.instagram.com/asman_tech_/",
+    twogis: "https://go.2gis.com/hiahk",
     github: "https://github.com/Nur-strato",
 } as const;
 
@@ -188,9 +190,11 @@ export interface RouteSeoEntry {
     changeFrequency: "weekly" | "monthly" | "yearly";
     absoluteTitle?: boolean;
     serviceCategory?: string;
-    /** Реальная стартовая цена услуги в KGS (совпадает с видимой ценой на странице) для Schema.org Offer */
+    /** Реальная стартовая цена услуги в KGS (базовая, до скидки) для Schema.org Offer */
     startingPriceKgs?: number;
     priceUnit?: "flat" | "from" | "monthly" | "per_sqm";
+    /** Участвует ли услуга в текущей акции −50% (синхронизировано с PromoPrice) */
+    promoDiscount?: boolean;
     /** Изображение страницы для Image Sitemap */
     sitemapImage?: string;
     /** Локали с полноценным переведённым контентом (только они индексируются и попадают в sitemap/hreflang) */
@@ -208,43 +212,46 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Asman Tech — Разработка сайтов, приложений и AI в Бишкеке",
+                title: "Asman Tech — Сайты, приложения и AI в Бишкеке",
                 description:
-                    "IT-компания Asman Tech в Бишкеке: сайты на Next.js, мобильные приложения iOS/Android, AI-чатботы, 3D-сайты, SEO и аудит по договору с гарантией.",
+                    "IT-компания Asman Tech в Бишкеке (Кыргызстан): сайты на Next.js, мобильные приложения iOS/Android, AI-чатботы, 3D-сайты и SEO по договору с гарантией.",
                 keywords: [
                     "разработка сайтов Бишкек",
-                    "IT-компания Кыргызстан",
-                    "создание мобильных приложений",
-                    "AI-чатботы для бизнеса",
-                    "SEO продвижение сайтов",
+                    "создание сайтов Кыргызстан",
+                    "IT-компания Бишкек",
+                    "мобильные приложения Бишкек",
+                    "AI-чатботы Бишкек",
+                    "SEO продвижение Бишкек",
                     "Asman Tech",
                 ],
                 crumb: "Главная",
             },
             en: {
-                title: "Asman Tech — Web, Mobile Apps & AI Studio in Bishkek",
+                title: "Asman Tech — Web, Apps & AI Studio in Bishkek",
                 description:
-                    "Full-cycle IT studio in Bishkek delivering Next.js websites, iOS & Android apps, AI chatbots, 3D web experiences, technical SEO, and audits under contract.",
+                    "IT studio in Bishkek, Kyrgyzstan: Next.js websites, iOS & Android apps, AI chatbots, 3D web, technical SEO, and audits under contract with guarantee.",
                 keywords: [
-                    "web development studio",
-                    "Next.js agency",
-                    "mobile app development",
-                    "AI chatbots for business",
-                    "technical SEO",
+                    "web development Bishkek",
+                    "IT company Kyrgyzstan",
+                    "software studio Bishkek",
+                    "mobile app development Kyrgyzstan",
+                    "AI chatbots Bishkek",
+                    "SEO agency Bishkek",
                     "Asman Tech",
                 ],
                 crumb: "Home",
             },
             kg: {
-                title: "Asman Tech — Сайттар, тиркемелер жана AI иштеп чыгуу",
+                title: "Asman Tech — Бишкекте сайт, тиркеме жана AI",
                 description:
-                    "Бишкектеги Asman Tech IT-компаниясы: Next.js сайттары, iOS жана Android тиркемелери, AI-чатботтор, 3D-визуализация, SEO жана код аудити келишим менен.",
+                    "Бишкектеги Asman Tech IT-компаниясы (Кыргызстан): Next.js сайттары, iOS/Android тиркемелери, AI-чатботтор, 3D-визуализация жана SEO келишим менен.",
                 keywords: [
-                    "сайт иштеп чыгуу Бишкек",
-                    "IT-компания Кыргызстан",
-                    "мобилдик тиркемелер",
-                    "AI-чатботтор",
-                    "SEO оптимизация",
+                    "сайт жасоо Бишкек",
+                    "сайт иштеп чыгуу Кыргызстан",
+                    "IT-компания Бишкек",
+                    "мобилдик тиркемелер Бишкек",
+                    "AI-чатботтор Бишкек",
+                    "SEO оптимизация Бишкек",
                     "Asman Tech",
                 ],
                 crumb: "Башкы бет",
@@ -259,24 +266,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "IT-решения и услуги разработки под ключ",
+                title: "IT-услуги и разработка под ключ в Бишкеке",
                 description:
-                    "IT-услуги Asman Tech в Бишкеке: веб-разработка, мобильные приложения, 3D Interactive, AI-чатботы, аудит безопасности и SEO с фиксированными сроками.",
-                keywords: ["IT-услуги Бишкек", "цифровые решения для бизнеса", "разработка под ключ", "веб и мобильная разработка"],
+                    "IT-решения Asman Tech в Бишкеке и Кыргызстане: веб-разработка, мобильные приложения, 3D Interactive, AI-чатботы, аудит и SEO по договору в сомах.",
+                keywords: ["IT-услуги Бишкек", "разработка под ключ Кыргызстан", "веб-студия Бишкек", "цифровые решения Бишкек"],
                 crumb: "Решения",
             },
             en: {
-                title: "IT Solutions & Engineering Services",
+                title: "IT Solutions & Engineering in Bishkek",
                 description:
-                    "Explore Asman Tech services: web development, iOS & Android apps, 3D Interactive, AI chatbots, code & security audits, and technical SEO under contract.",
-                keywords: ["IT solutions", "custom software engineering", "web development", "AI automation", "SEO services"],
+                    "Asman Tech IT services in Bishkek, Kyrgyzstan: web development, iOS & Android apps, 3D Interactive, AI chatbots, security audits, and local SEO.",
+                keywords: ["IT solutions Bishkek", "software engineering Kyrgyzstan", "web development Bishkek", "SEO services Kyrgyzstan"],
                 crumb: "Solutions",
             },
             kg: {
-                title: "IT-чечимдер жана иштеп чыгуу кызматтары",
+                title: "Бишкектеги IT-чечимдер жана кызматтар",
                 description:
-                    "Asman Tech IT-кызматтары: сайттар, мобилдик тиркемелер, 3D Interactive, AI-чатботтор, коопсуздук аудити жана SEO-жылдыруу бекитилген мөөнөт менен.",
-                keywords: ["IT-кызматтар Бишкек", "бизнес үчүн санариптик чечимдер", "сайт жана тиркеме иштеп чыгуу"],
+                    "Бишкек жана Кыргызстан үчүн Asman Tech IT-кызматтары: сайттар, мобилдик тиркемелер, 3D Interactive, AI-чатботтор, аудит жана SEO келишим менен.",
+                keywords: ["IT-кызматтар Бишкек", "Кыргызстан IT чечимдер", "сайт жана тиркеме Бишкек"],
                 crumb: "Чечимдер",
             },
         },
@@ -294,22 +301,22 @@ export const SEO_ROUTES = {
             ru: {
                 title: "Разработка сайтов под ключ в Бишкеке",
                 description:
-                    "Создаём лендинги, корпоративные сайты, интернет-магазины и веб-платформы на Next.js с высокой скоростью загрузки, SEO-базой и гарантией по договору.",
-                keywords: ["разработка сайтов Бишкек", "создание сайта под ключ", "корпоративный сайт", "лендинг", "Next.js разработка"],
+                    "Создание сайтов в Бишкеке и Кыргызстане: лендинги от 15 000 сом, корпоративные сайты, магазины и платформы на Next.js с SEO-базой и договором.",
+                keywords: ["разработка сайтов Бишкек", "создание сайта Бишкек", "заказать сайт Кыргызстан", "интернет-магазин Бишкек", "лендинг Бишкек"],
                 crumb: "Разработка сайтов",
             },
             en: {
-                title: "Custom Website & Web Platform Development",
+                title: "Website Development in Bishkek, Kyrgyzstan",
                 description:
-                    "High-speed landing pages, corporate websites, e-commerce stores, and custom web platforms engineered on Next.js with built-in SEO and contract warranty.",
-                keywords: ["website development", "Next.js development", "corporate website", "web platform engineering"],
+                    "Custom websites in Bishkek & Kyrgyzstan: landing pages, corporate sites, e-commerce, and Next.js platforms with local SEO and fixed KGS pricing.",
+                keywords: ["website development Bishkek", "web agency Kyrgyzstan", "Next.js developers Bishkek", "e-commerce Bishkek"],
                 crumb: "Website Development",
             },
             kg: {
-                title: "Бишкекте толук даяр сайттарды иштеп чыгуу",
+                title: "Бишкекте толук даяр сайттарды жасоо",
                 description:
-                    "Лендингдерди, корпоративдик сайттарды, интернет-дүкөндөрдү жана Next.js веб-платформаларын жогорку ылдамдык, SEO-негиз жана келишим кепилдиги менен түзөбүз.",
-                keywords: ["сайт жасоо Бишкек", "корпоративдик сайт", "интернет-дүкөн", "Next.js сайт"],
+                    "Бишкекте жана Кыргызстанда сайт иштеп чыгуу: лендингдер, корпоративдик сайттар, интернет-дүкөндөр жана Next.js платформалары келишим кепилдиги менен.",
+                keywords: ["сайт жасоо Бишкек", "сайт буюртма берүү Кыргызстан", "корпоративдик сайт Бишкек", "интернет-дүкөн Бишкек"],
                 crumb: "Сайт иштеп чыгуу",
             },
         },
@@ -325,24 +332,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Мобильные приложения iOS и Android",
+                title: "Мобильные приложения iOS и Android в Бишкеке",
                 description:
-                    "Нативная и кроссплатформенная разработка мобильных приложений для iOS и Android под ключ: от MVP и UX/UI дизайна до публикации в App Store и Google Play.",
-                keywords: ["разработка мобильных приложений", "приложения iOS Android Бишкек", "React Native", "Flutter", "MVP разработка"],
+                    "Разработка мобильных приложений в Бишкеке и Кыргызстане под ключ: нативные iOS/Android и кроссплатформенные на Flutter/React Native до релиза в сторах.",
+                keywords: ["разработка мобильных приложений Бишкек", "создание приложений Кыргызстан", "iOS Android Бишкек", "Flutter Бишкек"],
                 crumb: "Мобильные приложения",
             },
             en: {
-                title: "iOS & Android Mobile App Development",
+                title: "Mobile App Development in Bishkek (iOS/Android)",
                 description:
-                    "Native and cross-platform iOS & Android mobile app engineering — from UX/UI prototyping and backend APIs to App Store and Google Play release.",
-                keywords: ["mobile app development", "iOS Android apps", "cross-platform app", "React Native agency"],
+                    "Native and cross-platform iOS & Android app development in Bishkek, Kyrgyzstan — from UX/UI and backend APIs to App Store and Google Play release.",
+                keywords: ["mobile app development Bishkek", "iOS Android apps Kyrgyzstan", "Flutter agency Bishkek", "React Native Kyrgyzstan"],
                 crumb: "Mobile Apps",
             },
             kg: {
-                title: "iOS жана Android мобилдик тиркемелери",
+                title: "Бишкекте iOS жана Android тиркемелерин жасоо",
                 description:
-                    "iOS жана Android үчүн нативдик жана кроссплатформалуу мобилдик тиркемелерди MVPден App Store менен Google Play'ге жарыялоого чейин толук иштеп чыгабыз.",
-                keywords: ["мобилдик тиркеме иштеп чыгуу", "iOS тиркеме", "Android тиркеме", "Бишкек IT"],
+                    "Бишкекте жана Кыргызстанда iOS жана Android мобилдик тиркемелерин MVPден App Store менен Google Play'ге жарыялоого чейин келишим менен иштеп чыгабыз.",
+                keywords: ["мобилдик тиркеме жасоо Бишкек", "iOS тиркеме Кыргызстан", "Android тиркеме Бишкек"],
                 crumb: "Мобилдик тиркемелер",
             },
         },
@@ -358,24 +365,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Разработка iOS-приложений на Swift",
+                title: "Разработка iOS-приложений в Бишкеке (Swift)",
                 description:
-                    "Проектирование и разработка нативных приложений для iPhone и iPad на Swift/SwiftUI: плавный интерфейс по гайдлайнам Apple, интеграция API и релиз в App Store.",
-                keywords: ["разработка iOS приложений", "Swift разработка", "приложение для iPhone", "публикация в App Store"],
+                    "Создание нативных iOS-приложений в Бишкеке на Swift и SwiftUI для iPhone и iPad: гайдлайны Apple, интеграция API и публикация в App Store по договору.",
+                keywords: ["разработка iOS приложений Бишкек", "Swift разработчики Кыргызстан", "приложение для iPhone Бишкек", "App Store"],
                 crumb: "iOS-приложения",
             },
             en: {
-                title: "Native iOS App Development (Swift)",
+                title: "iOS App Development in Bishkek (Swift)",
                 description:
-                    "Native iPhone and iPad apps built with Swift & SwiftUI following Apple Human Interface Guidelines, complete with backend sync and App Store release.",
-                keywords: ["iOS app development", "Swift developers", "iPhone app agency", "App Store release"],
+                    "Native iPhone and iPad apps built in Bishkek, Kyrgyzstan with Swift & SwiftUI — backend API integration, Apple HIG compliance, and App Store release.",
+                keywords: ["iOS app development Bishkek", "Swift developers Kyrgyzstan", "iPhone app studio Bishkek"],
                 crumb: "iOS Apps",
             },
             kg: {
-                title: "Swift тилинде iOS тиркемелерин жасоо",
+                title: "Бишкекте Swift iOS тиркемелерин жасоо",
                 description:
-                    "iPhone жана iPad үчүн Swift/SwiftUI негизиндеги нативдик тиркемелерди иштеп чыгуу, сервер менен интеграциялоо жана App Store'го жарыялоо.",
-                keywords: ["iOS тиркеме жасоо", "Swift иштеп чыгуу", "App Store жарыялоо"],
+                    "Бишкекте iPhone жана iPad үчүн Swift/SwiftUI нативдик тиркемелерин иштеп чыгуу, API интеграциялоо жана App Store'го жарыялоо келишим менен.",
+                keywords: ["iOS тиркеме жасоо Бишкек", "Swift Кыргызстан", "App Store жарыялоо"],
                 crumb: "iOS тиркемелери",
             },
         },
@@ -391,24 +398,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Разработка Android-приложений на Kotlin",
+                title: "Разработка Android-приложений в Бишкеке",
                 description:
-                    "Нативные Android-приложения на Kotlin и Jetpack Compose: стабильная работа на любых смартфонах, офлайн-режим, push-уведомления и публикация в Google Play.",
-                keywords: ["разработка Android приложений", "Kotlin разработка", "приложение для Android", "Google Play"],
+                    "Нативные Android-приложения в Бишкеке на Kotlin и Jetpack Compose: стабильная работа, офлайн-режим, push-уведомления и публикация в Google Play.",
+                keywords: ["разработка Android приложений Бишкек", "Kotlin разработка Кыргызстан", "приложение Android Бишкек", "Google Play"],
                 crumb: "Android-приложения",
             },
             en: {
-                title: "Native Android App Development (Kotlin)",
+                title: "Android App Development in Bishkek (Kotlin)",
                 description:
-                    "Reliable native Android apps built with Kotlin and Jetpack Compose — offline support, push notifications, API integration, and Google Play launch.",
-                keywords: ["Android app development", "Kotlin developers", "Jetpack Compose", "Google Play launch"],
+                    "Reliable native Android apps built in Bishkek, Kyrgyzstan with Kotlin & Jetpack Compose — offline support, push notifications, and Google Play release.",
+                keywords: ["Android app development Bishkek", "Kotlin developers Kyrgyzstan", "Google Play launch Bishkek"],
                 crumb: "Android Apps",
             },
             kg: {
-                title: "Kotlin тилинде Android тиркемелери",
+                title: "Бишкекте Kotlin Android тиркемелери",
                 description:
-                    "Kotlin жана Jetpack Compose негизиндеги Android тиркемелери: туруктуу иштөө, офлайн-режим, push-билдирмелер жана Google Play'ге чыгаруу.",
-                keywords: ["Android тиркеме жасоо", "Kotlin иштеп чыгуу", "Google Play"],
+                    "Бишкекте Kotlin жана Jetpack Compose негизиндеги Android тиркемелерин иштеп чыгуу: офлайн-режим, push-билдирмелер жана Google Play'ге чыгаруу.",
+                keywords: ["Android тиркеме жасоо Бишкек", "Kotlin Кыргызстан", "Google Play"],
                 crumb: "Android тиркемелери",
             },
         },
@@ -424,24 +431,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Кроссплатформенные приложения iOS и Android",
+                title: "Приложения на Flutter и React Native в Бишкеке",
                 description:
-                    "Единая кодовая база на React Native / Flutter сразу для iOS и Android: запуск быстрее на 40%, экономия бюджета и нативная производительность интерфейса.",
-                keywords: ["кроссплатформенная разработка", "React Native", "Flutter", "приложение сразу на iOS и Android"],
+                    "Кроссплатформенная разработка в Бишкеке и Кыргызстане сразу для iOS и Android на Flutter/React Native: запуск быстрее на 40% и экономия бюджета.",
+                keywords: ["Flutter разработка Бишкек", "React Native Бишкек", "кроссплатформенные приложения Кыргызстан"],
                 crumb: "Кроссплатформенные",
             },
             en: {
-                title: "Cross-Platform Apps (React Native / Flutter)",
+                title: "Flutter & React Native Apps in Bishkek",
                 description:
-                    "One codebase on React Native or Flutter for both iOS and Android — launch up to 40% faster with lower budget and native-grade UI performance.",
-                keywords: ["cross-platform app development", "React Native", "Flutter agency", "iOS and Android single codebase"],
+                    "Cross-platform iOS & Android app engineering in Bishkek, Kyrgyzstan with Flutter or React Native — one codebase, 40% faster launch, fixed budget.",
+                keywords: ["Flutter development Bishkek", "React Native Kyrgyzstan", "cross-platform apps Bishkek"],
                 crumb: "Cross-Platform",
             },
             kg: {
-                title: "Кроссплатформалуу тиркемелер (iOS / Android)",
+                title: "Бишкекте Flutter / React Native тиркемелер",
                 description:
-                    "React Native / Flutter аркылуу iOS жана Android үчүн бирдиктүү код базасы: тезирээк ишке киргизүү, бюджетти үнөмдөө жана жогорку ылдамдык.",
-                keywords: ["кроссплатформалуу тиркеме", "React Native", "Flutter", "iOS Android"],
+                    "Бишкекте iOS жана Android үчүн бирдиктүү код базасында Flutter / React Native тиркемелерин тез иштеп чыгуу жана бюджетти үнөмдөө.",
+                keywords: ["Flutter Бишкек", "React Native Кыргызстан", "кроссплатформалуу тиркеме"],
                 crumb: "Кроссплатформалуу",
             },
         },
@@ -452,27 +459,29 @@ export const SEO_ROUTES = {
         priority: 0.9,
         changeFrequency: "monthly",
         serviceCategory: "3D Interactive & Visualization",
+        startingPriceKgs: 4900,
+        priceUnit: "from",
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "3D-сайты, WebGL и 3D-визуализация",
+                title: "3D-сайты и 3D-визуализация в Бишкеке",
                 description:
-                    "Интерактивные 3D-сайты на Three.js и WebGL, 3D-визуализация товаров и архитектурная 3D-визуализация с плавными 60 FPS в браузере и на смартфонах.",
-                keywords: ["3D сайты", "Three.js разработка", "WebGL", "3D визуализация товаров", "архитектурная визуализация"],
+                    "Интерактивные 3D-сайты на Three.js/WebGL, 3D-визуализация товаров и ЖК в Бишкеке и Кыргызстане с плавными 60 FPS в браузере и на смартфонах.",
+                keywords: ["3D визуализация Бишкек", "3D сайты Кыргызстан", "архитектурная визуализация Бишкек", "Three.js Бишкек"],
                 crumb: "3D Interactive",
             },
             en: {
-                title: "3D Websites, WebGL & 3D Visualization",
+                title: "3D Websites & Visualization in Bishkek",
                 description:
-                    "Interactive Three.js & WebGL websites, 3D product configurators, and architectural visualizations optimized for smooth 60 FPS across desktop and mobile.",
-                keywords: ["3D websites", "Three.js studio", "WebGL development", "3D product visualization", "architectural 3D"],
+                    "Interactive Three.js & WebGL websites, 3D product viewers, and architectural visualization in Bishkek, Kyrgyzstan optimized for 60 FPS on mobile.",
+                keywords: ["3D visualization Bishkek", "3D websites Kyrgyzstan", "architectural 3D Bishkek", "Three.js studio Kyrgyzstan"],
                 crumb: "3D Interactive",
             },
             kg: {
-                title: "3D-сайттар, WebGL жана 3D-визуализация",
+                title: "Бишкекте 3D-сайттар жана 3D-визуализация",
                 description:
-                    "Three.js жана WebGL негизиндеги интерактивдүү 3D-сайттар, товарлардын жана архитектуралык объекттердин 3D-визуализациясы.",
-                keywords: ["3D сайттар", "Three.js", "3D визуализация", "архитектуралык визуализация"],
+                    "Бишкекте жана Кыргызстанда Three.js/WebGL интерактивдүү 3D-сайттары, товарлардын жана курулуш объекттеринин 3D-визуализациясы.",
+                keywords: ["3D визуализация Бишкек", "3D сайттар Кыргызстан", "архитектуралык 3D Бишкек"],
                 crumb: "3D Interactive",
             },
         },
@@ -488,24 +497,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Интерактивные 3D-сайты на Three.js",
+                title: "Интерактивные 3D-сайты в Бишкеке (Three.js)",
                 description:
-                    "Создаём имиджевые 3D-сайты с интерактивными сценами WebGL/Three.js, быстрой загрузкой, SEO-оптимизацией и адаптацией под мобильные устройства.",
-                keywords: ["разработка 3D сайтов", "интерактивный сайт Three.js", "WebGL сайт под ключ"],
+                    "Разработка имиджевых 3D-сайтов в Бишкеке и Кыргызстане на WebGL/Three.js: интерактивные сцены, быстрая загрузка, SEO-оптимизация и мобильная версия.",
+                keywords: ["разработка 3D сайтов Бишкек", "интерактивный сайт Кыргызстан", "WebGL сайт Бишкек"],
                 crumb: "3D-сайты",
             },
             en: {
-                title: "Interactive 3D Websites (Three.js)",
+                title: "Interactive 3D Websites in Bishkek",
                 description:
-                    "Standout interactive 3D websites powered by Three.js and WebGL — fast loading, responsive mobile fallback, and full technical SEO.",
-                keywords: ["3D website development", "Three.js website", "WebGL interactive site"],
+                    "Standout interactive 3D websites engineered in Bishkek, Kyrgyzstan with Three.js and WebGL — fast loading, mobile optimization, and full SEO.",
+                keywords: ["3D website development Bishkek", "Three.js website Kyrgyzstan", "WebGL agency Bishkek"],
                 crumb: "3D Websites",
             },
             kg: {
-                title: "Three.js интерактивдүү 3D-сайттары",
+                title: "Бишкекте интерактивдүү 3D-сайттар (Three.js)",
                 description:
-                    "WebGL/Three.js интерактивдүү сценалары бар имидждик 3D-сайттарды тез жүктөлүү, SEO-оптимизация жана мобилдик ыңгайлаштыруу менен жасайбыз.",
-                keywords: ["3D сайт жасоо", "Three.js сайт", "WebGL"],
+                    "Бишкекте WebGL/Three.js интерактивдүү сценалары бар имидждик 3D-сайттарды тез жүктөлүү, SEO-оптимизация жана мобилдик версия менен жасайбыз.",
+                keywords: ["3D сайт жасоо Бишкек", "Three.js Кыргызстан", "WebGL сайт"],
                 crumb: "3D-сайттар",
             },
         },
@@ -521,24 +530,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "3D-визуализация товаров и конфигураторы",
+                title: "3D-визуализация товаров в Бишкеке",
                 description:
-                    "Фотореалистичные 3D-модели товаров, интерактивные 360° просмотрщики и конфигураторы для интернет-магазинов, маркетплейсов и презентаций.",
-                keywords: ["3D визуализация товаров", "3D конфигуратор", "360 просмотр товара", "предметная 3D визуализация"],
+                    "Фотореалистичные 3D-модели товаров, 360° просмотрщики и конфигураторы в Бишкеке и Кыргызстане для интернет-магазинов, маркетплейсов и рекламы.",
+                keywords: ["3D визуализация товаров Бишкек", "предметная 3D визуализация Кыргызстан", "3D конфигуратор Бишкек"],
                 crumb: "Визуализация товаров",
             },
             en: {
-                title: "3D Product Visualization & Configurators",
+                title: "3D Product Visualization in Bishkek",
                 description:
-                    "Photorealistic 3D product models, interactive 360° viewers, and real-time browser configurators for e-commerce, marketplaces, and launches.",
-                keywords: ["3D product visualization", "3D product configurator", "e-commerce 3D viewer"],
+                    "Photorealistic 3D product renders, 360° viewers, and real-time web configurators in Bishkek, Kyrgyzstan for e-commerce stores and launches.",
+                keywords: ["3D product visualization Bishkek", "3D product configurator Kyrgyzstan", "e-commerce 3D Bishkek"],
                 crumb: "Product Visualization",
             },
             kg: {
-                title: "Товарлардын 3D-визуализациясы",
+                title: "Бишкекте товарлардын 3D-визуализациясы",
                 description:
-                    "Интернет-дүкөндөр, маркетплейстер жана презентациялар үчүн товарлардын фотореалисттик 3D-моделдери жана 360° интерактивдүү көрсөткүчтөрү.",
-                keywords: ["товар 3D визуализация", "3D конфигуратор", "360 көрсөтүү"],
+                    "Бишкектеги интернет-дүкөндөр, маркетплейстер жана жарнама үчүн товарлардын фотореалисттик 3D-моделдери жана 360° интерактивдүү көрсөткүчтөрү.",
+                keywords: ["товар 3D визуализация Бишкек", "3D конфигуратор Кыргызстан", "360 көрсөтүү"],
                 crumb: "Товарлардын визуализациясы",
             },
         },
@@ -554,24 +563,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Архитектурная 3D-визуализация и интерьеры",
+                title: "Архитектурная 3D-визуализация в Бишкеке",
                 description:
-                    "Реалистичная 3D-визуализация жилых комплексов, фасадов, планировок и интерьеров для застройщиков и архитектурных студий с интерактивным туром.",
-                keywords: ["архитектурная 3D визуализация", "визуализация ЖК", "3D планировки", "интерьерная визуализация"],
+                    "3D-визуализация жилых комплексов, фасадов, планировок и интерьеров для застройщиков и студий Бишкека и Кыргызстана от 500 сом/м² с 3D-туром.",
+                keywords: ["архитектурная 3D визуализация Бишкек", "визуализация ЖК Бишкек", "3D интерьер Кыргызстан", "рендер зданий Бишкек"],
                 crumb: "Архитектурная визуализация",
             },
             en: {
-                title: "Architectural 3D Visualization & Tours",
+                title: "Architectural 3D Visualization in Bishkek",
                 description:
-                    "Photorealistic exterior, interior, and floor-plan 3D visualization for real estate developers and architects, ready for interactive web showcases.",
-                keywords: ["architectural 3D visualization", "real estate 3D rendering", "interactive floor plans"],
+                    "Photorealistic exterior, interior, and floor-plan 3D rendering for real estate developers and architects in Bishkek, Kyrgyzstan from 500 KGS/m².",
+                keywords: ["architectural 3D visualization Bishkek", "real estate rendering Kyrgyzstan", "interior 3D Bishkek"],
                 crumb: "Architectural Visualization",
             },
             kg: {
-                title: "Архитектуралык 3D-визуализация",
+                title: "Бишкекте архитектуралык 3D-визуализация",
                 description:
-                    "Курулуш компаниялары жана архитекторлор үчүн турак жай комплекстеринин, фасаддардын, планировкалардын жана интерьерлердин 3D-визуализациясы.",
-                keywords: ["архитектуралык 3D визуализация", "интерьер 3D", "турак жай визуализациясы"],
+                    "Бишкектеги жана Кыргызстандагы курулуш компаниялары үчүн турак жай комплекстеринин, фасаддардын, планировкалардын жана интерьерлердин 3D-визуализациясы.",
+                keywords: ["архитектуралык 3D визуализация Бишкек", "интерьер 3D Бишкек", "ЖК визуализациясы Кыргызстан"],
                 crumb: "Архитектуралык визуализация",
             },
         },
@@ -587,24 +596,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "AI-чатботы для сайта, WhatsApp и Instagram",
+                title: "AI-чатботы для бизнеса в Бишкеке 24/7",
                 description:
-                    "Разработка AI-чатботов 24/7 для сайта, WhatsApp, Instagram и корпоративных задач: обучение по вашей базе знаний, приём заявок и интеграция с CRM.",
-                keywords: ["AI чатботы для бизнеса", "чатбот WhatsApp", "чатбот Instagram", "автоматизация поддержки AI", "ИИ бот Бишкек"],
+                    "Разработка AI-чатботов в Бишкеке и Кыргызстане для сайта, WhatsApp и Instagram: ответы на русском и кыргызском, база знаний и интеграция с CRM.",
+                keywords: ["AI чатботы Бишкек", "чатбот WhatsApp Бишкек", "чатбот Instagram Кыргызстан", "ИИ бот для бизнеса Бишкек"],
                 crumb: "AI-чатботы",
             },
             en: {
-                title: "AI Chatbots — Web, WhatsApp & Instagram",
+                title: "AI Chatbots for Business in Bishkek",
                 description:
-                    "24/7 custom AI chatbots for websites, WhatsApp Business API, Instagram Direct, and internal knowledge bases with direct CRM lead capture.",
-                keywords: ["AI chatbots for business", "WhatsApp AI bot", "Instagram AI chatbot", "RAG corporate assistant"],
+                    "24/7 custom AI chatbots in Bishkek, Kyrgyzstan for websites, WhatsApp Business API, and Instagram Direct — Russian, Kyrgyz & English support with CRM.",
+                keywords: ["AI chatbots Bishkek", "WhatsApp AI bot Kyrgyzstan", "Instagram chatbot Bishkek", "business automation Kyrgyzstan"],
                 crumb: "AI Chatbots",
             },
             kg: {
-                title: "AI-чатботтор — Сайт, WhatsApp, Instagram",
+                title: "Бишкекте бизнес үчүн AI-чатботтор 24/7",
                 description:
-                    "Сайт, WhatsApp, Instagram жана корпоративдик системалар үчүн 24/7 AI-чатботторду иштеп чыгуу: билим базасы боюнча жооп берүү жана CRM интеграциясы.",
-                keywords: ["AI чатботтор", "WhatsApp бот", "Instagram бот", "бизнес автоматташтыруу"],
+                    "Бишкек жана Кыргызстан бизнеси үчүн сайт, WhatsApp жана Instagram AI-чатботтору: кыргыз жана орус тилдеринде 24/7 жооп берүү жана CRM интеграциясы.",
+                keywords: ["AI чатботтор Бишкек", "WhatsApp бот Кыргызстан", "Instagram бот Бишкек"],
                 crumb: "AI-чатботтор",
             },
         },
@@ -620,24 +629,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "AI All-in-One: бот для всех каналов сразу",
+                title: "AI All-in-One: единый бот для бизнеса в КР",
                 description:
-                    "Единый AI-ассистент во всех каналах одновременно (сайт, WhatsApp, Instagram) с общим окном диалогов, базой знаний компании и интеграцией с CRM.",
-                keywords: ["единый AI чатбот", "омниканальный чатбот", "бот для сайта WhatsApp Instagram"],
+                    "Омниканальный AI-ассистент в Бишкеке для сайта, WhatsApp и Instagram одновременно: единое окно диалогов, общая база знаний и передача заявок в CRM.",
+                keywords: ["единый AI чатбот Бишкек", "омниканальный бот Кыргызстан", "бот для сайта WhatsApp Instagram Бишкек"],
                 crumb: "AI All-in-One",
             },
             en: {
-                title: "AI All-in-One: Omnichannel Business Bot",
+                title: "AI All-in-One Omnichannel Bot in Bishkek",
                 description:
-                    "One omnichannel AI assistant across website chat, WhatsApp, and Instagram Direct with a unified inbox, shared company knowledge base, and CRM sync.",
-                keywords: ["omnichannel AI chatbot", "all-in-one AI assistant", "unified inbox chatbot"],
+                    "Unified AI assistant in Bishkek, Kyrgyzstan across website chat, WhatsApp, and Instagram Direct with shared company knowledge base and CRM sync.",
+                keywords: ["omnichannel AI chatbot Bishkek", "all-in-one chatbot Kyrgyzstan", "unified inbox bot Bishkek"],
                 crumb: "AI All-in-One",
             },
             kg: {
-                title: "AI All-in-One: Бардык каналдар үчүн бот",
+                title: "AI All-in-One: КР бизнеси үчүн бирдиктүү бот",
                 description:
-                    "Сайт, WhatsApp жана Instagram каналдарын бирдиктүү терезеде бириктирген AI-ассистент: компаниянын билим базасы жана CRM менен интеграция.",
-                keywords: ["бирдиктүү AI чатбот", "WhatsApp Instagram бот", "AI All-in-One"],
+                    "Бишкекте сайт, WhatsApp жана Instagram каналдарын бир терезеде бириктирген AI-ассистент: билим базасы жана CRM менен интеграция.",
+                keywords: ["бирдиктүү AI чатбот Бишкек", "WhatsApp Instagram бот Кыргызстан"],
                 crumb: "AI All-in-One",
             },
         },
@@ -653,24 +662,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "AI-чатбот для сайта — консультант 24/7",
+                title: "AI-чатбот для сайта в Бишкеке — 24/7",
                 description:
-                    "Умный AI-виджет на любой сайт: консультирует по услугам и ценам, собирает контакты клиентов 24/7 и передаёт готовые заявки в вашу CRM.",
-                keywords: ["AI чатбот для сайта", "онлайн консультант AI", "виджет чатбота на сайт"],
+                    "Умный AI-виджет на сайт для компаний Бишкека и Кыргызстана: консультирует по услугам и ценам в сомах, собирает контакты 24/7 и передаёт заявки в CRM.",
+                keywords: ["AI чатбот для сайта Бишкек", "онлайн консультант AI Кыргызстан", "виджет чатбота Бишкек"],
                 crumb: "Чатбот для сайта",
             },
             en: {
-                title: "Website AI Chatbot — 24/7 Assistant",
+                title: "Website AI Chatbot in Bishkek — 24/7",
                 description:
-                    "Embeddable AI chat widget for any website: answers product questions from your knowledge base, qualifies leads 24/7, and sends inquiries to your CRM.",
-                keywords: ["website AI chatbot", "AI chat widget", "lead capture chatbot"],
+                    "Embeddable AI chat widget for businesses in Bishkek & Kyrgyzstan: answers questions from your knowledge base, qualifies leads 24/7, and syncs with CRM.",
+                keywords: ["website AI chatbot Bishkek", "AI chat widget Kyrgyzstan", "lead capture bot Bishkek"],
                 crumb: "Website Chatbot",
             },
             kg: {
-                title: "Сайт үчүн AI-чатбот — 24/7 кеңешчи",
+                title: "Бишкекте сайт үчүн AI-чатбот — 24/7",
                 description:
-                    "Каалаган сайтка орнотулуучу AI-виджет: кызматтар жана баалар боюнча 24/7 жооп берет, кардарлардын байланышын чогултуп CRMге өткөрөт.",
-                keywords: ["сайт үчүн AI чатбот", "онлайн кеңешчи", "CRM интеграция"],
+                    "Бишкектеги жана Кыргызстандагы сайттар үчүн AI-виджет: кызматтар жана баалар боюнча 24/7 жооп берет, кардарлардын байланышын CRMге өткөрөт.",
+                keywords: ["сайт үчүн AI чатбот Бишкек", "онлайн кеңешчи Кыргызстан"],
                 crumb: "Сайт үчүн чатбот",
             },
         },
@@ -686,24 +695,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "AI-чатбот для WhatsApp Business API",
+                title: "AI-чатбот для WhatsApp в Бишкеке (API)",
                 description:
-                    "Официальный AI-бот для WhatsApp: мгновенные ответы клиентам 24/7, приём заказов, запись на услуги, передача сложных диалогов менеджеру и CRM.",
-                keywords: ["AI чатбот WhatsApp", "WhatsApp Business API бот", "автоматизация WhatsApp"],
+                    "Официальный AI-бот для WhatsApp Business API в Бишкеке и Кыргызстане: мгновенные ответы 24/7, приём заказов, запись клиентов и интеграция с CRM.",
+                keywords: ["AI чатбот WhatsApp Бишкек", "WhatsApp Business API Кыргызстан", "автоматизация WhatsApp Бишкек"],
                 crumb: "Чатбот для WhatsApp",
             },
             en: {
-                title: "WhatsApp AI Chatbot (Business API)",
+                title: "WhatsApp AI Chatbot in Bishkek (API)",
                 description:
-                    "Official WhatsApp Business API AI bot for instant 24/7 replies, order intake, appointment booking, human handoff, and CRM synchronization.",
-                keywords: ["WhatsApp AI chatbot", "WhatsApp Business API", "WhatsApp sales automation"],
+                    "Official WhatsApp Business API AI bot in Bishkek, Kyrgyzstan for instant 24/7 replies, order intake, booking, human handoff, and CRM sync.",
+                keywords: ["WhatsApp AI chatbot Bishkek", "WhatsApp Business API Kyrgyzstan", "WhatsApp automation Bishkek"],
                 crumb: "WhatsApp Chatbot",
             },
             kg: {
-                title: "WhatsApp Business API AI-чатботу",
+                title: "Бишкекте WhatsApp AI-чатботу (API)",
                 description:
-                    "Расмий WhatsApp Business API аркылуу AI-бот: 24/7 тез жооп берүү, буюртмаларды кабыл алуу, кызматтарга жазуу жана CRM интеграциясы.",
-                keywords: ["WhatsApp AI чатбот", "WhatsApp Business API", "WhatsApp автоматташтыруу"],
+                    "Бишкек жана Кыргызстан үчүн расмий WhatsApp Business API AI-боту: 24/7 тез жооп берүү, буюртма кабыл алуу, жазуу жана CRM интеграциясы.",
+                keywords: ["WhatsApp AI чатбот Бишкек", "WhatsApp Business API Кыргызстан"],
                 crumb: "WhatsApp чатботу",
             },
         },
@@ -719,24 +728,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "AI-чатбот для Instagram Direct",
+                title: "AI-чатбот для Instagram Direct в Бишкеке",
                 description:
-                    "Автоматизация продаж и поддержки в Instagram: бот отвечает в Direct и на комментарии за секунды, консультирует по каталогу и фиксирует заявки в CRM.",
-                keywords: ["AI чатбот Instagram", "автоответчик Instagram Direct", "бот для продаж в Instagram"],
+                    "Автоматизация продаж в Instagram для бизнеса в Бишкеке и Кыргызстане: бот отвечает в Direct и на комментарии за секунды и фиксирует заявки в CRM.",
+                keywords: ["AI чатбот Instagram Бишкек", "автоответчик Instagram Direct Кыргызстан", "бот для продаж Instagram Бишкек"],
                 crumb: "Чатбот для Instagram",
             },
             en: {
-                title: "Instagram Direct & Comments AI Chatbot",
+                title: "Instagram Direct AI Chatbot in Bishkek",
                 description:
-                    "Automate Instagram sales and customer support: instant AI replies in Direct and comments, catalog recommendations, and seamless CRM lead capture.",
-                keywords: ["Instagram AI chatbot", "Instagram Direct automation", "social commerce bot"],
+                    "Automate Instagram sales & support in Bishkek, Kyrgyzstan: instant AI replies in Direct and comments, catalog guidance, and automatic CRM capture.",
+                keywords: ["Instagram AI chatbot Bishkek", "Instagram Direct automation Kyrgyzstan", "social commerce bot Bishkek"],
                 crumb: "Instagram Chatbot",
             },
             kg: {
-                title: "Instagram Direct үчүн AI-чатбот",
+                title: "Бишкекте Instagram Direct AI-чатботу",
                 description:
-                    "Instagram аркылуу сатууну автоматташтыруу: Direct жана комментарийлерге секунд ичинде жооп берүү, каталог боюнча кеңеш жана CRMге заявка жөнөтүү.",
-                keywords: ["Instagram AI чатбот", "Instagram Direct автоматташтыруу"],
+                    "Бишкек жана Кыргызстан бизнеси үчүн Instagram сатууну автоматташтыруу: Direct жана комментарийлерге секунд ичинде жооп берүү жана CRMге өтүнмө жөнөтүү.",
+                keywords: ["Instagram AI чатбот Бишкек", "Instagram Direct автоматташтыруу Кыргызстан"],
                 crumb: "Instagram чатботу",
             },
         },
@@ -752,24 +761,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Корпоративный AI-ассистент (RAG)",
+                title: "Корпоративный AI-ассистент (RAG) в Бишкеке",
                 description:
-                    "Приватный корпоративный AI-бот для сотрудников: мгновенный поиск по регламентам, договорам, инструкциям и внутренним базам с контролем доступа.",
-                keywords: ["корпоративный AI ассистент", "RAG поиск по документам", "внутренний чатбот для компании"],
+                    "Приватный корпоративный AI-бот для компаний Бишкека и Кыргызстана: поиск по регламентам, договорам и внутренним базам с контролем доступа.",
+                keywords: ["корпоративный AI ассистент Бишкек", "RAG поиск по документам Кыргызстан", "внутренний AI бот Бишкек"],
                 crumb: "Корпоративный AI",
             },
             en: {
-                title: "Corporate AI Assistant & RAG Search",
+                title: "Corporate AI Assistant (RAG) in Bishkek",
                 description:
-                    "Private internal AI assistant trained on your company SOPs, documents, and knowledge bases with role-based access control and data security.",
-                keywords: ["corporate AI assistant", "enterprise RAG chatbot", "internal knowledge base AI"],
+                    "Private internal AI assistant for enterprises in Bishkek & Kyrgyzstan: search SOPs, contracts, and internal docs with role-based access control.",
+                keywords: ["corporate AI assistant Bishkek", "enterprise RAG chatbot Kyrgyzstan", "internal AI Bishkek"],
                 crumb: "Corporate AI",
             },
             kg: {
-                title: "Корпоративдик AI-ассистент (RAG)",
+                title: "Бишкекте корпоративдик AI-ассистент (RAG)",
                 description:
-                    "Кызматкерлер үчүн жабык корпоративдик AI-бот: регламенттер, документтер жана ички нускамалар боюнча тез издөө жана коопсуз кирүү көзөмөлү.",
-                keywords: ["корпоративдик AI ассистент", "RAG документ издөө", "ички чатбот"],
+                    "Бишкек жана Кыргызстан компаниялары үчүн жабык корпоративдик AI-бот: регламенттер, документтер жана ички базалар боюнча коопсуз издөө.",
+                keywords: ["корпоративдик AI ассистент Бишкек", "RAG документ издөө Кыргызстан"],
                 crumb: "Корпоративдик AI",
             },
         },
@@ -785,24 +794,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Аудит сайтов, кода, безопасности и UX",
+                title: "Аудит сайтов, кода и защиты в Бишкеке",
                 description:
-                    "Комплексный аудит веб-проектов и приложений: проверка безопасности (OWASP Top 10), качества кода, скорости загрузки и UX/UI с подробным планом исправлений.",
-                keywords: ["аудит безопасности сайта", "аудит кода", "OWASP Top 10", "аудит производительности", "UX/UI аудит"],
+                    "Комплексный технический аудит сайтов в Бишкеке и Кыргызстане: безопасность (OWASP Top 10), качество кода, скорость загрузки и UX/UI с планом правок.",
+                keywords: ["аудит сайта Бишкек", "аудит безопасности Кыргызстан", "аудит кода Бишкек", "OWASP Top 10 Бишкек"],
                 crumb: "Аудиты",
             },
             en: {
-                title: "Security, Code, Speed & UX/UI Audits",
+                title: "Security, Code & UX Audits in Bishkek",
                 description:
-                    "Comprehensive technical audits for web platforms and apps: OWASP Top 10 security testing, code quality review, speed profiling, and UX/UI diagnostics.",
-                keywords: ["security audit", "OWASP Top 10", "code quality audit", "performance audit", "UX UI audit"],
+                    "Technical audits for websites and apps in Bishkek, Kyrgyzstan: OWASP Top 10 security testing, source code review, speed profiling, and UX/UI audit.",
+                keywords: ["security audit Bishkek", "code audit Kyrgyzstan", "OWASP Top 10 Bishkek", "UX audit Kyrgyzstan"],
                 crumb: "Audits",
             },
             kg: {
-                title: "Сайт, код, коопсуздук жана UX аудити",
+                title: "Бишкекте сайт, код жана коопсуздук аудити",
                 description:
-                    "Веб-долбоорлордун жана тиркемелердин комплекстүү аудити: OWASP Top 10 коопсуздук текшерүүсү, код сапаты, ылдамдык жана UX/UI талдоосу.",
-                keywords: ["коопсуздук аудити", "код аудити", "OWASP Top 10", "UX/UI аудит"],
+                    "Бишкекте жана Кыргызстанда веб-долбоорлордун комплекстүү аудити: OWASP Top 10 коопсуздук, код сапаты, ылдамдык жана UX/UI талдоосу.",
+                keywords: ["сайт аудити Бишкек", "коопсуздук аудити Кыргызстан", "код аудити Бишкек"],
                 crumb: "Аудиттер",
             },
         },
@@ -817,24 +826,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Аудит безопасности сайта (OWASP Top 10)",
+                title: "Аудит безопасности сайта в Бишкеке (OWASP)",
                 description:
-                    "Поиск уязвимостей (SQLi, XSS, CSRF, утечки доступов и API), тестирование защиты и подробный технический отчёт с приоритетными рекомендациями.",
-                keywords: ["аудит безопасности OWASP", "проверка сайта на уязвимости", "пентест веб-приложения"],
+                    "Проверка сайта на уязвимости (SQLi, XSS, CSRF, утечки API) в Бишкеке и Кыргызстане: тестирование защиты и подробный отчёт с приоритетами по NDA.",
+                keywords: ["аудит безопасности сайта Бишкек", "OWASP Top 10 Кыргызстан", "пентест сайта Бишкек"],
                 crumb: "Аудит безопасности",
             },
             en: {
-                title: "Web & API Security Audit (OWASP Top 10)",
+                title: "Web Security Audit in Bishkek (OWASP)",
                 description:
-                    "Detect vulnerabilities including SQLi, XSS, CSRF, auth flaws, and API leaks — delivered with a prioritized remediation roadmap.",
-                keywords: ["web security audit", "OWASP Top 10 audit", "API vulnerability assessment"],
+                    "Web & API security audits in Bishkek, Kyrgyzstan: detect SQLi, XSS, CSRF, auth flaws, and data leaks under NDA with a prioritized fix roadmap.",
+                keywords: ["web security audit Bishkek", "OWASP Top 10 Kyrgyzstan", "pentest Bishkek"],
                 crumb: "Security Audit",
             },
             kg: {
-                title: "Коопсуздук аудити (OWASP Top 10)",
+                title: "Бишкекте коопсуздук аудити (OWASP Top 10)",
                 description:
-                    "Аялуу жерлерди (SQLi, XSS, CSRF, API каталары) аныктоо, коргоону текшерүү жана оңдоо планы менен толук техникалык отчёт берүү.",
-                keywords: ["коопсуздук аудити", "OWASP Top 10", "сайтты текшерүү"],
+                    "Бишкекте жана Кыргызстанда сайттын аялуу жерлерин (SQLi, XSS, CSRF, API) аныктоо, коргоону текшерүү жана оңдоо планы менен отчёт берүү.",
+                keywords: ["коопсуздук аудити Бишкек", "OWASP Top 10 Кыргызстан", "сайтты текшерүү"],
                 crumb: "Коопсуздук аудити",
             },
         },
@@ -849,24 +858,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Аудит кода и архитектуры веб-проектов",
+                title: "Аудит кода и архитектуры в Бишкеке",
                 description:
-                    "Независимая проверка исходного кода, архитектуры, зависимостей и технического долга перед масштабированием, передачей команды или инвестициями.",
-                keywords: ["аудит кода", "ревью архитектуры", "технический долг", "независимая оценка кода"],
+                    "Независимый аудит исходного кода и архитектуры в Бишкеке и Кыргызстане перед масштабированием, сменой подрядчика или привлечением инвестиций.",
+                keywords: ["аудит кода Бишкек", "ревью архитектуры Кыргызстан", "проверка подрядчика IT Бишкек"],
                 crumb: "Аудит кода",
             },
             en: {
-                title: "Source Code & Architecture Audit",
+                title: "Source Code & Architecture Audit in Bishkek",
                 description:
-                    "Independent review of source code, system architecture, dependencies, and technical debt before scaling, team handover, or due diligence.",
-                keywords: ["code audit", "architecture review", "technical debt assessment"],
+                    "Independent source code, architecture, and technical debt review in Bishkek, Kyrgyzstan before scaling, team handover, or investor due diligence.",
+                keywords: ["code audit Bishkek", "architecture review Kyrgyzstan", "technical due diligence Bishkek"],
                 crumb: "Code Audit",
             },
             kg: {
-                title: "Коддун жана архитектуранын аудити",
+                title: "Бишкекте код жана архитектура аудити",
                 description:
-                    "Масштабдоо же командага өткөрүү алдында баштапкы кодду, архитектураны жана техникалык карызды көз карандысыз текшерүү.",
-                keywords: ["код аудити", "архитектура текшерүү", "техникалык аудит"],
+                    "Бишкекте масштабдоо же командага өткөрүү алдында баштапкы кодду, архитектураны жана техникалык карызды көз карандысыз текшерүү.",
+                keywords: ["код аудити Бишкек", "архитектура текшерүү Кыргызстан"],
                 crumb: "Код аудити",
             },
         },
@@ -881,24 +890,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Аудит скорости и Core Web Vitals",
+                title: "Аудит скорости сайта в Бишкеке (CWV)",
                 description:
-                    "Профилирование фронтенда, серверных ответов и SQL-запросов: ускорение загрузки сайта, оптимизация LCP/INP/CLS и устойчивость под нагрузкой.",
-                keywords: ["аудит производительности сайта", "оптимизация Core Web Vitals", "ускорение загрузки сайта"],
+                    "Ускорение загрузки сайтов в Бишкеке и Кыргызстане: профилирование фронтенда, SQL и сервера, оптимизация Core Web Vitals (LCP, INP, CLS) под мобильный.",
+                keywords: ["ускорение сайта Бишкек", "аудит скорости сайта Кыргызстан", "Core Web Vitals Бишкек"],
                 crumb: "Аудит производительности",
             },
             en: {
-                title: "Performance & Core Web Vitals Audit",
+                title: "Website Speed & CWV Audit in Bishkek",
                 description:
-                    "Deep profiling of frontend bundles, backend latency, and slow SQL queries to boost LCP, INP, CLS, and high-traffic stability.",
-                keywords: ["performance audit", "Core Web Vitals optimization", "website speed audit"],
+                    "Frontend, backend, and SQL performance profiling in Bishkek, Kyrgyzstan to accelerate mobile load speed and pass Google Core Web Vitals (LCP/INP/CLS).",
+                keywords: ["website speed audit Bishkek", "Core Web Vitals Kyrgyzstan", "performance optimization Bishkek"],
                 crumb: "Performance Audit",
             },
             kg: {
-                title: "Ылдамдык жана Core Web Vitals аудити",
+                title: "Бишкекте сайттын ылдамдык аудити (CWV)",
                 description:
-                    "Фронтенд, сервер жооптору жана SQL-суроолорду талдоо: сайттын жүктөлүү ылдамдыгын жогорулатуу жана LCP/INP/CLS көрсөткүчтөрүн жакшыртуу.",
-                keywords: ["ылдамдык аудити", "Core Web Vitals", "сайтты тездетүү"],
+                    "Бишкекте сайттын жүктөлүү ылдамдыгын жогорулатуу: фронтенд, сервер жана SQL талдоо, Core Web Vitals (LCP/INP/CLS) көрсөткүчтөрүн жакшыртуу.",
+                keywords: ["сайтты тездетүү Бишкек", "ылдамдык аудити Кыргызстан", "Core Web Vitals"],
                 crumb: "Ылдамдык аудити",
             },
         },
@@ -913,24 +922,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "UI/UX-аудит сайта для роста конверсии",
+                title: "UI/UX-аудит сайта в Бишкеке — рост заявок",
                 description:
-                    "Находим барьеры в пользовательских сценариях, формах и мобильной версии, которые снижают заявки, и даём пошаговый список улучшений для роста конверсии.",
-                keywords: ["UI UX аудит", "аудит юзабилити сайта", "повышение конверсии сайта"],
+                    "Юзабилити-аудит сайтов и приложений в Бишкеке и Кыргызстане: находим точки потери клиентов в формах и мобильной версии, даём план роста конверсии.",
+                keywords: ["UI UX аудит Бишкек", "аудит юзабилити сайта Кыргызстан", "повышение конверсии сайта Бишкек"],
                 crumb: "UI/UX-аудит",
             },
             en: {
-                title: "UI/UX & Conversion Rate Audit",
+                title: "UI/UX & Conversion Audit in Bishkek",
                 description:
-                    "Identify friction points across user flows, forms, and mobile layouts that hurt conversions — with actionable visual recommendations.",
-                keywords: ["UI UX audit", "usability review", "conversion rate optimization"],
+                    "Usability and conversion rate audit in Bishkek, Kyrgyzstan: uncover friction in user flows, forms, and mobile layouts with an actionable fix list.",
+                keywords: ["UI UX audit Bishkek", "usability audit Kyrgyzstan", "conversion optimization Bishkek"],
                 crumb: "UI/UX Audit",
             },
             kg: {
-                title: "Конверсия үчүн UI/UX-аудит",
+                title: "Бишкекте конверсия үчүн UI/UX-аудит",
                 description:
-                    "Колдонуучу сценарийлериндеги, формалардагы жана мобилдик версиядагы тоскоолдуктарды таап, заявкаларды көбөйтүү боюнча так сунуштарды беребиз.",
-                keywords: ["UI UX аудит", "юзабилити текшерүү", "конверсияны өстүрүү"],
+                    "Бишкектеги сайттардын юзабилити аудити: колдонуучу жолундагы жана мобилдик версиядагы тоскоолдуктарды таап, заявкаларды көбөйтүү планын беребиз.",
+                keywords: ["UI UX аудит Бишкек", "юзабилити текшерүү Кыргызстан"],
                 crumb: "UI/UX-аудит",
             },
         },
@@ -946,24 +955,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "SEO-продвижение сайтов в Google и Яндексе",
+                title: "SEO-услуги в Бишкеке — аудит и оптимизация",
                 description:
-                    "Профессиональное SEO-продвижение в Бишкеке и СНГ: технический SEO-аудит, внутренняя оптимизация, семантика, Schema.org и вывод сайта в ТОП поиска.",
-                keywords: ["SEO продвижение Бишкек", "SEO оптимизация сайта", "вывод сайта в топ Google", "технический SEO аудит"],
+                    "Все SEO-услуги Asman Tech в Бишкеке и Кыргызстане: технический аудит за 24 часа, внутренняя оптимизация и ежемесячное продвижение в Google.kg и Яндексе.",
+                keywords: ["SEO услуги Бишкек", "SEO агентство Бишкек", "SEO оптимизация Кыргызстан", "Google.kg продвижение"],
                 crumb: "SEO-оптимизация",
             },
             en: {
-                title: "Technical SEO & Search Ranking Growth",
+                title: "SEO Agency in Bishkek, Kyrgyzstan",
                 description:
-                    "Data-driven SEO services: comprehensive technical SEO audits, on-page optimization, structured data, Core Web Vitals, and sustainable Google ranking growth.",
-                keywords: ["SEO optimization", "technical SEO agency", "Google search rankings", "SEO audit"],
+                    "Full-service SEO in Bishkek & Kyrgyzstan: 24-hour technical SEO audits, on-page optimization, Schema.org, and monthly Google.kg ranking growth.",
+                keywords: ["SEO agency Bishkek", "SEO services Kyrgyzstan", "technical SEO Bishkek", "Google.kg SEO"],
                 crumb: "SEO Optimization",
             },
             kg: {
-                title: "Google жана Яндексте SEO-жылдыруу",
+                title: "Бишкекте SEO-кызматтар — аудит, оптимизация",
                 description:
-                    "Бишкекте жана КМШда кесипкөй SEO-жылдыруу: техникалык SEO-аудит, ички оптимизация, Schema.org жана издөөдө ТОПко чыгаруу.",
-                keywords: ["SEO жылдыруу Бишкек", "SEO оптимизация", "Google топуна чыгаруу"],
+                    "Бишкекте жана Кыргызстанда Asman Tech SEO-кызматтары: 24 саатта техникалык аудит, ички оптимизация жана Google.kg / Яндексте системалуу жылдыруу.",
+                keywords: ["SEO кызматтар Бишкек", "SEO агенттик Кыргызстан", "Google.kg SEO"],
                 crumb: "SEO-оптимизация",
             },
         },
@@ -980,22 +989,22 @@ export const SEO_ROUTES = {
             ru: {
                 title: "Технический SEO-аудит сайта в Бишкеке",
                 description:
-                    "Глубокий SEO-аудит сайта: проверка индексации, robots.txt, sitemap, дублей, мета-тегов, скорости и конкурентов с чётким планом исправлений.",
-                keywords: ["технический SEO аудит", "проверка индексации сайта", "анализ SEO ошибок"],
+                    "Глубокий SEO-аудит сайта в Бишкеке и Кыргызстане за 24 часа: индексация, robots.txt, sitemap, дубли, мета-теги, скорость и анализ конкурентов в КР.",
+                keywords: ["технический SEO аудит Бишкек", "SEO аудит сайта Кыргызстан", "проверка SEO ошибок Бишкек"],
                 crumb: "SEO-аудит",
             },
             en: {
-                title: "Technical SEO Audit & Diagnostics",
+                title: "Technical SEO Audit in Bishkek, Kyrgyzstan",
                 description:
-                    "In-depth SEO audit covering crawlability, indexation, canonicals, structured data, site speed, and competitor gaps with a prioritized fix roadmap.",
-                keywords: ["technical SEO audit", "SEO diagnostics", "crawlability audit"],
+                    "24-hour technical SEO audit in Bishkek, Kyrgyzstan: crawlability, indexation, canonicals, Schema.org, site speed, and local competitor analysis.",
+                keywords: ["technical SEO audit Bishkek", "SEO diagnostics Kyrgyzstan", "website SEO audit Bishkek"],
                 crumb: "SEO Audit",
             },
             kg: {
-                title: "Сайттын техникалык SEO-аудити",
+                title: "Бишкекте сайттын техникалык SEO-аудити",
                 description:
-                    "Сайттын терең SEO-аудити: индексация, robots.txt, sitemap, дубликаттар, мета-тегдер жана ылдамдыкты текшерип так оңдоо планын беребиз.",
-                keywords: ["техникалык SEO аудит", "индексация текшерүү", "SEO талдоо"],
+                    "Бишкекте 24 саат ичинде сайттын терең SEO-аудити: индексация, robots.txt, sitemap, дубликаттар, мета-тегдер, ылдамдык жана КР атаандаштарын талдоо.",
+                keywords: ["техникалык SEO аудит Бишкек", "SEO талдоо Кыргызстан"],
                 crumb: "SEO-аудит",
             },
         },
@@ -1010,24 +1019,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Внутренняя SEO-оптимизация сайта",
+                title: "Внутренняя SEO-оптимизация в Бишкеке",
                 description:
-                    "Настройка мета-тегов, структуры H1–H3, микроразметки Schema.org, robots.txt, sitemap.xml, перелинковки и скорости загрузки для роста позиций.",
-                keywords: ["внутренняя SEO оптимизация", "настройка мета-тегов", "микроразметка Schema.org"],
+                    "Разовая SEO-настройка сайта в Бишкеке и Кыргызстане: мета-теги, H1–H3, Schema.org (LocalBusiness), robots.txt, sitemap, перелинковка и ускорение.",
+                keywords: ["внутренняя SEO оптимизация Бишкек", "настройка SEO сайта Кыргызстан", "Schema.org Бишкек"],
                 crumb: "SEO-оптимизация",
             },
             en: {
-                title: "On-Page & Technical SEO Implementation",
+                title: "On-Page SEO Optimization in Bishkek",
                 description:
-                    "Complete on-page and technical SEO setup: metadata, H1–H3 hierarchy, Schema.org JSON-LD, clean sitemaps, internal linking, and Core Web Vitals.",
-                keywords: ["on-page SEO", "technical SEO implementation", "Schema.org markup"],
+                    "One-time on-page & technical SEO setup in Bishkek, Kyrgyzstan: metadata, H1–H3 hierarchy, LocalBusiness Schema.org, sitemaps, and Core Web Vitals.",
+                keywords: ["on-page SEO Bishkek", "technical SEO setup Kyrgyzstan", "Schema.org Bishkek"],
                 crumb: "SEO Optimization",
             },
             kg: {
-                title: "Сайттын ички SEO-оптимизациясы",
+                title: "Бишкекте сайттын ички SEO-оптимизациясы",
                 description:
-                    "Мета-тегдерди, H1–H3 түзүмүн, Schema.org микроразметкасын, robots.txt, sitemap.xml жана жүктөлүү ылдамдыгын толук тууралоо.",
-                keywords: ["ички SEO оптимизация", "мета-тегдер", "Schema.org"],
+                    "Бишкекте жана Кыргызстанда сайтты бир жолку толук SEO-тууралоо: мета-тегдер, H1–H3, Schema.org, robots.txt, sitemap.xml жана ылдамдык.",
+                keywords: ["ички SEO оптимизация Бишкек", "SEO тууралоо Кыргызстан"],
                 crumb: "SEO-оптимизация",
             },
         },
@@ -1043,24 +1052,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "SEO-продвижение сайта в ТОП поиска",
+                title: "SEO-продвижение сайтов в Бишкеке и КР",
                 description:
-                    "Системное ежемесячное SEO-продвижение: сбор семантического ядра, создание посадочных страниц, рост органического трафика и прозрачная отчётность.",
-                keywords: ["SEO продвижение сайта", "раскрутка сайта в Google", "органический трафик"],
+                    "Ежемесячное SEO-продвижение в Google.kg и Яндексе по Бишкеку и Кыргызстану: семантика, посадочные страницы, локальное SEO и отчёт каждый месяц.",
+                keywords: ["SEO продвижение Бишкек", "раскрутка сайта Бишкек", "вывод в ТОП Google Кыргызстан", "локальное SEO Бишкек"],
                 crumb: "SEO-продвижение",
             },
             en: {
-                title: "Monthly SEO Growth & Search Promotion",
+                title: "Monthly SEO Promotion in Bishkek & KG",
                 description:
-                    "Ongoing SEO promotion: keyword strategy, content architecture, authority building, monthly ranking tracking, and measurable organic lead growth.",
-                keywords: ["SEO promotion", "organic traffic growth", "monthly SEO retainer"],
+                    "Ongoing monthly SEO growth in Bishkek and across Kyrgyzstan: local keyword strategy, landing pages, authority building, and transparent monthly reports.",
+                keywords: ["SEO promotion Bishkek", "monthly SEO Kyrgyzstan", "Google ranking Bishkek"],
                 crumb: "SEO Promotion",
             },
             kg: {
-                title: "Сайтты ТОПко SEO-жылдыруу",
+                title: "Бишкекте жана КРда SEO-жылдыруу",
                 description:
-                    "Ай сайын системалуу SEO-жылдыруу: семантикалык ядро, контент стратегиясы, органикалык трафикти өстүрүү жана ачык отчёттуулук.",
-                keywords: ["SEO жылдыруу", "Google топуна чыгаруу", "органикалык трафик"],
+                    "Бишкек жана Кыргызстан боюнча Google.kg менен Яндексте ай сайын SEO-жылдыруу: семантикалык ядро, беттерди өнүктүрүү жана ачык айлык отчёт.",
+                keywords: ["SEO жылдыруу Бишкек", "сайтты ТОПко чыгаруу Кыргызстан"],
                 crumb: "SEO-жылдыруу",
             },
         },
@@ -1076,24 +1085,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "SEO-продвижение MAX для бизнеса",
+                title: "SEO-продвижение MAX в Кыргызстане",
                 description:
-                    "Максимальный пакет SEO для конкурентных ниш и мультирегиональных проектов: глубокий контент-маркетинг, link-building, аналитика и ускоренный рост.",
-                keywords: ["комплексное SEO продвижение", "SEO для конкурентных ниш", "мультирегиональное SEO"],
+                    "Максимальный тариф SEO для конкурентных ниш Бишкека и всего Кыргызстана: контент-маркетинг на русском и кыргызском, ссылки, локальный ТОП и аналитика.",
+                keywords: ["комплексное SEO Бишкек", "SEO продвижение Кыргызстан", "SEO для конкурентных ниш Бишкек"],
                 crumb: "SEO-продвижение MAX",
             },
             en: {
-                title: "SEO Promotion MAX — Enterprise Scaling",
+                title: "Enterprise SEO MAX in Kyrgyzstan",
                 description:
-                    "Enterprise-grade SEO program for competitive markets and multi-region sites: aggressive content scaling, authority links, and full conversion analytics.",
-                keywords: ["enterprise SEO", "competitive SEO scaling", "multilingual SEO"],
+                    "Maximum SEO program for competitive markets in Bishkek and Kyrgyzstan: bilingual RU/KY content scaling, authority backlinks, and conversion tracking.",
+                keywords: ["enterprise SEO Kyrgyzstan", "competitive SEO Bishkek", "multilingual SEO Kyrgyzstan"],
                 crumb: "SEO Promotion MAX",
             },
             kg: {
-                title: "SEO-жылдыруу MAX — бизнес өсүшү",
+                title: "Кыргызстанда SEO-жылдыруу MAX",
                 description:
-                    "Жогорку атаандаштыктагы нишалар үчүн максималдуу SEO пакети: терең контент-маркетинг, шилтеме стратегиясы жана аналитика.",
-                keywords: ["комплекстүү SEO", "SEO MAX", "трафикти масштабдоо"],
+                    "Бишкек жана бүткүл Кыргызстандагы жогорку атаандаштыктагы нишалар үчүн максималдуу SEO пакети: контент-маркетинг, шилтемелер жана аналитика.",
+                keywords: ["комплекстүү SEO Бишкек", "SEO MAX Кыргызстан"],
                 crumb: "SEO-жылдыруу MAX",
             },
         },
@@ -1107,24 +1116,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Разработка админ-панели и CRM",
+                title: "Разработка админ-панели и CRM в Бишкеке",
                 description:
-                    "Удобная кастомная админ-панель и CRM для управления контентом, заказами, клиентами, ролями и сквозной аналитикой вашего веб-проекта.",
-                keywords: ["разработка админ-панели", "CMS под заказ", "панель управления сайтом"],
+                    "Кастомная админ-панель и CRM в Бишкеке и Кыргызстане для управления каталогом, заказами, ценами в сомах, заявками и ролями сотрудников с телефона.",
+                keywords: ["разработка админ-панели Бишкек", "CRM под заказ Кыргызстан", "панель управления сайтом Бишкек"],
                 crumb: "Админ-панель",
             },
             en: {
-                title: "Custom Admin Panel & CRM Development",
+                title: "Custom Admin Panel & CRM in Bishkek",
                 description:
-                    "Tailored admin dashboards for managing content, orders, leads, roles, and real-time analytics without clunky off-the-shelf limitations.",
-                keywords: ["custom admin panel", "back-office dashboard", "headless CMS"],
+                    "Tailored admin dashboards and CRM built in Bishkek, Kyrgyzstan to manage products, orders, KGS pricing, leads, and staff roles from any device.",
+                keywords: ["custom admin panel Bishkek", "CRM development Kyrgyzstan", "headless CMS Bishkek"],
                 crumb: "Admin Panel",
             },
             kg: {
-                title: "Сайт үчүн админ-панель иштеп чыгуу",
+                title: "Бишкекте админ-панель жана CRM жасоо",
                 description:
-                    "Контентти, буюртмаларды, кардарларды, укуктарды жана реалдуу убакыттагы аналитиканы башкаруу үчүн ыңгайлуу жеке админ-панель иштеп чыгуу.",
-                keywords: ["админ-панель жасоо", "сайт башкаруу панели"],
+                    "Бишкек жана Кыргызстан бизнеси үчүн каталогду, буюртмаларды, сомдогу бааларды жана кардарларды телефондон башкаруучу жеке админ-панель иштеп чыгуу.",
+                keywords: ["админ-панель жасоо Бишкек", "CRM иштеп чыгуу Кыргызстан"],
                 crumb: "Админ-панель",
             },
         },
@@ -1137,27 +1146,28 @@ export const SEO_ROUTES = {
         serviceCategory: "Domain Registration & DNS",
         startingPriceKgs: 1899,
         priceUnit: "from",
+        promoDiscount: false,
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Регистрация доменов (.com, .net, .io) и DNS",
+                title: "Регистрация доменов и DNS в Бишкеке",
                 description:
-                    "Подбираем и регистрируем международные домены (.com, .net, .org, .io, .dev), настраиваем DNS-записи, корпоративную почту и автопродление.",
-                keywords: ["регистрация домена .com", "настройка DNS", "покупка домена Бишкек"],
+                    "Регистрация международных доменов (.com, .net, .org, .io, .dev) в Бишкеке и Кыргызстане от 1 899 сом, настройка DNS, корпоративной почты и автопродления.",
+                keywords: ["купить домен Бишкек", "регистрация домена Кыргызстан", "настройка DNS Бишкек"],
                 crumb: "Домены",
             },
             en: {
-                title: "Domain Registration (.com, .net, .io) & DNS",
+                title: "Domain Registration & DNS in Bishkek",
                 description:
-                    "International domain registration (.com, .net, .org, .io, .dev), DNS configuration, SPF/DKIM/DMARC corporate email setup, and renewals.",
-                keywords: ["domain registration", "DNS setup", ".com domain registration"],
+                    "International domain registration (.com, .net, .io, .dev) in Bishkek, Kyrgyzstan from 1,899 KGS with DNS setup, corporate email, and full ownership.",
+                keywords: ["domain registration Bishkek", "buy domain Kyrgyzstan", "DNS setup Bishkek"],
                 crumb: "Domains",
             },
             kg: {
-                title: "Эл аралык домен каттоо (.com, .io) жана DNS",
+                title: "Бишкекте домен каттоо (.com, .io) жана DNS",
                 description:
-                    ".com, .net, .org, .io жана башка эл аралык зоналарда домен тандоо, каттоо, DNS-жазууларын жана корпоративдик почтаны толук тууралоо.",
-                keywords: ["домен каттоо .com", "DNS тууралоо"],
+                    "Бишкекте жана Кыргызстанда 1 899 сомдон баштап эл аралык домендерди (.com, .io, .net) каттоо, DNS жана корпоративдик почтаны толук тууралоо.",
+                keywords: ["домен каттоо Бишкек", "домен сатып алуу Кыргызстан", "DNS тууралоо"],
                 crumb: "Домендер",
             },
         },
@@ -1170,27 +1180,28 @@ export const SEO_ROUTES = {
         serviceCategory: "Hosting & Server Infrastructure",
         startingPriceKgs: 360,
         priceUnit: "monthly",
+        promoDiscount: false,
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Хостинг, VPS-серверы и настройка деплоя",
+                title: "Хостинг и VPS-серверы в Бишкеке от 360 сом",
                 description:
-                    "Подбор и настройка надёжного облачного хостинга и VPS-серверов: доступность 99.9%, резервное копирование, CDN, CI/CD и мониторинг 24/7.",
-                keywords: ["настройка хостинга", "VPS сервер", "деплой Next.js", "облачный сервер"],
+                    "Надёжный хостинг и VPS-серверы для сайтов в Бишкеке и Кыргызстане от 360 сом/мес: аптайм 99.9%, SSL, ежедневные бэкапы, CDN и мониторинг 24/7.",
+                keywords: ["хостинг Бишкек", "VPS сервер Кыргызстан", "хостинг сайтов Бишкек", "деплой Next.js"],
                 crumb: "Хостинг и серверы",
             },
             en: {
-                title: "Cloud Hosting, VPS Setup & Deployment",
+                title: "Hosting & VPS Servers in Bishkek (360 KGS)",
                 description:
-                    "Production-ready cloud hosting and VPS setup with 99.9% uptime, automated backups, CDN caching, CI/CD pipelines, and 24/7 monitoring.",
-                keywords: ["cloud hosting setup", "VPS configuration", "Next.js deployment"],
+                    "Reliable cloud hosting and VPS setup for businesses in Bishkek & Kyrgyzstan from 360 KGS/mo: 99.9% uptime, SSL, daily backups, CDN, and 24/7 monitoring.",
+                keywords: ["web hosting Bishkek", "VPS server Kyrgyzstan", "cloud hosting Bishkek"],
                 crumb: "Hosting & Servers",
             },
             kg: {
-                title: "Хостинг, VPS-серверлер жана деплой",
+                title: "Бишкекте хостинг жана VPS — 360 сомдон",
                 description:
-                    "Ишенимдүү булут хостингин жана VPS-серверлерди тандоо жана тууралоо: 99.9% жеткиликтүүлүк, резервдик көчүрмөлөр, CDN жана 24/7 мониторинг.",
-                keywords: ["хостинг тууралоо", "VPS сервер", "сайт жайгаштыруу"],
+                    "Бишкекте жана Кыргызстанда айына 360 сомдон ишенимдүү хостинг жана VPS-серверлер: 99.9% жеткиликтүүлүк, SSL, күнүмдүк бэкап жана 24/7 мониторинг.",
+                keywords: ["хостинг Бишкек", "VPS сервер Кыргызстан", "сайт хостинги Бишкек"],
                 crumb: "Хостинг жана серверлер",
             },
         },
@@ -1236,24 +1247,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Техническая поддержка и сопровождение",
+                title: "Техподдержка и обслуживание сайтов в Бишкеке",
                 description:
-                    "Постоянное техническое обслуживание сайтов и веб-сервисов: мониторинг 24/7, обновления безопасности, резервные копии и оперативные доработки.",
-                keywords: ["техническая поддержка сайтов", "сопровождение веб-проектов", "обслуживание сайта Бишкек"],
+                    "Постоянная техническая поддержка сайтов в Бишкеке и Кыргызстане: мониторинг 24/7, реакция за 15 минут, обновления безопасности, бэкапы и доработки.",
+                keywords: ["техподдержка сайтов Бишкек", "обслуживание сайта Кыргызстан", "сопровождение сайтов Бишкек"],
                 crumb: "Техподдержка",
             },
             en: {
-                title: "Website Technical Maintenance & SLA",
+                title: "Website Maintenance & SLA in Bishkek",
                 description:
-                    "Reliable website maintenance and SLA support: 24/7 uptime monitoring, security updates, automated backups, and rapid feature enhancements.",
-                keywords: ["website maintenance", "technical support SLA", "web app support"],
+                    "24/7 website maintenance and SLA support in Bishkek, Kyrgyzstan: 15-minute incident response, security patches, verified backups, and fast updates.",
+                keywords: ["website maintenance Bishkek", "technical support Kyrgyzstan", "web SLA Bishkek"],
                 crumb: "Technical Maintenance",
             },
             kg: {
-                title: "Сайттарды техникалык колдоо жана тейлөө",
+                title: "Бишкекте сайттарды техникалык колдоо",
                 description:
-                    "Сайттарды жана веб-сервистерди туруктуу техникалык тейлөө: 24/7 мониторинг, коопсуздук жаңыртуулары, бэкаптар жана ыкчам оңдоолор.",
-                keywords: ["сайт техникалык колдоо", "веб тейлөө"],
+                    "Бишкекте жана Кыргызстанда сайттарды 24/7 техникалык тейлөө: 15 мүнөттө жооп берүү, коопсуздук жаңыртуулары, бэкаптар жана ыкчам оңдоолор.",
+                keywords: ["сайт техникалык колдоо Бишкек", "веб тейлөө Кыргызстан"],
                 crumb: "Техникалык колдоо",
             },
         },
@@ -1266,24 +1277,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Портфолио и кейсы — наши проекты",
+                title: "Портфолио и кейсы разработки в Бишкеке",
                 description:
-                    "Реализованные сайты, веб-платформы, мобильные приложения и интерактивные демо от Asman Tech: AUCAHACK, Konurat Construction, Alfa Park и Knopka.",
-                keywords: ["портфолио IT компании", "кейсы разработки сайтов", "проекты Asman Tech"],
+                    "Реализованные сайты, веб-платформы и живые демо для компаний Бишкека и Кыргызстана: AUCAHACK, Konurat Construction, Alfa Park, Knopka и ProQuizKG.",
+                keywords: ["портфолио IT компании Бишкек", "кейсы сайтов Кыргызстан", "проекты Asman Tech Бишкек"],
                 crumb: "Проекты",
             },
             en: {
-                title: "Portfolio & Case Studies — Live Demos",
+                title: "Portfolio & Case Studies in Bishkek, KG",
                 description:
-                    "Explore websites, web platforms, and applications built by Asman Tech — including AUCAHACK, Konurat Construction, Alfa Park, Knopka, and live demos.",
-                keywords: ["IT studio portfolio", "web development case studies", "Asman Tech projects"],
+                    "Websites, web platforms, and live demos built in Bishkek, Kyrgyzstan by Asman Tech — AUCAHACK, Konurat Construction, Alfa Park, Knopka, and more.",
+                keywords: ["IT studio portfolio Bishkek", "web development cases Kyrgyzstan", "Asman Tech projects"],
                 crumb: "Projects",
             },
             kg: {
-                title: "Портфолио жана кейстер — долбоорлор",
+                title: "Бишкектеги долбоорлор жана кейстер",
                 description:
-                    "Asman Tech тарабынан жасалган сайттар, платформалар жана интерактивдүү демолор: AUCAHACK, Konurat Construction, Alfa Park, Knopka жана башкалар.",
-                keywords: ["IT портфолио", "сайт кейстери", "Asman Tech долбоорлору"],
+                    "Бишкек жана Кыргызстан компаниялары үчүн Asman Tech жасаган сайттар жана жандуу демолор: AUCAHACK, Konurat Construction, Alfa Park, Knopka.",
+                keywords: ["IT портфолио Бишкек", "сайт кейстери Кыргызстан", "Asman Tech долбоорлору"],
                 crumb: "Долбоорлор",
             },
         },
@@ -1296,24 +1307,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "8 гарантий качества по договору",
+                title: "8 гарантий по договору в Кыргызстане",
                 description:
-                    "Прозрачная работа по официальному договору: фиксированная цена и сроки, передача исходного кода, гарантия качества и 100% возврат средств.",
-                keywords: ["гарантии разработки сайта", "договор на разработку", "возврат средств IT студия"],
+                    "Разработка по официальному договору в Бишкеке (КР): фиксированная цена в сомах, −10% за день просрочки, передача кода, 365 дней гарантии и возврат 100%.",
+                keywords: ["разработка сайта по договору Бишкек", "гарантии IT компании Кыргызстан", "возврат средств Бишкек"],
                 crumb: "Гарантии",
             },
             en: {
-                title: "8 Quality Guarantees & Money-Back Policy",
+                title: "8 Contract Guarantees in Kyrgyzstan",
                 description:
-                    "Risk-free engineering under official contract: fixed scope, deadline accountability, full source code ownership, post-launch warranty, and money-back guarantee.",
-                keywords: ["software development guarantee", "fixed price IT contract", "money-back guarantee"],
+                    "Risk-free IT delivery under official Kyrgyz Republic contract: fixed KGS pricing, deadline penalty, full source code handover, 365-day warranty, money-back.",
+                keywords: ["software contract Kyrgyzstan", "IT guarantee Bishkek", "fixed price agency Kyrgyzstan"],
                 crumb: "Guarantee",
             },
             kg: {
-                title: "Келишим боюнча 8 сапат кепилдиги",
+                title: "Кыргызстанда келишим боюнча 8 кепилдик",
                 description:
-                    "Расмий келишим менен ачык иштөө: бекитилген баа жана мөөнөт, баштапкы кодду өткөрүү, сапат кепилдиги жана 100% акчаны кайтаруу.",
-                keywords: ["сапат кепилдиги", "IT келишим", "акчаны кайтаруу кепилдиги"],
+                    "Бишкекте расмий келишим менен иштөө: сомдогу бекитилген баа, мөөнөт кечиксе −10%, кодду өткөрүү, 365 күн кепилдик жана 100% акчаны кайтаруу.",
+                keywords: ["IT келишим Бишкек", "сапат кепилдиги Кыргызстан"],
                 crumb: "Кепилдик",
             },
         },
@@ -1326,24 +1337,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Акции на разработку — скидки до 50%",
+                title: "Акции на разработку в Бишкеке — до -50%",
                 description:
-                    "Выгодные акции и спецпредложения Asman Tech на создание сайтов, мобильных приложений, AI-чатботов, 3D-визуализацию и SEO-продвижение.",
-                keywords: ["акции на разработку сайта", "скидки IT услуги Бишкек", "спецпредложения Asman Tech"],
+                    "Скидки до 50% от Asman Tech в Бишкеке и Кыргызстане на создание сайтов, мобильных приложений, AI-чатботов, 3D-визуализацию и SEO-продвижение.",
+                keywords: ["акции на разработку сайта Бишкек", "скидки IT услуги Кыргызстан", "заказать сайт недорого Бишкек"],
                 crumb: "Акции",
             },
             en: {
-                title: "Special Offers & Discounts up to 50%",
+                title: "IT Offers & Discounts in Bishkek — -50%",
                 description:
-                    "Current promotions and special packages from Asman Tech for website development, mobile apps, AI chatbots, 3D interactive, and SEO.",
-                keywords: ["web development offers", "IT studio discounts", "Asman Tech promotions"],
+                    "Current promotions from Asman Tech in Bishkek, Kyrgyzstan: up to 50% off website development, mobile apps, AI chatbots, 3D visualization, and SEO.",
+                keywords: ["web development discounts Bishkek", "IT agency offers Kyrgyzstan", "Asman Tech promo"],
                 crumb: "Offers",
             },
             kg: {
-                title: "Акциялар — 50% чейин арзандатуу",
+                title: "Бишкекте IT-акциялар — 50% чейин",
                 description:
-                    "Asman Tech'тин сайттарды, мобилдик тиркемелерди, AI-чатботторду жана SEO-кызматтарды иштеп чыгууга арналган атайын акциялары.",
-                keywords: ["сайт жасоого арзандатуу", "IT акциялар Бишкек"],
+                    "Бишкектеги Asman Tech студиясынан сайттарды, мобилдик тиркемелерди, AI-чатботторду жана SEO кызматтарды иштеп чыгууга 50% чейин арзандатуулар.",
+                keywords: ["сайт жасоого арзандатуу Бишкек", "IT акциялар Кыргызстан"],
                 crumb: "Акциялар",
             },
         },
@@ -1356,24 +1367,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Карьера, вакансии и партнёрство",
+                title: "Карьера и IT-вакансии в Бишкеке",
                 description:
-                    "Открытые вакансии для разработчиков и дизайнеров, бизнес-партнёрство и программа амбассадоров IT-студии Asman Tech в Бишкеке.",
-                keywords: ["вакансии IT Бишкек", "карьера в Asman Tech", "партнёрство IT студия"],
+                    "Открытые IT-вакансии для разработчиков, дизайнеров и инженеров, бизнес-партнёрство и программа амбассадоров студии Asman Tech в Бишкеке (Кыргызстан).",
+                keywords: ["вакансии IT Бишкек", "работа программистом Бишкек", "карьера Asman Tech Кыргызстан"],
                 crumb: "Карьера",
             },
             en: {
-                title: "Career, Open Roles & Partnerships",
+                title: "IT Careers & Partnerships in Bishkek",
                 description:
-                    "Open vacancies for software engineers and designers, strategic business partnerships, and the Asman Tech ambassador program in Bishkek.",
-                keywords: ["IT jobs Bishkek", "Asman Tech careers", "tech partnerships"],
+                    "Open roles for developers, designers, and engineers, strategic partnerships, and the Asman Tech ambassador program in Bishkek, Kyrgyzstan.",
+                keywords: ["IT jobs Bishkek", "tech careers Kyrgyzstan", "Asman Tech Bishkek"],
                 crumb: "Career",
             },
             kg: {
-                title: "Карьера, вакансиялар жана өнөктөштүк",
+                title: "Бишкектеги IT-карьера жана вакансиялар",
                 description:
-                    "Бишкектеги Asman Tech IT-студиясындагы иштеп чыгуучулар жана дизайнерлер үчүн вакансиялар, бизнес-өнөктөштүк жана амбассадорлор программасы.",
-                keywords: ["IT вакансиялар Бишкек", "Asman Tech карьера"],
+                    "Бишкектеги Asman Tech IT-студиясындагы иштеп чыгуучулар жана дизайнерлер үчүн вакансиялар, өнөктөштүк жана амбассадорлор программасы.",
+                keywords: ["IT вакансиялар Бишкек", "IT жумуш Кыргызстан", "Asman Tech карьера"],
                 crumb: "Карьера",
             },
         },
@@ -1386,24 +1397,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Блог: цены, скорость и выбор решений",
+                title: "Блог о сайтах, ценах и SEO в Бишкеке",
                 description:
-                    "Блог IT-студии Asman Tech: сколько стоит сайт, как мы ускоряем сайты, Tilda или код, AI-чатботы для WhatsApp.",
-                keywords: ["блог веб-разработка", "сколько стоит сайт Бишкек", "ускорение сайта", "чатбот WhatsApp"],
+                    "Блог IT-студии Asman Tech (Бишкек): сколько стоит сайт и приложение в Кыргызстане, ускорение LCP, Tilda или код, AI-чатботы для WhatsApp.",
+                keywords: ["сколько стоит сайт Бишкек", "блог веб-разработка Кыргызстан", "SEO Бишкек блог", "чатбот WhatsApp Бишкек"],
                 crumb: "Блог",
             },
             en: {
-                title: "Blog: Pricing, Speed & Choosing Solutions",
+                title: "Blog: Web, App Pricing & SEO in Kyrgyzstan",
                 description:
-                    "The Asman Tech blog: what a website costs and why, how we make sites faster, Tilda vs custom code, AI chatbots for WhatsApp.",
-                keywords: ["web development blog", "website cost Bishkek", "site speed", "WhatsApp chatbot"],
+                    "Asman Tech Bishkek blog: website and app pricing in KGS, Core Web Vitals speed fixes, Tilda vs custom code, local SEO, and WhatsApp AI chatbots.",
+                keywords: ["website cost Bishkek", "IT blog Kyrgyzstan", "SEO Bishkek guide", "WhatsApp chatbot Kyrgyzstan"],
                 crumb: "Blog",
             },
             kg: {
-                title: "Блог: баалар, ылдамдык жана чечим тандоо",
+                title: "Блог: Бишкекте сайт баалары, ылдамдык, SEO",
                 description:
-                    "Asman Tech блогу: сайт канча турат, сайттарды кантип тездетебиз, Tilda же код, WhatsApp үчүн AI-чатботтор.",
-                keywords: ["веб-иштеп чыгуу блогу", "сайт канча турат Бишкек", "сайтты тездетүү"],
+                    "Asman Tech (Бишкек) блогу: Кыргызстанда сайт жана тиркеме канча турат, ылдамдык, Tilda же код, SEO жана WhatsApp үчүн AI-чатботтор.",
+                keywords: ["сайт канча турат Бишкек", "веб-иштеп чыгуу блогу Кыргызстан"],
                 crumb: "Блог",
             },
         },
@@ -1416,24 +1427,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Вакансии — IT, электроника и дизайн",
+                title: "IT-вакансии в Бишкеке — код, дизайн, ESP32",
                 description:
-                    "Asman Tech набирает IT-разработчиков, электроинженеров (ESP32, Arduino) и IT-дизайнеров. Ищем молодых талантов, которые отлично работают с ИИ.",
-                keywords: ["вакансии IT Бишкек", "вакансия электроинженер ESP32", "вакансия дизайнер Бишкек"],
+                    "Asman Tech в Бишкеке (Кыргызстан) набирает IT-разработчиков, электроинженеров (ESP32, Arduino) и IT-дизайнеров, которые уверенно работают с ИИ.",
+                keywords: ["вакансии IT Бишкек", "работа разработчиком Бишкек", "вакансия электроинженер ESP32 Бишкек", "вакансия дизайнер Бишкек"],
                 crumb: "Вакансии",
             },
             en: {
-                title: "Vacancies — IT, Electronics & Design",
+                title: "IT Vacancies in Bishkek — Dev, Design, ESP32",
                 description:
-                    "Asman Tech is hiring IT developers, electrical engineers (ESP32, Arduino) and IT designers. We're looking for young talents who work with AI like pros.",
-                keywords: ["IT jobs Bishkek", "ESP32 engineer job", "designer job Bishkek"],
+                    "Asman Tech in Bishkek, Kyrgyzstan is hiring software developers, electrical engineers (ESP32, Arduino), and IT designers skilled with AI tools.",
+                keywords: ["IT jobs Bishkek", "developer vacancy Kyrgyzstan", "ESP32 engineer Bishkek", "designer job Bishkek"],
                 crumb: "Vacancies",
             },
             kg: {
-                title: "Вакансиялар — IT, электроника жана дизайн",
+                title: "Бишкекте IT-вакансиялар — код, дизайн",
                 description:
-                    "Asman Tech IT-иштеп чыгуучуларды, электр инженерлерди (ESP32, Arduino) жана IT-дизайнерлерди кабыл алат.",
-                keywords: ["IT вакансиялар Бишкек", "электр инженер вакансия"],
+                    "Бишкектеги Asman Tech IT-иштеп чыгуучуларды, электр инженерлерди (ESP32, Arduino) жана IT-дизайнерлерди командага кабыл алат.",
+                keywords: ["IT вакансиялар Бишкек", "жумуш Бишкек IT", "электр инженер вакансия"],
                 crumb: "Вакансиялар",
             },
         },
@@ -1446,24 +1457,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Амбассадоры — три уровня и требования",
+                title: "Программа амбассадоров в Кыргызстане",
                 description:
-                    "Программа амбассадоров Asman Tech: уровни «Начальный», «Амбассадор» и «Главный», требования к подписчикам, просмотрам и активности.",
-                keywords: ["амбассадор Asman Tech", "амбассадор бренда Кыргызстан", "блогер сотрудничество Бишкек"],
+                    "Амбассадорская программа Asman Tech в Бишкеке и Кыргызстане: уровни «Начальный», «Амбассадор» и «Главный», условия для блогеров и студентов.",
+                keywords: ["амбассадор бренда Кыргызстан", "сотрудничество с блогерами Бишкек", "амбассадор Asman Tech"],
                 crumb: "Амбассадоры",
             },
             en: {
-                title: "Ambassadors — Three Levels & Requirements",
+                title: "Brand Ambassador Program in Kyrgyzstan",
                 description:
-                    "The Asman Tech ambassador program: Starter, Ambassador and Lead levels with requirements for followers, views and activity.",
-                keywords: ["Asman Tech ambassador", "brand ambassador Kyrgyzstan", "influencer partnership Bishkek"],
+                    "Asman Tech ambassador program in Bishkek & Kyrgyzstan: Starter, Ambassador, and Lead tiers with clear follower, view, and activity requirements.",
+                keywords: ["brand ambassador Kyrgyzstan", "influencer partnership Bishkek", "Asman Tech ambassador"],
                 crumb: "Ambassadors",
             },
             kg: {
-                title: "Амбассадорлор — үч деңгээл жана талаптар",
+                title: "Кыргызстанда амбассадорлор программасы",
                 description:
-                    "Asman Tech амбассадорлор программасы: «Баштапкы», «Амбассадор» жана «Башкы» деңгээлдери, жазылуучуларга, көрүүлөргө жана активдүүлүккө талаптар.",
-                keywords: ["Asman Tech амбассадор", "бренд амбассадору Кыргызстан"],
+                    "Бишкектеги Asman Tech амбассадорлор программасы: «Баштапкы», «Амбассадор» жана «Башкы» деңгээлдери, блогерлер жана студенттер үчүн талаптар.",
+                keywords: ["бренд амбассадору Кыргызстан", "блогер кызматташтык Бишкек"],
                 crumb: "Амбассадорлор",
             },
         },
@@ -1476,24 +1487,24 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Контакты — обсудить IT-проект в Бишкеке",
+                title: "Контакты IT-студии в Бишкеке — Asman Tech",
                 description:
-                    "Свяжитесь с Asman Tech в Бишкеке: телефон +996 755 275 270, WhatsApp, Telegram @AsmanTech, почта hello@asmantech.com. Бесплатная оценка проекта.",
-                keywords: ["контакты Asman Tech", "заказать сайт Бишкек", "телефон Asman Tech"],
+                    "Контакты Asman Tech в Бишкеке (Кыргызстан): +996 755 275 270, WhatsApp, Telegram @AsmanTech, hello@asmantech.com. Бесплатная оценка за 10 минут.",
+                keywords: ["контакты Asman Tech Бишкек", "заказать сайт Бишкек", "телефон Asman Tech Кыргызстан"],
                 crumb: "Контакты",
             },
             en: {
-                title: "Contacts — Start Your Project in Bishkek",
+                title: "Contacts — IT Studio in Bishkek, KG",
                 description:
-                    "Get in touch with Asman Tech in Bishkek: phone +996 755 275 270, WhatsApp, Telegram @AsmanTech, email hello@asmantech.com. Free project estimate.",
-                keywords: ["contact Asman Tech", "hire web developers Bishkek", "IT agency contact"],
+                    "Contact Asman Tech in Bishkek, Kyrgyzstan: phone +996 755 275 270, WhatsApp, Telegram @AsmanTech, hello@asmantech.com. Free project estimate.",
+                keywords: ["contact Asman Tech Bishkek", "hire web developers Kyrgyzstan", "IT agency Bishkek contact"],
                 crumb: "Contacts",
             },
             kg: {
-                title: "Байланыш — IT-долбоорду талкуулоо",
+                title: "Бишкектеги байланыш — IT-долбоор талкуулоо",
                 description:
-                    "Бишкектеги Asman Tech менен байланышыңыз: +996 755 275 270, WhatsApp, Telegram @AsmanTech, hello@asmantech.com. Долбоорду акысыз баалоо.",
-                keywords: ["Asman Tech байланыш", "сайт буюртма берүү Бишкек"],
+                    "Бишкектеги Asman Tech (Кыргызстан) менен байланыш: +996 755 275 270, WhatsApp, Telegram @AsmanTech, hello@asmantech.com. Акысыз баалоо.",
+                keywords: ["Asman Tech байланыш Бишкек", "сайт буюртма берүү Кыргызстан"],
                 crumb: "Байланыш",
             },
         },
@@ -1508,22 +1519,22 @@ export const SEO_ROUTES = {
             ru: {
                 title: "О компании и команде разработчиков в Бишкеке",
                 description:
-                    "IT-студия Asman Tech в Бишкеке: команда full-stack и мобильных инженеров, официальный договор, 8 гарантий качества и более 20 реализованных продуктов.",
+                    "IT-студия Asman Tech в Бишкеке (Кыргызстан): команда full-stack и мобильных инженеров, официальный договор в КР, 8 гарантий и 20+ продуктов.",
                 keywords: ["о компании Asman Tech", "IT студия Бишкек", "команда разработчиков Кыргызстан"],
                 crumb: "О компании",
             },
             en: {
                 title: "About Us & Engineering Team in Bishkek",
                 description:
-                    "Learn about Asman Tech in Bishkek: full-stack & mobile engineers, transparent contracts, 8 quality guarantees, and 20+ shipped digital products.",
+                    "Asman Tech in Bishkek, Kyrgyzstan: full-stack & mobile engineers, transparent Kyrgyz Republic contracts, 8 quality guarantees, and 20+ products.",
                 keywords: ["about Asman Tech", "IT studio Bishkek", "software engineering team Kyrgyzstan"],
                 crumb: "About Us",
             },
             kg: {
-                title: "Компания жана команда жөнүндө — Бишкек",
+                title: "Бишкектеги компания жана команда жөнүндө",
                 description:
-                    "Бишкектеги Asman Tech IT-студиясы: full-stack жана мобилдик инженерлер командасы, расмий келишим, 8 сапат кепилдиги жана 20+ ишке ашырылган долбоор.",
-                keywords: ["Asman Tech жөнүндө", "Бишкек IT студия", "иштеп чыгуучулар командасы"],
+                    "Бишкектеги Asman Tech IT-студиясы (Кыргызстан): full-stack жана мобилдик инженерлер, расмий келишим, 8 кепилдик жана 20+ ишке ашырылган долбоор.",
+                keywords: ["Asman Tech жөнүндө", "Бишкек IT студия", "иштеп чыгуучулар Кыргызстан"],
                 crumb: "Компания жөнүндө",
             },
         },
@@ -1539,21 +1550,21 @@ export const SEO_ROUTES = {
                 title: "Политика конфиденциальности",
                 description:
                     "Порядок сбора, хранения, защиты и удаления персональных данных при обращении в IT-студию Asman Tech (г. Бишкек, Кыргызская Республика).",
-                keywords: ["политика конфиденциальности", "защита данных Asman Tech"],
+                keywords: ["политика конфиденциальности", "защита данных Asman Tech Бишкек"],
                 crumb: "Политика конфиденциальности",
             },
             en: {
                 title: "Privacy Policy & Data Protection",
                 description:
                     "How Asman Tech (Bishkek, Kyrgyz Republic) collects, stores, protects, and deletes personal data submitted through website inquiries and forms.",
-                keywords: ["privacy policy", "Asman Tech data protection"],
+                keywords: ["privacy policy", "Asman Tech Bishkek data protection"],
                 crumb: "Privacy Policy",
             },
             kg: {
                 title: "Купуялуулук саясаты",
                 description:
                     "Бишкектеги Asman Tech IT-студиясына кайрылганда жеке маалыматтарды чогултуу, сактоо, коргоо жана өчүрүү тартиби жөнүндө купуялуулук саясаты.",
-                keywords: ["купуялуулук саясаты", "Asman Tech маалымат коргоо"],
+                keywords: ["купуялуулук саясаты", "Asman Tech Бишкек маалымат коргоо"],
                 crumb: "Купуялуулук саясаты",
             },
         },
@@ -1568,22 +1579,22 @@ export const SEO_ROUTES = {
             ru: {
                 title: "Пользовательское соглашение",
                 description:
-                    "Условия использования сайта asmantech.com, права на интеллектуальную собственность, гарантии, конфиденциальность (NDA) и порядок заключения договоров.",
-                keywords: ["пользовательское соглашение", "условия использования Asman Tech"],
+                    "Условия использования сайта asmantech.com (г. Бишкек, Кыргызстан), права на код, гарантии, конфиденциальность (NDA) и порядок заключения договоров.",
+                keywords: ["пользовательское соглашение", "условия использования Asman Tech Бишкек"],
                 crumb: "Пользовательское соглашение",
             },
             en: {
                 title: "Terms of Service & Legal Notice",
                 description:
-                    "Terms governing use of asmantech.com, intellectual property rights, project contracts, NDA confidentiality, and Kyrgyz Republic jurisdiction.",
-                keywords: ["terms of service", "Asman Tech legal notice"],
+                    "Terms governing use of asmantech.com (Bishkek, Kyrgyzstan), intellectual property rights, contracts, NDA confidentiality, and Kyrgyz Republic law.",
+                keywords: ["terms of service", "Asman Tech Kyrgyzstan legal notice"],
                 crumb: "Terms of Service",
             },
             kg: {
                 title: "Колдонуучу келишими",
                 description:
-                    "asmantech.com сайтын колдонуу шарттары, интеллектуалдык менчик укуктары, келишимдик кепилдиктер, купуялуулук (NDA) жана укуктук негиздер.",
-                keywords: ["колдонуучу келишими", "Asman Tech шарттары"],
+                    "asmantech.com (Бишкек, Кыргызстан) сайтын колдонуу шарттары, интеллектуалдык менчик укуктары, келишимдик кепилдиктер, NDA жана укуктук негиздер.",
+                keywords: ["колдонуучу келишими", "Asman Tech Кыргызстан шарттары"],
                 crumb: "Колдонуучу келишими",
             },
         },
@@ -1646,6 +1657,7 @@ export function getRouteServiceInfo(routeKey: StaticRouteKey, rawLocale: string)
         serviceType: entry.serviceCategory || copy.crumb,
         startingPriceKgs: entry.startingPriceKgs,
         priceUnit: entry.priceUnit,
+        promoDiscount: entry.promoDiscount ?? true,
     };
 }
 

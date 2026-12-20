@@ -52,6 +52,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         creator: BRAND.name,
         publisher: BRAND.name,
         category: "technology",
+        other: {
+            "geo.region": "KG-GB",
+            "geo.placename": "Bishkek, Kyrgyzstan",
+            "geo.position": "42.8746;74.5698",
+            ICBM: "42.8746, 74.5698",
+        },
         formatDetection: {
             email: false,
             address: false,

@@ -38,11 +38,19 @@ function blockText(b: BlogBlock): string {
     }
 }
 
+/** Точное количество слов в статье (без разметки ссылок и JSON-ключей) */
+export function postWordCount(post: BlogPost, locale: Locale): number {
+    const loc = post.locales[locale];
+    const plain = [loc.title, ...loc.tldr, ...loc.blocks.map(blockText)]
+        .join(" ")
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        .replace(/\*\*/g, "");
+    return plain.split(/\s+/).filter(Boolean).length;
+}
+
 /** Время чтения: ~180 слов в минуту, минимум 1 минута */
 export function readingMinutes(post: BlogPost, locale: Locale): number {
-    const loc = post.locales[locale];
-    const words = [loc.title, ...loc.tldr, ...loc.blocks.map(blockText)].join(" ").split(/\s+/).filter(Boolean).length;
-    return Math.max(1, Math.round(words / 180));
+    return Math.max(1, Math.round(postWordCount(post, locale) / 180));
 }
 
 export const CATEGORY_LABELS: Record<BlogCategory, Record<Locale, string>> = {

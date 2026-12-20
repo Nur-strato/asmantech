@@ -188,7 +188,7 @@ function ProjectCard({
                     <div className="w-full relative overflow-hidden bg-neutral-100" style={{ aspectRatio: CARD_RATIO }}>
                         <Image
                             src={project.cover}
-                            alt={tr(project.title)}
+                            alt={`${tr(project.title)} — ${tr(project.type)}`}
                             fill
                             sizes="(max-width: 768px) 100vw, 50vw"
                             className="scale-[1.05] object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.1]"
@@ -202,19 +202,19 @@ function ProjectCard({
                                 WebkitBackdropFilter: "contrast(240%) saturate(300%) hue-rotate(180deg)",
                             }}
                         >
-                            <ArrowUpRight size={18} strokeWidth={2.4} className="drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]" />
+                            <ArrowUpRight size={18} strokeWidth={2.4} className="drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]" aria-hidden="true" />
                         </div>
                     </div>
                 </div>
-            </Link>
 
-            {/* Описание под карточкой */}
-            <div className="pt-4 sm:pt-5 px-0.5">
-                <p className="text-[17px] sm:text-[18.5px] md:text-[20px] leading-[1.38] tracking-[-0.018em] text-neutral-900">
-                    <span className="font-bold text-black">{tr(project.title)}</span>
-                    <span className="font-normal text-neutral-900"> – {tr(project.summary)}</span>
-                </p>
-            </div>
+                {/* Описание под карточкой внутри ссылки — полноценный анкор для SEO и UX */}
+                <div className="pt-4 sm:pt-5 px-0.5">
+                    <h2 className="text-[17px] sm:text-[18.5px] md:text-[20px] leading-[1.38] tracking-[-0.018em] text-neutral-900">
+                        <span className="font-bold text-black">{tr(project.title)}</span>
+                        <span className="font-normal text-neutral-900"> – {tr(project.summary)}</span>
+                    </h2>
+                </div>
+            </Link>
         </article>
     );
 }

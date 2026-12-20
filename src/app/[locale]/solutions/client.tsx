@@ -29,14 +29,8 @@ const KEYFRAMES = `
 @media (prefers-reduced-motion: reduce) { .sol-anim { animation: none !important; } }
 `;
 
-// Скидка −50% на все основные услуги, кроме 3D-дизайна
-const getServiceDiscount = (item: { indexStr?: string; title?: string; id?: string }) => {
-    const title = item.title?.toLowerCase() || "";
-    const id = item.id?.toLowerCase() || "";
-
-    if (id === "3d-design" || id.includes("3d") || title.includes("3d")) return null;
-    return "−50%";
-};
+// Скидка −50% на все основные услуги (синхронизировано с PromoPrice на страницах услуг)
+const getServiceDiscount = (_item: { indexStr?: string; title?: string; id?: string }) => "−50%";
 
 // 4 инфраструктурные услуги (−50% у Admin Panel и Technical Maintenance)
 const ADDITIONAL_SERVICES = [
@@ -82,7 +76,7 @@ export default function Solutions() {
     const tr = useTr();
     const [activeId, setActiveId] = useState<string>("web-dev");
 
-    const [isInfraVisible, setIsInfraVisible] = useState(false);
+    const [isInfraVisible, setIsInfraVisible] = useState(true);
     const infraRef = useRef<HTMLDivElement>(null);
     const detailPanelRef = useRef<HTMLDivElement>(null);
 
@@ -92,6 +86,12 @@ export default function Solutions() {
     const [indicator, setIndicator] = useState({ top: 0, height: 0, ready: false });
 
     useEffect(() => {
+        const el = infraRef.current;
+        if (!el) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (el.getBoundingClientRect().top <= window.innerHeight * 0.95) return;
+
+        setIsInfraVisible(false);
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
@@ -99,9 +99,9 @@ export default function Solutions() {
                     observer.disconnect();
                 }
             },
-            { threshold: 0.15 }
+            { threshold: 0.08 }
         );
-        if (infraRef.current) observer.observe(infraRef.current);
+        observer.observe(el);
         return () => observer.disconnect();
     }, []);
 

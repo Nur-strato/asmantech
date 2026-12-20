@@ -227,9 +227,9 @@ function StatChip({ children }: { children: React.ReactNode }) {
 
 function CardTitle({ children }: { children: React.ReactNode }) {
     return (
-        <h3 className="text-[25px] sm:text-[30px] font-semibold tracking-[-0.035em] leading-[1.12] text-neutral-950">
+        <h2 className="text-[25px] sm:text-[30px] font-semibold tracking-[-0.035em] leading-[1.12] text-neutral-950">
             {children}
-        </h3>
+        </h2>
     );
 }
 
@@ -332,9 +332,9 @@ function HeroCard({ item, visible }: { item: GuaranteeItem; visible: boolean }) 
 
                 {/* Текст */}
                 <div className="lg:col-span-6 space-y-5 border-t border-white/10 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-16 lg:pb-3">
-                    <h3 className="text-[32px] sm:text-[44px] lg:text-[40px] xl:text-[44px] font-semibold tracking-[-0.04em] leading-[1.05]">
+                    <h2 className="text-[32px] sm:text-[44px] lg:text-[40px] xl:text-[44px] font-semibold tracking-[-0.04em] leading-[1.05]">
                         {tr(item.title)}
-                    </h3>
+                    </h2>
                     <p className="max-w-[540px] text-[18px] sm:text-[20px] leading-[1.6] text-neutral-300">
                         <RichText text={tr(item.description)} hl={HL_DARK} />
                     </p>
@@ -437,24 +437,32 @@ const SPAN: Record<Variant, string> = {
     default: "",
 };
 
-// Каждая карточка появляется сама, когда доходит до экрана
+// Каждая карточка видима на SSR; ниже первого экрана плавно появляется при скролле
 function RevealItem({ item, isRight }: { item: GuaranteeItem; isRight: boolean }) {
     const ref = useRef<HTMLLIElement>(null);
-    const [visible, setVisible] = useState(false);
+    const [hidden, setHidden] = useState(false);
 
     useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (el.getBoundingClientRect().top <= window.innerHeight * 0.95) return;
+
+        setHidden(true);
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
-                    setVisible(true);
+                    setHidden(false);
                     observer.disconnect();
                 }
             },
-            { threshold: 0.2 }
+            { threshold: 0.08 }
         );
-        if (ref.current) observer.observe(ref.current);
+        observer.observe(el);
         return () => observer.disconnect();
     }, []);
+
+    const visible = !hidden;
 
     return (
         // Появление — на обёртке, чтобы задержка не тормозила hover самой карточки

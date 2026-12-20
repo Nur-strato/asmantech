@@ -106,7 +106,7 @@ export function Footer() {
     };
 
     return (
-        <footer data-site-footer className="w-full border-t border-home-line/10 bg-home-bg text-home-fg">
+        <footer data-site-footer data-nosnippet className="w-full border-t border-home-line/10 bg-home-bg text-home-fg">
             <div className="mx-auto w-full max-w-[1320px] px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
                 <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
                     {/* Бренд и локация */}
@@ -179,7 +179,7 @@ export function Footer() {
                                     hello@asmantech.com
                                 </a>
                             </div>
-                            <div className="flex flex-wrap gap-4 pt-1 text-[13.5px]">
+                            <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1 text-[13.5px]">
                                 <a
                                     href="https://t.me/AsmanTech"
                                     target="_blank"
@@ -187,7 +187,7 @@ export function Footer() {
                                     className="transition-colors hover:text-home-fg"
                                 >
                                     Telegram
-                                </a>
+                                </a>{" "}
                                 <a
                                     href="https://wa.me/996755275270"
                                     target="_blank"
@@ -195,6 +195,22 @@ export function Footer() {
                                     className="transition-colors hover:text-home-fg"
                                 >
                                     WhatsApp
+                                </a>{" "}
+                                <a
+                                    href="https://www.instagram.com/asman_tech_/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="transition-colors hover:text-home-fg"
+                                >
+                                    Instagram
+                                </a>{" "}
+                                <a
+                                    href="https://go.2gis.com/hiahk"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="transition-colors hover:text-home-fg"
+                                >
+                                    2GIS
                                 </a>
                             </div>
                         </address>

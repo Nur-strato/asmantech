@@ -8,6 +8,7 @@ import { Guarantees } from "@/components/home/guarantees";
 import { ContactCta } from "@/components/home/contact-cta";
 import { TrustedBy } from "@/components/sections/trusted-by";
 import { getRouteMetadata } from "@/lib/seo";
+import { RouteJsonLd } from "@/components/seo/json-ld";
 import { TrScope } from "@/i18n/tr-scope";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -24,6 +25,7 @@ export default async function Home({ params }: Props) {
 
     return (
         <TrScope route="">
+            <RouteJsonLd routeKey="home" locale={locale} pageType="WebPage" />
             <main className="home w-full overflow-x-clip pb-0">
                 <Hero />
                 <div className="mt-16 sm:mt-20">

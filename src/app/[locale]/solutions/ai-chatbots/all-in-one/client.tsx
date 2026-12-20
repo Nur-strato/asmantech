@@ -302,7 +302,7 @@ function InboxVisual({ active }: VisualProps) {
                     >
                         <ChannelLogo id={m.id} size={28} />
                         <span className="min-w-0 flex-1">
-                            <span className="block text-[11.5px] font-bold">{m.name}</span>
+                            <span className="block text-[11.5px] font-bold">{tr(m.name)}</span>
                             <span className="block truncate text-[11px] text-neutral-500">{tr(m.text)}</span>
                         </span>
                         <span className="self-start font-mono text-[9.5px] tabular-nums text-neutral-400">{m.time}</span>

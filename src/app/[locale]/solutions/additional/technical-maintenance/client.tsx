@@ -197,9 +197,9 @@ export default function TechnicalMaintenancePage() {
                                 <span className="font-mono text-xl font-bold text-content-muted">
                                     {tr(item.step)}
                                 </span>
-                                <h4 className="font-sans font-semibold text-lg text-white">
+                                <h3 className="font-sans font-semibold text-lg text-white">
                                     {tr(item.title)}
-                                </h4>
+                                </h3>
                                 <p className="font-sans text-sm text-content-subtle leading-relaxed">
                                     {tr(item.text)}
                                 </p>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { SEO_ROUTES, getRouteMetadata, localizedUrl, normalizeLocale } from "@/lib/seo";
 import { ItemListJsonLd, RouteJsonLd } from "@/components/seo/json-ld";
+import { ServiceRelated } from "@/components/seo/service-related";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import PageClient from "./client";
 import { TrScope } from "@/i18n/tr-scope";
@@ -49,6 +50,7 @@ export default async function Page({ params }: Props) {
             <ItemListJsonLd name={SEO_ROUTES.solutions.locales[locale].title} items={items} />
             <PageClient />
             <PageFaq items={PAGE_FAQ["solutions"]} />
+            <ServiceRelated serviceHref="/solutions" locale={locale} />
         </TrScope>
     );
 }

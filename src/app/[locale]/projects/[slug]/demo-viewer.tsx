@@ -10,8 +10,16 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { ExternalLink, RotateCw } from "lucide-react";
+import { useLocale } from "next-intl";
+import { ExternalLink, Play, RotateCw } from "lucide-react";
 import { useTr } from "@/i18n/tr";
+import { normalizeLocale } from "@/lib/seo";
+
+const LAUNCH_LABEL = {
+    ru: "Запустить живое демо",
+    en: "Launch live demo",
+    kg: "Жандуу демону иштетүү",
+} as const;
 
 type Device = "desktop" | "tablet" | "mobile";
 
@@ -34,22 +42,26 @@ type Props = {
 
 export function DemoViewer({ src, title, domain, cover }: Props) {
     const tr = useTr();
+    const locale = normalizeLocale(useLocale());
     const [device, setDevice] = useState<Device>("desktop");
-    const [mounted, setMounted] = useState(false);
+    const [started, setStarted] = useState(false);
     const [loaded, setLoaded] = useState(false);
     const [run, setRun] = useState(0);
 
-    // Фрейм ставим после загрузки страницы — так событие load точно не потеряется
-    useEffect(() => setMounted(true), []);
-
     // Если сайт так и не сообщил о загрузке — всё равно убираем заставку
     useEffect(() => {
-        if (!mounted || loaded) return;
+        if (!started || loaded) return;
         const id = window.setTimeout(() => setLoaded(true), 8000);
         return () => window.clearTimeout(id);
-    }, [mounted, loaded, run]);
+    }, [started, loaded, run]);
+
+    const startDemo = () => {
+        if (!src) return;
+        setStarted(true);
+    };
 
     const reload = () => {
+        setStarted(true);
         setLoaded(false);
         setRun((n) => n + 1);
     };
@@ -98,14 +110,26 @@ export function DemoViewer({ src, title, domain, cover }: Props) {
                     className={`relative h-full max-w-full bg-white transition-[width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${width ? "border-x border-neutral-200" : ""}`}
                     style={{ width: width ? `${width}px` : "100%" }}
                 >
-                    {/* Обложка: пока грузится демо, или вместо демо, если его ещё нет */}
+                    {/* Обложка: до запуска демо (чтобы не грузить 3–5 МБ фрейма на старте) или вместо демо, если его ещё нет */}
                     <div
-                        aria-hidden={Boolean(src)}
-                        className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${src && loaded ? "opacity-0" : "opacity-100"}`}
+                        aria-hidden={Boolean(src && started && loaded)}
+                        className={`absolute inset-0 transition-opacity duration-500 ${src && started && loaded ? "pointer-events-none opacity-0" : "opacity-100"}`}
                     >
-                        <Image src={cover} alt="" fill sizes="(max-width: 1200px) 100vw, 1200px" className="object-cover" />
-                        {src && (
-                            <div className="absolute inset-x-0 bottom-0 flex justify-center p-5">
+                        <Image src={cover} alt={title} fill priority sizes="(max-width: 1200px) 100vw, 1200px" className="object-cover" />
+                        {src && !started && (
+                            <div className="absolute inset-0 flex items-center justify-center bg-neutral-950/20 p-5 transition-colors hover:bg-neutral-950/30">
+                                <button
+                                    type="button"
+                                    onClick={startDemo}
+                                    className={`inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-neutral-950 px-6 py-3.5 text-[15px] font-semibold text-white shadow-xl ring-1 ring-white/15 transition-transform duration-300 hover:scale-[1.03] hover:bg-neutral-900 active:scale-[0.98] ${FOCUS}`}
+                                >
+                                    <Play size={16} fill="currentColor" aria-hidden="true" />
+                                    {LAUNCH_LABEL[locale]}
+                                </button>
+                            </div>
+                        )}
+                        {src && started && !loaded && (
+                            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center p-5">
                                 <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] text-neutral-700 shadow-sm ring-1 ring-neutral-200">
                                     <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-neutral-200 border-t-neutral-700 motion-reduce:animate-none" />
                                     {tr("Загружаем демо…")}
@@ -114,11 +138,12 @@ export function DemoViewer({ src, title, domain, cover }: Props) {
                         )}
                     </div>
 
-                    {src && mounted && (
+                    {src && started && (
                         <iframe
                             key={run}
                             src={src}
                             title={`${title} — ${tr("демо")}`}
+                            loading="lazy"
                             onLoad={() => setLoaded(true)}
                             allow="fullscreen; clipboard-write; autoplay; encrypted-media; picture-in-picture"
                             allowFullScreen

@@ -114,38 +114,9 @@ export function useInView<T extends Element>(threshold = 0.35) {
     return [ref, inView] as const;
 }
 
-export function Reveal({
-    children,
-    delay = 0,
-    className = "",
-    immediate = false,
-}: {
-    children: React.ReactNode;
-    delay?: number;
-    className?: string;
-    /** Первый экран: появляется CSS-анимацией сразу при загрузке, не дожидаясь JS (быстрый LCP) */
-    immediate?: boolean;
-}) {
-    const [ref, shown] = useInView<HTMLDivElement>(0.12);
-    if (immediate) {
-        return (
-            <div className={`reveal-in ${className}`} style={{ animationDelay: `${delay}ms` }}>
-                {children}
-            </div>
-        );
-    }
-    return (
-        <div
-            ref={ref}
-            style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
-            className={`transition-[opacity,transform] duration-1000 ${EASE} motion-reduce:transition-none ${
-                shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 motion-reduce:opacity-100 motion-reduce:translate-y-0"
-            } ${className}`}
-        >
-            {children}
-        </div>
-    );
-}
+// Reveal из @/components/home/reveal (SSR-видимый)
+import { Reveal } from "@/components/home/reveal";
+export { Reveal };
 
 // Появление элемента мокапа с задержкой (для анимаций внутри экранов)
 export const appear = (active: boolean, delay: number, from = "translate-y-2") => ({
@@ -630,7 +601,7 @@ export function TechCard({ item, accent = IOS_ACCENT }: { item: Tech; accent?: A
             </div>
             <div className="flex flex-1 flex-col p-5 sm:p-7">
                 <span className={`font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] ${dark ? "text-neutral-500" : "text-neutral-400"}`}>{tr(tag)}</span>
-                <h3 className={`mt-2 text-[30px] font-semibold leading-none tracking-[-0.04em] sm:text-[36px] ${dark ? "text-white" : "text-neutral-950"}`}>{name}</h3>
+                <h3 className={`mt-2 text-[30px] font-semibold leading-none tracking-[-0.04em] sm:text-[36px] ${dark ? "text-white" : "text-neutral-950"}`}>{tr(name)}</h3>
                 <p className={`mt-3 max-w-[52ch] text-[15px] leading-relaxed sm:text-[16px] ${dark ? "text-neutral-400" : "text-neutral-500"}`}>{tr(text)}</p>
             </div>
         </article>

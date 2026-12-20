@@ -151,7 +151,7 @@ export const AI_SERVICES: AiService[] = [
         channel: "corporate",
         num: "04",
         title: "Корпоративный AI-ассистент",
-        heroTitle: "Корпора\u00ADтивный AI-ассистент",
+        heroTitle: "Корпоративный AI-ассистент",
         description: "Внутренний помощник для сотрудников: ответы по базе знаний, документам и регламентам компании.",
         price: "79 000 сом",
         plans: { standard: "12 900", pro: "19 900" },

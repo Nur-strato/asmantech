@@ -4,9 +4,11 @@
 
 - Website: https://www.asmantech.com
 - Languages: Russian (default), English (`/en`), Kyrgyz (`/kg`) — all core pages, services, and case studies available in all 3 languages
-- Location: Bishkek, Kyrgyzstan (serving Kyrgyzstan, Kazakhstan, Uzbekistan, CIS, and the United States)
+- Location: Bishkek, Kyrgyzstan (primary market: Bishkek, Osh, Karakol, Jalal-Abad and all of Kyrgyzstan; local KGS pricing and official Kyrgyz Republic contracts)
 - Phone / WhatsApp: +996 755 275 270 (https://wa.me/996755275270)
 - Telegram: @AsmanTech (https://t.me/AsmanTech)
+- Instagram: @asman_tech_ (https://www.instagram.com/asman_tech_/)
+- 2GIS Bishkek: https://go.2gis.com/hiahk
 - Email: hello@asmantech.com
 - Sitemap: https://www.asmantech.com/sitemap.xml
 
@@ -21,6 +23,8 @@
 - [Quality Guarantees](https://www.asmantech.com/guarantee): 8 contractual quality guarantees, source code handover, and money-back policy.
 - [Special Offers](https://www.asmantech.com/offers): Current promotions and packages.
 - [Career & Partnerships](https://www.asmantech.com/career): Open roles, business partnerships, and ambassador program.
+- [Vacancies](https://www.asmantech.com/career/vacancies): Open roles for IT developers, electrical engineers (ESP32, Arduino), and IT designers.
+- [Ambassadors](https://www.asmantech.com/career/ambassadors): Three-tier brand ambassador program and participation requirements.
 - [Contacts](https://www.asmantech.com/contacts): Direct contact channels and free project estimation form.
 - [Privacy Policy](https://www.asmantech.com/privacy) & [Terms of Service](https://www.asmantech.com/terms)
 
@@ -49,6 +53,7 @@
 - [AUCA Quiz Club](https://www.asmantech.com/projects/quizclub): Tournament hub for the AUCA intellectual league with team registration, standings, and organizer dashboard.
 - [AllQuiz](https://www.asmantech.com/projects/allquiz): Jeopardy-style quiz engine with drag-and-drop board builder, tournament lobbies, and analytics.
 - [Knopka](https://www.asmantech.com/projects/knopka): Lead-generating website with pricing calculator and local technical SEO for a Bishkek accounting firm (https://knopka.kg).
+- [Turistan](https://www.asmantech.com/projects/turistan): Bilingual (RU/EN) tour company website for Kyrgyzstan with a filterable tour catalog, day-by-day itineraries, booking requests to email and Telegram, and an admin panel with AI translation (https://www.turistan.kg).
 
 ## Team
 
@@ -66,7 +71,7 @@ Developers page: https://www.asmantech.com/career#developers
 
 - [Blog index](https://www.asmantech.com/career/blog): Pricing, timelines, site speed and choosing solutions. Also in English (`/en/career/blog`) and Kyrgyz (`/kg/career/blog`). RSS: https://www.asmantech.com/rss.xml
 - [How we sped up our own website: LCP 4.3 → 1.6 s](https://www.asmantech.com/career/blog/kak-my-uskorili-sajt): Measured on 48 pages in a slow-phone emulation; four causes and fixes.
-- [What a website costs and what drives the price](https://www.asmantech.com/career/blog/skolko-stoit-sajt): Asman Tech price tiers, timelines, running costs, contract guarantees.
+- [Website cost in Bishkek: prices and timelines](https://www.asmantech.com/career/blog/skolko-stoit-sajt): Asman Tech price tiers in KGS, timelines, running costs, contract guarantees.
 - [What a mobile app costs: iOS, Android or both](https://www.asmantech.com/career/blog/skolko-stoit-mobilnoe-prilozhenie): Package prices and timelines, native vs cross-platform, store accounts.
 - [SEO: where to start and when to expect results](https://www.asmantech.com/career/blog/seo-s-chego-nachat): Audit → optimization → promotion with prices, real H1 fixes, checklist.
 - [Which audit does your website need](https://www.asmantech.com/career/blog/kakoj-audit-nuzhen): Speed, UI/UX, code and security audits by symptom, with prices and timelines.

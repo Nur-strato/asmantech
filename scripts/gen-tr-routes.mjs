@@ -43,16 +43,21 @@ function read(file) {
     return sourceCache.get(file);
 }
 
+// Серверные компоненты, которые не используют клиентский useTr() — не тащим их импорты (projects/blog/seo) в клиентский TrScope.
+const SERVER_ONLY = new Set(
+    ["src/components/seo/service-related.tsx", "src/components/seo/json-ld.tsx"].map((f) => path.join(ROOT, f))
+);
+
 function closure(entries) {
     const seen = new Set();
     const stack = [...entries];
     while (stack.length) {
         const file = stack.pop();
-        if (seen.has(file)) continue;
+        if (seen.has(file) || SERVER_ONLY.has(file)) continue;
         seen.add(file);
         for (const m of read(file).matchAll(IMPORT_RE)) {
             const resolved = resolveImport(m[1] || m[2] || m[3], file);
-            if (resolved && !seen.has(resolved)) stack.push(resolved);
+            if (resolved && !seen.has(resolved) && !SERVER_ONLY.has(resolved)) stack.push(resolved);
         }
     }
     return seen;

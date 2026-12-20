@@ -255,12 +255,21 @@ export default async function TeamMemberPage({ params }: Props) {
                             <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                                 {others.map((t) => (
                                     <li key={t.slug}>
-                                        <Link href={profilePath(t)} className={`group block border-b border-home-line/10 py-3.5 pr-2 lg:mr-6 ${FOCUS}`}>
-                                            <span className="block truncate text-[16px] font-semibold tracking-[-0.01em] text-home-fg group-hover:underline group-hover:underline-offset-4">
-                                                {displayName(t, locale)}
-                                            </span>
-                                            <span className="mt-0.5 block truncate text-[14px] text-home-subtle">{t.role[locale]}</span>
-                                        </Link>
+                                        {hasProfile(t) ? (
+                                            <Link href={profilePath(t)} className={`group block border-b border-home-line/10 py-3.5 pr-2 lg:mr-6 ${FOCUS}`}>
+                                                <span className="block truncate text-[16px] font-semibold tracking-[-0.01em] text-home-fg group-hover:underline group-hover:underline-offset-4">
+                                                    {displayName(t, locale)}
+                                                </span>
+                                                <span className="mt-0.5 block truncate text-[14px] text-home-subtle">{t.role[locale]}</span>
+                                            </Link>
+                                        ) : (
+                                            <div className="block border-b border-home-line/10 py-3.5 pr-2 lg:mr-6">
+                                                <span className="block truncate text-[16px] font-semibold tracking-[-0.01em] text-home-fg">
+                                                    {displayName(t, locale)}
+                                                </span>
+                                                <span className="mt-0.5 block truncate text-[14px] text-home-subtle">{t.role[locale]}</span>
+                                            </div>
+                                        )}
                                     </li>
                                 ))}
                             </ul>

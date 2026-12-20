@@ -14,7 +14,7 @@ import { PAGE_FAQ } from "@/data/faq";
 import { BLOG_BASE, BLOG_POSTS, BLOG_UI } from "@/data/blog";
 import { PostCard } from "@/components/blog/post-card";
 import { normalizeLocale } from "@/lib/seo";
-import { TEAM, TEAM_COPY, displayName, formatPhone, initials, profileLabel, profilePath, whatsappUrl } from "@/data/team";
+import { TEAM, TEAM_COPY, displayName, formatPhone, hasProfile, initials, profileLabel, profilePath, whatsappUrl } from "@/data/team";
 import { Link } from "@/i18n/navigation";
 import { TeamJsonLd } from "@/components/seo/json-ld";
 
@@ -153,14 +153,18 @@ export default async function CareerPage({ params }: Props) {
                                             </span>
                                             <div className="min-w-0">
                                                 <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.02em] text-home-fg sm:text-[18px]">
-                                                    {/* Растянутая ссылка: вся карточка ведёт на личную страницу */}
-                                                    <Link
-                                                        href={profilePath(m)}
-                                                        data-profile
-                                                        className={`rounded after:absolute after:inset-0 after:rounded-[26px] after:content-[''] ${FOCUS}`}
-                                                    >
-                                                        {displayName(m, normalizeLocale(locale))}
-                                                    </Link>
+                                                    {hasProfile(m) ? (
+                                                        /* Растянутая ссылка только на заполненные индексируемые профили */
+                                                        <Link
+                                                            href={profilePath(m)}
+                                                            data-profile
+                                                            className={`rounded after:absolute after:inset-0 after:rounded-[26px] after:content-[''] ${FOCUS}`}
+                                                        >
+                                                            {displayName(m, normalizeLocale(locale))}
+                                                        </Link>
+                                                    ) : (
+                                                        displayName(m, normalizeLocale(locale))
+                                                    )}
                                                 </h3>
                                                 <p className="mt-1 text-[15px] leading-snug text-home-muted">{m.role[normalizeLocale(locale)]}</p>
                                                 {(m.phone || m.sameAs?.length) && (

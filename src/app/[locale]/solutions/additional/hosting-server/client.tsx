@@ -93,7 +93,7 @@ function Hero() {
             <Reveal immediate className="flex flex-col justify-center lg:col-span-6">
 
                 <h1 className="text-[50px] font-semibold leading-[0.95] tracking-[-0.055em] text-neutral-950 min-[400px]:text-[56px] sm:text-[84px] lg:text-[70px] xl:text-[88px] 2xl:text-[100px]">
-                    {tr("Хостинг")}
+                    {tr("Хостинг")}{" "}
                     <span className="block text-neutral-300">{tr("для сайтов")}</span>
                 </h1>
 

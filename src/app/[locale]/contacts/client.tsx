@@ -15,7 +15,29 @@ import {
     Layers,
     PhoneCall,
     Loader2,
+    MapPin,
 } from "lucide-react";
+
+function InstagramIcon({ size = 22, className = "" }: { size?: number; className?: string }) {
+    return (
+        <svg
+            width={size}
+            height={size}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={className}
+            aria-hidden="true"
+        >
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+        </svg>
+    );
+}
 
 // Крупная векторная иконка WhatsApp без круглого фона
 function WhatsAppIcon({ size = 22, className = "" }: { size?: number; className?: string }) {
@@ -753,6 +775,22 @@ export default function ContactsPage() {
                             icon={<GmailOfficialIcon size={22} />}
                             name={t("email")}
                             handle="hello@asmantech.com"
+                        />
+                        <Channel
+                            href="https://www.instagram.com/asman_tech_/"
+                            external
+                            tint="bg-[#E1306C]/10 text-[#E1306C]"
+                            icon={<InstagramIcon size={22} />}
+                            name="Instagram"
+                            handle="@asman_tech_"
+                        />
+                        <Channel
+                            href="https://go.2gis.com/hiahk"
+                            external
+                            tint="bg-[#19AA1E]/10 text-[#19AA1E]"
+                            icon={<MapPin size={22} aria-hidden="true" />}
+                            name="2GIS"
+                            handle="Asman Tech"
                         />
                     </div>
 

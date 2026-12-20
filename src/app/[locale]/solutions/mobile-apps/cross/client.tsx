@@ -723,7 +723,8 @@ export default function CrossPlatformDevelopmentPage() {
             <section className="space-y-14 sm:space-y-20">
                 <Reveal>
                     <SectionHeader num="04" label="Технологии">
-                        Flutter и React Native <span className="block text-neutral-300">{tr("с нативными модулями")}</span>
+                        {tr("Flutter и React Native")}{" "}
+                        <span className="block text-neutral-300">{tr("с нативными модулями")}</span>
                     </SectionHeader>
                 </Reveal>
                 <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12">

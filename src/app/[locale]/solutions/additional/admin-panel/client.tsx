@@ -148,9 +148,9 @@ export default function AdminPanelPage() {
                                         {badgeText || tr("Новинка")}
                                     </span>
 
-                                    <h3 className="font-sans font-black text-3xl sm:text-4xl text-white tracking-tight leading-tight">
+                                    <p className="font-sans font-black text-3xl sm:text-4xl text-white tracking-tight leading-tight">
                                         {bannerTitle || tr("Введите заголовок в поле слева...")}
-                                    </h3>
+                                    </p>
 
                                     <div className="flex items-baseline gap-3 pt-2">
                                         <span className="font-mono text-3xl sm:text-4xl font-extrabold text-accent-bright">
@@ -178,9 +178,9 @@ export default function AdminPanelPage() {
                         <span className="font-sans font-black text-6xl sm:text-7xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tight text-content block whitespace-nowrap">
                             {tr("0 минут")}
                         </span>
-                        <h3 className="font-sans font-bold text-2xl text-content">
+                        <h2 className="font-sans font-bold text-2xl text-content">
                             {tr("Ожидания правок")}
-                        </h3>
+                        </h2>
                         <p className="font-sans text-content-muted text-lg leading-relaxed">
                             {tr("Не нужно составлять ТЗ, отправлять задачу в чат и ждать, пока программист освободится. Зашли и поменяли сами.")}
                         </p>
@@ -190,9 +190,9 @@ export default function AdminPanelPage() {
                         <span className="font-sans font-black text-6xl sm:text-7xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tight text-content block whitespace-nowrap">
                             100%
                         </span>
-                        <h3 className="font-sans font-bold text-2xl text-content">
+                        <h2 className="font-sans font-bold text-2xl text-content">
                             {tr("Безопасность дизайна")}
-                        </h3>
+                        </h2>
                         <p className="font-sans text-content-muted text-lg leading-relaxed">
                             {tr("Мы программируем строгие шаблоны. Какой бы длины текст или фото вы ни загрузили — сайт всегда остаётся идеальным.")}
                         </p>
@@ -202,9 +202,9 @@ export default function AdminPanelPage() {
                         <span className="font-sans font-black text-6xl sm:text-7xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tight text-content block whitespace-nowrap">
                             {tr("С телефона")}
                         </span>
-                        <h3 className="font-sans font-bold text-2xl text-content">
+                        <h2 className="font-sans font-bold text-2xl text-content">
                             {tr("Управление на ходу")}
-                        </h3>
+                        </h2>
                         <p className="font-sans text-content-muted text-lg leading-relaxed">
                             {tr("Удобный мобильный интерфейс: можно отключить товар не в наличии или обновить акцию прямо стоя в пробке.")}
                         </p>
@@ -262,9 +262,9 @@ export default function AdminPanelPage() {
                         <span className="font-mono text-xs font-bold uppercase tracking-widest text-content-subtle block">
                             {tr("Без админ-панели")}
                         </span>
-                        <h4 className="font-sans font-bold text-3xl sm:text-4xl text-content tracking-tight">
+                        <h2 className="font-sans font-bold text-3xl sm:text-4xl text-content tracking-tight">
                             {tr("Зависимость от разработчика на каждый чих.")}
-                        </h4>
+                        </h2>
                         <p className="font-sans text-content-secondary text-lg leading-relaxed">
                             {tr("Опечатка в номере телефона? Ждёте 2 дня, пока программист откроет код. Нужно сменить акционную цену? Платите за работу над мелкой правкой.")}
                         </p>
@@ -274,9 +274,9 @@ export default function AdminPanelPage() {
                         <span className="font-mono text-xs font-bold uppercase tracking-widest text-accent-bright block">
                             {tr("С нашей админ-панелью")}
                         </span>
-                        <h4 className="font-sans font-bold text-3xl sm:text-4xl text-white tracking-tight">
+                        <h2 className="font-sans font-bold text-3xl sm:text-4xl text-white tracking-tight">
                             {tr("Полная свобода действий вашей команды.")}
-                        </h4>
+                        </h2>
                         <p className="font-sans text-content-subtle text-lg leading-relaxed">
                             {tr("Открыли браузер, ввели новый текст или загрузили фото, нажали «Опубликовать». Через 1 секунду клиенты видят свежую информацию.")}
                         </p>

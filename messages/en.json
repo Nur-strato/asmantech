@@ -330,6 +330,14 @@
     "Нужно было больше заявок из Google и быстрый расчёт стоимости для клиента.": "They needed more leads from Google and a quick price estimate for clients.",
     "Сайт на Nuxt 3: своя страница под каждую услугу, калькулятор с отправкой в WhatsApp, техническое SEO.": "A Nuxt 3 site with a page per service, a calculator that sends the estimate to WhatsApp, and technical SEO.",
     "Страницы грузятся быстро, клиент получает расчёт за минуту.": "Pages load fast, and clients get an estimate in a minute.",
+    "Сайт туров по Кыргызстану: программы по дням, заявки и админка на двух языках.": "A Kyrgyzstan tours website: day-by-day itineraries, booking requests and a bilingual admin panel.",
+    "Турфирме нужен был сайт на русском и английском, который показывает туры и приводит заявки.": "The tour company needed a Russian and English site that shows its tours and brings in booking requests.",
+    "Сайт на Next.js: каталог туров с фильтрами, программы по дням, заявки на почту и в Telegram, админка с переводом на английский.": "A Next.js site with a filterable tour catalog, day-by-day itineraries, requests sent to email and Telegram, and an admin panel that translates into English.",
+    "Компания сама добавляет туры и тексты, заявки сразу приходят менеджеру.": "The company adds tours and texts on its own, and requests reach the manager right away.",
+    "Новый сайт турагентства в Бишкеке: туры, отели, онлайн-заявки и админка вместо WordPress.": "A new website for a Bishkek travel agency: tours, hotels, online requests and an admin panel in place of WordPress.",
+    "Старый сайт на WordPress устарел, а терять позиции в Google при переезде было нельзя.": "The old WordPress site was outdated, and the move could not cost any Google rankings.",
+    "Сайт на Next.js и Payload CMS: каталог туров и отелей, галереи, заявки с сайта, карта филиалов, все адреса и тексты для поиска сохранены 1:1.": "A Next.js and Payload CMS site with a tour and hotel catalog, galleries, booking requests and a branch map, with every URL and search text kept 1:1.",
+    "Сайт стал быстрым и современным, а менеджеры сами ведут туры и отели в удобной админке.": "The site is now fast and modern, and managers run tours and hotels themselves in a simple admin panel.",
     "Год": "Year",
     "Стек": "Stack",
     "Задача": "Challenge",
@@ -1225,6 +1233,9 @@
     "Сайт интеллектуальной лиги АУЦА": "AUCA Intellectual League Website",
     "Платформа для квиз-турниров": "Quiz Tournament Platform",
     "Сайт бухгалтерской компании": "Accounting Firm Website",
+    "Сайт туристической компании": "Tour Company Website",
+    "Сайт туристического агентства": "Travel Agency Website",
+    "Перенос с WordPress": "WordPress migration",
     "Админ-панель": "Admin Panel",
     "Мобильное приложение": "Mobile App",
     "Сайт недвижимости": "Real Estate Website",
@@ -3198,6 +3209,7 @@
     "Вы передаёте мои данные?": "Do you share my data?",
     "Нет, контакты не передаём третьим лицам. Спама не будет.": "No, we never share contacts with third parties. No spam.",
     "ГАРАНТИИ КАЧЕСТВА": "QUALITY GUARANTEES",
-    "Акции и скидки": "Offers & discounts"
+    "Акции и скидки": "Offers & discounts",
+    "Flutter и React Native": "Flutter & React Native"
   }
 }
