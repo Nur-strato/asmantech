@@ -54,7 +54,7 @@ export default function AdminPanelPage() {
                     </h1>
 
                     <p className="font-sans text-content-muted text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight leading-snug max-w-3xl pt-2">
-                        {tr("Новый баннер, смена цен, публикация кейса или новости — всё редактируется за 30 секунд прямо с телефона или ноутбука.")}
+                        {tr("Делаем админ-панели для бизнеса в Бишкеке. Новый баннер, смена цен, публикация кейса или новости — всё редактируется за 30 секунд прямо с телефона или ноутбука.")}
                     </p>
                 </div>
 

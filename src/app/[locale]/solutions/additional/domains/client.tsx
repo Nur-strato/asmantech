@@ -49,7 +49,7 @@ export default function DomainsPage() {
                     </h1>
 
                     <p className="font-sans text-content-muted text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight leading-snug max-w-3xl pt-2">
-                        {tr("Оформляем международные доменные имена без задержек и бюрократии. Быстрый запуск, защита от перехвата и чистая передача прав.")}
+                        {tr("Оформляем международные домены для бизнеса в Бишкеке — без задержек и бюрократии. Быстрый запуск, защита от перехвата и чистая передача прав.")}
                     </p>
                 </div>
 

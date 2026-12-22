@@ -946,7 +946,7 @@ export default function SeoPage() {
             {/* 01 / НАПРАВЛЕНИЯ */}
             <section className="space-y-14 sm:space-y-20">
                 <SectionHeader num="01" label="Наши направления" as="h1">
-                    {tr("SEO-оптимизация")} <span className="block text-neutral-300">{tr("от аудита до продвижения")}</span>
+                    {tr("SEO-оптимизация в Бишкеке")} <span className="block text-neutral-300">{tr("от аудита до продвижения")}</span>
                 </SectionHeader>
 
                 <DirectionsCards />

@@ -127,7 +127,7 @@ function Hero() {
                     </h1>
 
                     <p className="mt-5 max-w-[34ch] text-[19px] leading-[1.5] text-neutral-500 sm:text-[22px]">
-                        {tr("Единый AI-ассистент для сайта, WhatsApp и Instagram.")}
+                        {tr("Единый AI-ассистент для сайта, WhatsApp и Instagram — для бизнеса в Бишкеке и по всему Кыргызстану.")}
                     </p>
 
                     <ul className="mt-7 flex flex-wrap gap-2">

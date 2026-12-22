@@ -39,7 +39,7 @@ export const seoStart: BlogPost = {
                     head: ["Страница", "Было", "Стало"],
                     rows: [
                         ["Решения", "ASMAN TECH", "**IT-решения под ключ**"],
-                        ["Разработка сайтов", "Мы создаём сайты любого уровня сложности", "**Разработка сайтов** любого уровня сложности"],
+                        ["Разработка сайтов", "Мы создаём сайты любого уровня сложности", "**Разработка сайтов в Бишкеке** любого уровня сложности"],
                         ["Мобильные приложения", "Mobile Apps. Built for Growth. (на английском на русской странице)", "**Мобильные приложения.** Созданы для роста."],
                     ],
                     caption: "Всего мы переписали заголовки на 16 страницах и добавили короткие FAQ: теперь они есть на 36 страницах вместо 21.",
@@ -91,7 +91,7 @@ export const seoStart: BlogPost = {
                     head: ["Page", "Before", "After"],
                     rows: [
                         ["Solutions", "ASMAN TECH", "**Turnkey IT solutions**"],
-                        ["Website development", "We build websites of any complexity", "**Website development** of any complexity"],
+                        ["Website development", "We build websites of any complexity", "**Web development in Bishkek** of any complexity"],
                         ["Mobile apps", "Mobile Apps. Built for Growth. (English text on the Russian page)", "**Mobile apps.** Built for growth. (now in Russian)"],
                     ],
                     caption: "Examples from the Russian version of the site, translated. In total we rewrote headings on 16 pages and added short FAQs: they're now on 36 pages instead of 21.",
@@ -143,7 +143,7 @@ export const seoStart: BlogPost = {
                     head: ["Баракча", "Мурда", "Азыр"],
                     rows: [
                         ["Чечимдер", "ASMAN TECH", "**IT-решения под ключ**"],
-                        ["Сайт иштеп чыгуу", "Мы создаём сайты любого уровня сложности", "**Разработка сайтов** любого уровня сложности"],
+                        ["Сайт иштеп чыгуу", "Мы создаём сайты любого уровня сложности", "**Разработка сайтов в Бишкеке** любого уровня сложности"],
                         ["Мобилдик тиркемелер", "Mobile Apps. Built for Growth. (орусча баракчада англисче)", "**Мобильные приложения.** Созданы для роста."],
                     ],
                     caption: "Мисалдар сайттын орусча версиясынан. Жалпысынан 16 баракчанын аталыштарын кайра жазып, кыска FAQ коштук: азыр алар 21 эмес, 36 баракчада бар.",

@@ -194,7 +194,7 @@ export function ThreeServicePage({ slug }: { slug: ThreeSlug }) {
                 eyebrow="3D-разработка"
                 num={s.num}
                 title={s.heroTitle}
-                description={s.description}
+                description={s.intro}
                 price={s.price}
                 facts={[
                     { label: "Формат", value: s.format },

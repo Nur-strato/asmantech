@@ -1127,7 +1127,7 @@ export default function WebDevPage() {
             {/* 01 / НАПРАВЛЕНИЯ */}
             <section className="space-y-14 sm:space-y-20">
                 <SectionHeader num="01" label="Наши направления" as="h1">
-                    {tr("Разработка сайтов")}{" "}
+                    {tr("Разработка сайтов в Бишкеке")}{" "}
                     <span className="block text-neutral-300">{tr("любого уровня сложности")}</span>
                 </SectionHeader>
 

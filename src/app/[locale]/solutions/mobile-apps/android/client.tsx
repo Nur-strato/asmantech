@@ -196,7 +196,7 @@ function Hero() {
                     </h1>
 
                     <p className="mt-6 max-w-[42ch] text-[19px] leading-[1.5] text-neutral-500 sm:text-[22px]">
-                        {tr("Создаём нативные приложения для Android — быстрые, надёжные и удобные на любых устройствах. От идеи до публикации в Google Play.")}
+                        {tr("Создаём в Бишкеке нативные приложения для Android — быстрые, надёжные и удобные на любых устройствах. От идеи до публикации в Google Play.")}
                     </p>
 
                     <ul className="mt-8 flex flex-wrap gap-2">

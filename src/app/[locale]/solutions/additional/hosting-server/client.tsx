@@ -97,6 +97,9 @@ function Hero() {
                     <span className="block text-neutral-300">{tr("для сайтов")}</span>
                 </h1>
 
+                <p className="mt-6 max-w-[34ch] text-[19px] leading-[1.5] text-neutral-500 sm:text-[22px]">
+                    {tr("Для сайтов бизнеса в Бишкеке и по всему Кыргызстану. SSL и ежедневные бэкапы включены.")}
+                </p>
 
                 <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
                     <a

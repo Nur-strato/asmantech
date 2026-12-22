@@ -354,7 +354,7 @@ export default function SeoPromotionPage() {
             <ServiceHero
                 eyebrow="SEO-оптимизация"
                 num={SERVICE.num}
-                title={SERVICE.title}
+                title="SEO-продвижение в Бишкеке"
                 description={SERVICE.description}
                 price={SERVICE.price}
                 facts={[

@@ -573,7 +573,7 @@ export default function AiChatbotsPage() {
             {/* 01 / НАПРАВЛЕНИЯ */}
             <section className="space-y-14 sm:space-y-20">
                 <SectionHeader num="01" label="Наши направления" as="h1">
-                    {tr("AI-чатботы")} <span className="block text-neutral-300">{tr("для каждого канала")}</span>
+                    {tr("AI-чатботы в Бишкеке")} <span className="block text-neutral-300">{tr("для каждого канала")}</span>
                 </SectionHeader>
 
                 <DirectionsCards />

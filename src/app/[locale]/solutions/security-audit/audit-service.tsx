@@ -198,7 +198,7 @@ export function AuditServicePage({ slug }: { slug: AuditSlug }) {
                 eyebrow="Audits"
                 num={a.num}
                 title={a.heading}
-                description={a.description}
+                description={a.intro}
                 price={a.price}
                 facts={[
                     { label: "Формат", value: a.format },

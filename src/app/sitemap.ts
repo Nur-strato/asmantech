@@ -8,7 +8,7 @@ import { TEAM, hasProfile, profilePath } from "@/data/team";
 type ChangeFreq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
 // Фиксированная дата последнего релиза контента (не сбрасывается искусственно при каждом перебилде)
-const LAST_MODIFIED = new Date("2026-12-13T00:00:00.000Z");
+const LAST_MODIFIED = new Date("2026-12-23T00:00:00.000Z");
 
 function toAbsoluteImageUrl(img?: string): string[] | undefined {
     if (!img) return undefined;
