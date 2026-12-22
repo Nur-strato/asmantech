@@ -1,15 +1,15 @@
 import { useTranslations } from "next-intl";
-import { ArrowUpRight, Bot, Box, Globe, Smartphone, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Box, Globe, Search, Smartphone, type LucideIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { GhostButton, PrimaryButton } from "./ui";
 
-// Четыре направления вокруг заголовка. id — адрес /solutions/<id> и ключ в ServiceTitles.
+// Четыре главные услуги вокруг заголовка. id — адрес /solutions/<id> и ключ в ServiceTitles.
 type Corner = "tl" | "tr" | "bl" | "br";
 const NODES: { id: string; icon: LucideIcon; corner: Corner }[] = [
     { id: "web-dev", icon: Globe, corner: "tl" },
     { id: "mobile-apps", icon: Smartphone, corner: "tr" },
-    { id: "ai-chatbots", icon: Bot, corner: "bl" },
-    { id: "3d-design", icon: Box, corner: "br" },
+    { id: "3d-design", icon: Box, corner: "bl" },
+    { id: "seo-opt", icon: Search, corner: "br" },
 ];
 
 // Точка узла = изгиб дорожки (в % от секции, совпадает с координатами TRACKS / 10)

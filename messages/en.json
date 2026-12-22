@@ -33,17 +33,17 @@
   "ServiceTitles": {
     "web-dev": "Website Development",
     "mobile-apps": "Mobile Apps",
-    "3d-design": "3D Interactive",
+    "3d-design": "3D Development",
     "ai-chatbots": "AI Chatbots",
     "security-audit": "Audit",
-    "seo-opt": "SEO Optimization",
+    "seo-opt": "SEO Promotion",
     "other": "Other / Custom task"
   },
   "Landing": {
     "hero": {
       "aria": "Hero",
       "promo": "on all services until December 31",
-      "title1": "Websites, apps and AI",
+      "title1": "Websites, apps, 3D and SEO",
       "title2": "for business in Bishkek",
       "lead": "End to end, under contract, with a money-back guarantee.",
       "cta": "Discuss a project",
@@ -76,13 +76,13 @@
       "all": "All solutions",
       "items": {
         "web-dev": {
-          "text": "Corporate sites, landing pages and stores."
+          "text": "Landing pages, corporate sites and stores."
         },
         "mobile-apps": {
           "text": "iOS and Android — from MVP to full product."
         },
         "3d-design": {
-          "text": "3D websites and visualization in the browser."
+          "text": "3D websites, product and interior models."
         },
         "ai-chatbots": {
           "text": "Answer your clients 24/7 in WhatsApp and Instagram."
@@ -91,8 +91,22 @@
           "text": "Code and security review against OWASP Top 10."
         },
         "seo-opt": {
-          "text": "Top positions in Google and Yandex."
+          "text": "We bring you clients from Google and Yandex."
         }
+      },
+      "links": {
+        "admin": "Admin panel",
+        "hosting": "Hosting",
+        "support": "Support",
+        "ios": "iOS",
+        "android": "Android",
+        "cross": "iOS + Android",
+        "sites3d": "3D websites",
+        "product": "Products",
+        "arch": "Interiors & buildings",
+        "audit": "SEO audit",
+        "onpage": "Optimization",
+        "promo": "Promotion"
       }
     },
     "work": {
@@ -3210,6 +3224,7 @@
     "Нет, контакты не передаём третьим лицам. Спама не будет.": "No, we never share contacts with third parties. No spam.",
     "ГАРАНТИИ КАЧЕСТВА": "QUALITY GUARANTEES",
     "Акции и скидки": "Offers & discounts",
-    "Flutter и React Native": "Flutter & React Native"
+    "Flutter и React Native": "Flutter & React Native",
+    "3D-разработка": "3D Development"
   }
 }

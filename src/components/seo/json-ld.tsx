@@ -30,9 +30,9 @@ const OFFER_CATALOG_KEYS = [
     "solutions-web-dev",
     "solutions-mobile-apps",
     "solutions-3d-design",
+    "solutions-seo-opt",
     "solutions-ai-chatbots",
     "solutions-security-audit",
-    "solutions-seo-opt",
 ] as const;
 
 function serializeJsonLd(data: unknown): string {
@@ -99,9 +99,9 @@ export function SiteJsonLd({ locale: rawLocale }: { locale: string }) {
                     "Web Development",
                     "Next.js & React",
                     "Mobile App Development (iOS & Android)",
-                    "AI Chatbots & Business Automation",
                     "3D WebGL & Three.js Visualization",
-                    "Technical SEO Optimization",
+                    "SEO & Search Promotion",
+                    "AI Chatbots & Business Automation",
                     "Security & Code Audits (OWASP Top 10)",
                 ],
                 hasOfferCatalog: {

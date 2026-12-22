@@ -63,7 +63,7 @@ export const SERVICES: ServiceItem[] = [
     {
         id: "3d-design",
         indexStr: "03",
-        title: "3D Interactive",
+        title: "3D Development",
         badge: "Ultra Design",
         description:
             "Инновационный 3D-дизайн и реалистичная графика, не имеющие аналогов в Кыргызстане.",
@@ -81,8 +81,27 @@ export const SERVICES: ServiceItem[] = [
         timeline: "от 1.5 недель",
     },
     {
-        id: "ai-chatbots",
+        id: "seo-opt",
         indexStr: "04",
+        title: "SEO Promotion",
+        badge: "Google Rankings",
+        description:
+            "SEO-оптимизация и продвижение сайтов для повышения позиций в Google и привлечения новых клиентов.",
+        details:
+            "Глубокая техническая настройка, семантическая разметка Schema.org, оптимизация скорости первой отрисовки (Core Web Vitals) и индексации в поисковых системах.",
+        imageUrl: "/images/seo-optimization.png",
+        icon: Search,
+        deliverables: [
+            "Настройка семантической структуры и микроразметки Schema.org",
+            "Устранение просадок Core Web Vitals (LCP, INP, CLS)",
+            "Генерация sitemap.xml, robots.txt и канонических ссылок",
+            "Подключение и настройка Google Search Console",
+        ],
+        timeline: "от 5 рабочих дней",
+    },
+    {
+        id: "ai-chatbots",
+        indexStr: "05",
         title: "AI Chatbots",
         badge: "Web & WhatsApp",
         description:
@@ -101,7 +120,7 @@ export const SERVICES: ServiceItem[] = [
     },
     {
         id: "security-audit",
-        indexStr: "05",
+        indexStr: "06",
         title: "Audits",
         badge: "Code Audit",
         description:
@@ -118,24 +137,5 @@ export const SERVICES: ServiceItem[] = [
             "Детальный технический отчёт с планом исправлений",
         ],
         timeline: "от 3 рабочих дней",
-    },
-    {
-        id: "seo-opt",
-        indexStr: "06",
-        title: "SEO Optimization",
-        badge: "Google Rankings",
-        description:
-            "SEO-оптимизация и продвижение сайтов для повышения позиций в Google и привлечения новых клиентов.",
-        details:
-            "Глубокая техническая настройка, семантическая разметка Schema.org, оптимизация скорости первой отрисовки (Core Web Vitals) и индексации в поисковых системах.",
-        imageUrl: "/images/seo-optimization.png",
-        icon: Search,
-        deliverables: [
-            "Настройка семантической структуры и микроразметки Schema.org",
-            "Устранение просадок Core Web Vitals (LCP, INP, CLS)",
-            "Генерация sitemap.xml, robots.txt и канонических ссылок",
-            "Подключение и настройка Google Search Console",
-        ],
-        timeline: "от 5 рабочих дней",
     },
 ];

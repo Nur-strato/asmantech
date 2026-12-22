@@ -37,9 +37,9 @@ const COMPANY_LINKS = [
 const SERVICE_LINKS = [
     { key: "web-dev", href: "/solutions/web-dev" },
     { key: "mobile-apps", href: "/solutions/mobile-apps" },
-    { key: "ai-chatbots", href: "/solutions/ai-chatbots" },
     { key: "3d-design", href: "/solutions/3d-design" },
     { key: "seo-opt", href: "/solutions/seo-opt" },
+    { key: "ai-chatbots", href: "/solutions/ai-chatbots" },
     { key: "security-audit", href: "/solutions/security-audit" },
 ] as const;
 
@@ -52,7 +52,7 @@ const EXTRA_LABELS = {
         privacy: "Политика конфиденциальности",
         terms: "Пользовательское соглашение",
         address: "г. Бишкек, Кыргызстан",
-        tagline: "IT-студия полного цикла: сайты, приложения, AI и SEO по договору.",
+        tagline: "IT-студия полного цикла: сайты, мобильные приложения, 3D и SEO по договору.",
     },
     en: {
         company: "Company",
@@ -62,7 +62,7 @@ const EXTRA_LABELS = {
         privacy: "Privacy Policy",
         terms: "Terms of Service",
         address: "Bishkek, Kyrgyzstan",
-        tagline: "Full-cycle IT studio: websites, mobile apps, AI, and technical SEO under contract.",
+        tagline: "Full-cycle IT studio: websites, mobile apps, 3D and SEO under contract.",
     },
     kg: {
         company: "Компания",
@@ -72,7 +72,7 @@ const EXTRA_LABELS = {
         privacy: "Купуялуулук саясаты",
         terms: "Колдонуучу келишими",
         address: "Бишкек ш., Кыргызстан",
-        tagline: "Толук циклдеги IT-студия: сайттар, тиркемелер, AI жана SEO келишим менен.",
+        tagline: "Толук циклдеги IT-студия: сайттар, мобилдик тиркемелер, 3D жана SEO келишим менен.",
     },
 } as const;
 

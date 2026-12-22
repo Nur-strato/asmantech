@@ -191,7 +191,7 @@ export function ThreeServicePage({ slug }: { slug: ThreeSlug }) {
         <main className="mx-auto max-w-[1544px] space-y-28 overflow-x-clip bg-white px-5 pb-32 pt-28 font-sans text-neutral-900 sm:space-y-40 sm:px-10">
             {/* HERO */}
             <ServiceHero
-                eyebrow="3D Interactive"
+                eyebrow="3D-разработка"
                 num={s.num}
                 title={s.heroTitle}
                 description={s.description}

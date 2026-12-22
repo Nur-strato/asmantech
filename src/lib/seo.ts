@@ -212,9 +212,9 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "Asman Tech — Сайты, приложения и AI в Бишкеке",
+                title: "Сайты, приложения, 3D и SEO в Бишкеке — Asman Tech",
                 description:
-                    "IT-компания Asman Tech в Бишкеке (Кыргызстан): сайты на Next.js, мобильные приложения iOS/Android, AI-чатботы, 3D-сайты и SEO по договору с гарантией.",
+                    "Разработка сайтов, мобильных приложений и 3D, SEO-продвижение в Бишкеке и Кыргызстане. IT-студия Asman Tech: работаем по договору и с гарантией.",
                 keywords: [
                     "разработка сайтов Бишкек",
                     "создание сайтов Кыргызстан",
@@ -227,9 +227,9 @@ export const SEO_ROUTES = {
                 crumb: "Главная",
             },
             en: {
-                title: "Asman Tech — Web, Apps & AI Studio in Bishkek",
+                title: "Websites, Apps, 3D & SEO in Bishkek — Asman Tech",
                 description:
-                    "IT studio in Bishkek, Kyrgyzstan: Next.js websites, iOS & Android apps, AI chatbots, 3D web, technical SEO, and audits under contract with guarantee.",
+                    "Website, mobile app and 3D development plus SEO promotion in Bishkek, Kyrgyzstan. Asman Tech is an IT studio that works under contract with a guarantee.",
                 keywords: [
                     "web development Bishkek",
                     "IT company Kyrgyzstan",
@@ -242,9 +242,9 @@ export const SEO_ROUTES = {
                 crumb: "Home",
             },
             kg: {
-                title: "Asman Tech — Бишкекте сайт, тиркеме жана AI",
+                title: "Бишкекте сайт, тиркеме, 3D жана SEO — Asman Tech",
                 description:
-                    "Бишкектеги Asman Tech IT-компаниясы (Кыргызстан): Next.js сайттары, iOS/Android тиркемелери, AI-чатботтор, 3D-визуализация жана SEO келишим менен.",
+                    "Бишкекте жана Кыргызстанда сайт, мобилдик тиркеме жана 3D иштеп чыгуу, SEO-илгерилетүү. Asman Tech IT-студиясы келишим жана кепилдик менен иштейт.",
                 keywords: [
                     "сайт жасоо Бишкек",
                     "сайт иштеп чыгуу Кыргызстан",
@@ -268,21 +268,21 @@ export const SEO_ROUTES = {
             ru: {
                 title: "IT-услуги и разработка под ключ в Бишкеке",
                 description:
-                    "IT-решения Asman Tech в Бишкеке и Кыргызстане: веб-разработка, мобильные приложения, 3D Interactive, AI-чатботы, аудит и SEO по договору в сомах.",
+                    "IT-решения Asman Tech в Бишкеке и Кыргызстане: разработка сайтов, мобильные приложения, 3D, SEO-продвижение, AI-чатботы и аудит по договору.",
                 keywords: ["IT-услуги Бишкек", "разработка под ключ Кыргызстан", "веб-студия Бишкек", "цифровые решения Бишкек"],
                 crumb: "Решения",
             },
             en: {
                 title: "IT Solutions & Engineering in Bishkek",
                 description:
-                    "Asman Tech IT services in Bishkek, Kyrgyzstan: web development, iOS & Android apps, 3D Interactive, AI chatbots, security audits, and local SEO.",
+                    "Asman Tech IT services in Bishkek, Kyrgyzstan: web development, iOS & Android apps, 3D, SEO promotion, AI chatbots and security audits.",
                 keywords: ["IT solutions Bishkek", "software engineering Kyrgyzstan", "web development Bishkek", "SEO services Kyrgyzstan"],
                 crumb: "Solutions",
             },
             kg: {
                 title: "Бишкектеги IT-чечимдер жана кызматтар",
                 description:
-                    "Бишкек жана Кыргызстан үчүн Asman Tech IT-кызматтары: сайттар, мобилдик тиркемелер, 3D Interactive, AI-чатботтор, аудит жана SEO келишим менен.",
+                    "Бишкек жана Кыргызстан үчүн Asman Tech IT-кызматтары: сайттар, мобилдик тиркемелер, 3D, SEO-илгерилетүү, AI-чатботтор жана аудит келишим менен.",
                 keywords: ["IT-кызматтар Бишкек", "Кыргызстан IT чечимдер", "сайт жана тиркеме Бишкек"],
                 crumb: "Чечимдер",
             },
@@ -468,21 +468,21 @@ export const SEO_ROUTES = {
                 description:
                     "Интерактивные 3D-сайты на Three.js/WebGL, 3D-визуализация товаров и ЖК в Бишкеке и Кыргызстане с плавными 60 FPS в браузере и на смартфонах.",
                 keywords: ["3D визуализация Бишкек", "3D сайты Кыргызстан", "архитектурная визуализация Бишкек", "Three.js Бишкек"],
-                crumb: "3D Interactive",
+                crumb: "3D-разработка",
             },
             en: {
                 title: "3D Websites & Visualization in Bishkek",
                 description:
                     "Interactive Three.js & WebGL websites, 3D product viewers, and architectural visualization in Bishkek, Kyrgyzstan optimized for 60 FPS on mobile.",
                 keywords: ["3D visualization Bishkek", "3D websites Kyrgyzstan", "architectural 3D Bishkek", "Three.js studio Kyrgyzstan"],
-                crumb: "3D Interactive",
+                crumb: "3D Development",
             },
             kg: {
                 title: "Бишкекте 3D-сайттар жана 3D-визуализация",
                 description:
                     "Бишкекте жана Кыргызстанда Three.js/WebGL интерактивдүү 3D-сайттары, товарлардын жана курулуш объекттеринин 3D-визуализациясы.",
                 keywords: ["3D визуализация Бишкек", "3D сайттар Кыргызстан", "архитектуралык 3D Бишкек"],
-                crumb: "3D Interactive",
+                crumb: "3D иштеп чыгуу",
             },
         },
     },
@@ -955,7 +955,7 @@ export const SEO_ROUTES = {
         indexedLocales: ALL_LOCALES,
         locales: {
             ru: {
-                title: "SEO-услуги в Бишкеке — аудит и оптимизация",
+                title: "SEO-услуги в Бишкеке: аудит и продвижение",
                 description:
                     "Все SEO-услуги Asman Tech в Бишкеке и Кыргызстане: технический аудит за 24 часа, внутренняя оптимизация и ежемесячное продвижение в Google.kg и Яндексе.",
                 keywords: ["SEO услуги Бишкек", "SEO агентство Бишкек", "SEO оптимизация Кыргызстан", "Google.kg продвижение"],

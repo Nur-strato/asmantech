@@ -56,10 +56,10 @@ const REBRANDING_GROUPS: { id: string; title: string; services: Service[] }[] = 
         services: [
             { num: "01", name: "Разработка сайтов", discount: "−50%" },
             { num: "02", name: "Мобильные приложения", discount: "−50%" },
-            { num: "03", name: "3D Interactive", discount: "−50%" },
-            { num: "04", name: "AI-чатботы", discount: "−50%" },
-            { num: "05", name: "Аудит безопасности", discount: "−50%" },
-            { num: "06", name: "SEO-оптимизация", discount: "−50%" },
+            { num: "03", name: "3D-разработка", discount: "−50%" },
+            { num: "04", name: "SEO-продвижение", discount: "−50%" },
+            { num: "05", name: "AI-чатботы", discount: "−50%" },
+            { num: "06", name: "Аудит безопасности", discount: "−50%" },
         ],
     },
     {

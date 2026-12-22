@@ -292,9 +292,9 @@ const SERVICES: ServiceItem[] = [
     { id: "web-dev", title: "Website Development", icon: Code2 },
     { id: "mobile-apps", title: "Mobile Apps", icon: Smartphone },
     { id: "3d-design", title: "3D Design", icon: Box },
+    { id: "seo-opt", title: "SEO Optimization", icon: Search },
     { id: "ai-chatbots", title: "AI Chatbots", icon: Bot },
     { id: "security-audit", title: "Security & Quality Audit", icon: ShieldCheck },
-    { id: "seo-opt", title: "SEO Optimization", icon: Search },
     { id: "other", title: "Other", icon: Layers },
 ];
 
