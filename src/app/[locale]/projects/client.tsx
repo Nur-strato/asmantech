@@ -78,8 +78,11 @@ export default function ProjectsPage() {
         }
     };
 
-    const leftColumn = PROJECTS.filter((_, idx) => idx % 2 === 0);
-    const rightColumn = PROJECTS.filter((_, idx) => idx % 2 === 1);
+    // Чётные — в левую колонку, нечётные — в правую. На телефоне колонок нет (contents),
+    // и карточки встают по order — в том же порядке, что в PROJECTS
+    const cards = PROJECTS.map((project, order) => ({ project, order }));
+    const leftColumn = cards.filter(({ order }) => order % 2 === 0);
+    const rightColumn = cards.filter(({ order }) => order % 2 === 1);
 
     return (
         <main className="w-full min-h-screen bg-white text-black pt-28 sm:pt-36 lg:pt-44 pb-36">
@@ -135,23 +138,25 @@ export default function ProjectsPage() {
                 </div>
 
                 {/* Асимметричная сетка */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 lg:gap-14 items-start">
-                    <div className="space-y-12 sm:space-y-16">
-                        {leftColumn.map((project) => (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 sm:gap-16 md:gap-12 lg:gap-14 items-start">
+                    <div className="contents md:block md:space-y-16">
+                        {leftColumn.map(({ project, order }) => (
                             <ProjectCard
                                 key={project.slug}
                                 project={project}
+                                order={order}
                                 onEnter={onCardEnter}
                                 onLeave={onCardLeave}
                             />
                         ))}
                     </div>
 
-                    <div className="space-y-12 sm:space-y-16 md:pt-24 lg:pt-36">
-                        {rightColumn.map((project) => (
+                    <div className="contents md:block md:space-y-16 md:pt-24 lg:pt-36">
+                        {rightColumn.map(({ project, order }) => (
                             <ProjectCard
                                 key={project.slug}
                                 project={project}
+                                order={order}
                                 onEnter={onCardEnter}
                                 onLeave={onCardLeave}
                             />
@@ -165,16 +170,18 @@ export default function ProjectsPage() {
 
 function ProjectCard({
                          project,
+                         order,
                          onEnter,
                          onLeave,
                      }: {
     project: Project;
+    order: number;
     onEnter: () => void;
     onLeave: () => void;
 }) {
     const tr = useTr();
     return (
-        <article className="group block">
+        <article className="group block" style={{ order }}>
             <Link
                 href={`${PROJECTS_BASE}/${project.slug}`}
                 className="block"

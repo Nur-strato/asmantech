@@ -8,11 +8,12 @@ import { mobileAppCost } from "./posts/mobile-app-cost";
 import { seoStart } from "./posts/seo-start";
 import { hostingPlan } from "./posts/hosting-plan";
 import { whichAudit } from "./posts/which-audit";
+import { kgDomain } from "./posts/kg-domain";
 
 export type { BlogBlock, BlogPost } from "./types";
 
 /** Все статьи, новые сверху. Новая статья = новый файл в ./posts + строка здесь. */
-export const BLOG_POSTS: BlogPost[] = [siteSpeed, websiteCost, mobileAppCost, seoStart, whichAudit, hostingPlan, tildaVsCode, whatsappChatbot].sort((a, b) => b.date.localeCompare(a.date));
+export const BLOG_POSTS: BlogPost[] = [kgDomain, siteSpeed, websiteCost, mobileAppCost, seoStart, whichAudit, hostingPlan, tildaVsCode, whatsappChatbot].sort((a, b) => b.date.localeCompare(a.date));
 
 export const BLOG_BASE = "/career/blog";
 

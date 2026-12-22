@@ -31,7 +31,7 @@ export const hostingPlan: BlogPost = {
                 { type: "p", text: "**Средний** добавляет ресурсы и базу данных. **Большой** — максимум ресурсов и приоритетную поддержку." },
                 { type: "h2", id: "perenos", text: "Перенос с другого хостинга" },
                 { type: "p", text: "Переносим сайт сами. Стоимость — 500 сом, а при оплате за полгода — бесплатно." },
-                { type: "callout", tone: "info", title: "Домен — отдельно", text: "Домен в тариф не входит и оплачивается по цене регистратора. Нет домена — [зарегистрируем](/solutions/additional/domains)." },
+                { type: "callout", tone: "info", title: "Домен — отдельно", text: "Домен в тариф не входит и оплачивается по цене регистратора. Нет домена — [зарегистрируем](/solutions/additional/domains). Нужен .kg — [как оформить самому](/career/blog/domen-kg-kak-zaregistrirovat)." },
             ],
         },
         en: {
@@ -58,7 +58,7 @@ export const hostingPlan: BlogPost = {
                 { type: "p", text: "**Medium** adds resources and a database. **Large** gives maximum resources and priority support." },
                 { type: "h2", id: "perenos", text: "Moving from another host" },
                 { type: "p", text: "We move the site ourselves. It costs 500 KGS, or nothing if you pay for six months." },
-                { type: "callout", tone: "info", title: "The domain is separate", text: "The domain isn't included and is paid at the registrar's price. No domain yet? [We'll register one](/solutions/additional/domains)." },
+                { type: "callout", tone: "info", title: "The domain is separate", text: "The domain isn't included and is paid at the registrar's price. No domain yet? [We'll register one](/solutions/additional/domains). Need .kg? [How to register it yourself](/career/blog/domen-kg-kak-zaregistrirovat)." },
             ],
         },
         kg: {
@@ -85,7 +85,7 @@ export const hostingPlan: BlogPost = {
                 { type: "p", text: "**Орто** тариф ресурстарды жана маалымат базасын кошот. **Чоң** — максималдуу ресурстар жана артыкчылыктуу колдоо." },
                 { type: "h2", id: "perenos", text: "Башка хостингден көчүрүү" },
                 { type: "p", text: "Сайтты өзүбүз көчүрөбүз. Баасы — 500 сом, жарым жылга төлөсөңүз — акысыз." },
-                { type: "callout", tone: "info", title: "Домен — өзүнчө", text: "Домен тарифке кирбейт жана регистратордун баасы менен төлөнөт. Домен жокпу — [каттап беребиз](/solutions/additional/domains)." },
+                { type: "callout", tone: "info", title: "Домен — өзүнчө", text: "Домен тарифке кирбейт жана регистратордун баасы менен төлөнөт. Домен жокпу — [каттап беребиз](/solutions/additional/domains). .kg керекпи — [өзүңүз кантип каттайсыз](/career/blog/domen-kg-kak-zaregistrirovat)." },
             ],
         },
     },

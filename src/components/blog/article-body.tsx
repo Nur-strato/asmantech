@@ -55,7 +55,14 @@ export function ArticleBody({ blocks }: { blocks: BlogBlock[] }) {
                         return (
                             <figure key={i} className="!my-10">
                                 <div className="overflow-x-auto rounded-[22px] ring-1 ring-home-line/10">
-                                    <table className="w-full min-w-[560px] border-collapse text-left text-[15px] leading-snug sm:text-[16px]">
+                                    {/* До 3 столбцов таблица умещается на телефоне целиком; от 4 — прокручивается вбок */}
+                                    <table
+                                        className={`w-full border-collapse text-left leading-snug sm:text-[16px] ${
+                                            b.head.length > 3
+                                                ? "min-w-[560px] text-[15px]"
+                                                : "text-[14px] max-sm:[&_td]:px-3 max-sm:[&_th]:px-3"
+                                        }`}
+                                    >
                                         <thead>
                                             <tr className="bg-home-raised">
                                                 {b.head.map((h, j) => (
