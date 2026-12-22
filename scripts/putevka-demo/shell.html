@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#eb5400">
+<title>Путёвка — туристическое агентство в Бишкеке</title>
+<!--
+  Interactive Demo сайта putevka.kg (Asman Tech).
+  Снимок страниц нового сайта (Next.js + Payload CMS) в одном файле: стили, шрифты, иконки и фото внутри.
+  Переходы между страницами работают прямо в файле; заявки из демо никуда не отправляются.
+-->
+<style id="demo-css">/*__CSS__*/</style>
+<style>
+/* ---- только для демо ---- */
+.demo-tv { display: grid; grid-template-columns: 1.05fr 1.2fr 1.25fr .9fr 1.1fr auto; gap: 6px; padding: 8px; border-radius: 22px; background: rgba(255,255,255,.96); box-shadow: 0 24px 60px rgba(0,0,0,.18); font-family: 'Circe Rounded', sans-serif; color: #151515; text-align: left; }
+.demo-tv__f { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 62px; padding: 0 16px; border-radius: 16px; background: #f5f3ef; cursor: pointer; transition: background .2s; }
+.demo-tv__f:hover { background: #ece8e1; }
+.demo-tv__f span { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8a857c; }
+.demo-tv__f b { font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-tv__go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 62px; padding: 0 28px; border: 0; border-radius: 16px; background: #eb5400; color: #fff !important; font: 700 17px/1 'Circe Rounded', sans-serif; text-decoration: none !important; cursor: pointer; transition: background .2s; }
+.demo-tv__go:hover { background: #151515; }
+.demo-tv__go svg { width: 18px; height: 18px; }
+@media (max-width: 1080px) { .demo-tv { grid-template-columns: 1fr 1fr; } .demo-tv__go { grid-column: 1 / -1; } }
+@media (max-width: 575px) { .demo-tv__f { min-height: 54px; padding: 0 12px; } .demo-tv__f b { font-size: 15px; } .demo-tv__f:nth-child(5) { grid-column: 1 / -1; } }
+.demo-toast { position: fixed; left: 50%; bottom: 28px; z-index: 100000; max-width: calc(100vw - 32px); padding: 14px 20px; border-radius: 16px; background: #151515; color: #fff; font: 500 15px/1.4 'Circe Rounded', system-ui, sans-serif; box-shadow: 0 16px 40px rgba(0,0,0,.25); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .35s cubic-bezier(.22,1,.36,1); }
+.demo-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+.demo-toast b { color: #ff7a33; }
+</style>
+</head>
+<body>
+<!--__SPRITE__-->
+<div id="demo-root" style="display:contents"></div>
+<div class="demo-toast" role="status" aria-live="polite"></div>
+<script id="demo-data" type="application/json">"__DATA__"</script>
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('demo-data').textContent);
+  var PAGES = DATA.pages, MEGA = DATA.mega, ALIASES = DATA.aliases || {};
+
+  // ---------- картинки и шрифты из файла ----------
+  var URLS = DATA.assets.map(function (a) {
+    var bin = atob(a[1]), arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([arr], { type: a[0] }));
+  });
+  var expand = function (s) { return s.replace(/@@A(\d+)@@/g, function (_, i) { return URLS[+i]; }); };
+  var cssEl = document.getElementById('demo-css');
+  cssEl.textContent = expand(cssEl.textContent);
+  MEGA = MEGA.map(function (m) { return m ? expand(m) : null; });
+
+  var root = document.getElementById('demo-root');
+  var html = document.documentElement;
+  var current = null;
+
+  // ---------- подсказка ----------
+  var toastEl = document.querySelector('.demo-toast'), toastTimer;
+  function toast(msg) {
+    toastEl.innerHTML = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 3600);
+  }
+
+  // ---------- страницы ----------
+  function resolve(path) {
+    if (PAGES[path]) return path;
+    if (ALIASES[path] && PAGES[ALIASES[path]]) return ALIASES[path];
+    var m = path.match(/^\/actual-tours\/([^/]+)\/$/);
+    if (m && PAGES['/tours/' + m[1] + '/']) return '/tours/' + m[1] + '/';
+    if (path === '/index/' || path === '') return '/';
+    return null;
+  }
+  function render(path, anchor) {
+    var p = PAGES[path];
+    current = path;
+    document.title = p.t;
+    html.className = (p.hc || '').replace(/\b(reveal-on|sh-locked|cg-locked)\b/g, '').trim();
+    document.body.className = p.bc || '';
+    root.innerHTML = expand(p.h);
+    closeLightbox();
+    init(p);
+    var target = anchor && document.getElementById(anchor);
+    if (target) setTimeout(function () { target.scrollIntoView({ behavior: 'smooth' }); }, 30);
+    else window.scrollTo(0, 0);
+    onScroll(true);
+  }
+  function go(path, anchor, replace) {
+    var h = '#' + path + (anchor ? '@' + anchor : '');
+    if (replace) history.replaceState(null, '', h); else history.pushState(null, '', h);
+    render(path, anchor);
+  }
+  function fromHash() {
+    var raw = decodeURIComponent(location.hash.slice(1) || '/');
+    var parts = raw.split('@');
+    return { path: resolve(parts[0]) || '/', anchor: parts[1] };
+  }
+  window.addEventListener('popstate', function () { var r = fromHash(); render(r.path, r.anchor); });
+
+  // ---------- клики по ссылкам ----------
+  document.addEventListener('click', function (e) {
+    var modalBtn = e.target.closest('[data-target="modal"]');
+    if (modalBtn) { e.preventDefault(); openModal(); return; }
+    var a = e.target.closest('a');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (href === null) return;
+    if (href === '' || href === '#') { e.preventDefault(); return; }
+    if (/^(tel:|mailto:)/.test(href)) return;
+    if (/^https?:\/\//.test(href)) { a.target = '_blank'; a.rel = 'noopener'; return; }
+    if (href.charAt(0) === '#') return;
+    if (href.charAt(0) !== '/') return;
+    e.preventDefault();
+    var i = href.indexOf('#'), path = i >= 0 ? href.slice(0, i) : href, anchor = i >= 0 ? href.slice(i + 1) : '';
+    path = path.split('?')[0];
+    if (!/\/$/.test(path)) path += '/';
+    var to = resolve(path);
+    if (to) {
+      if (to === current && anchor) { var t = document.getElementById(anchor); if (t) t.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#' + to + '@' + anchor); return; }
+      go(to, anchor);
+    } else toast('В демо — основные разделы сайта. Эта страница есть на <b>putevka.kg</b>');
+  });
+
+  // ---------- заявки: в демо не отправляются ----------
+  document.addEventListener('submit', function (e) {
+    e.preventDefault();
+    closeModal();
+    toast('Это демо — заявка никуда не отправится. На настоящем сайте она сразу приходит <b>менеджеру</b>');
+  }, true);
+
+  // ---------- окно «Заявка на бронирование» ----------
+  function openModal() {
+    var m = document.querySelector('.modal');
+    if (!m) return;
+    m.classList.add('open');
+    var c = m.querySelector('.modal__container'); if (c) c.classList.add('open');
+  }
+  function closeModal() {
+    var m = document.querySelector('.modal');
+    if (!m) return;
+    m.classList.remove('open');
+    var c = m.querySelector('.modal__container'); if (c) c.classList.remove('open');
+  }
+  document.addEventListener('click', function (e) {
+    var m = document.querySelector('.modal.open');
+    if (!m) return;
+    if (e.target.closest('.modal__close') || (e.target.closest('.modal') && !e.target.closest('.modal__container'))) closeModal();
+  });
+
+  // ---------- шапка ----------
+  var last = 0, hidden = false;
+  function header() { return document.querySelector('header.sh'); }
+  function onScroll(reset) {
+    var h = header(); if (!h) return;
+    var y = window.scrollY, max = html.scrollHeight - window.innerHeight;
+    if (reset === true) { last = y; hidden = false; }
+    h.style.setProperty('--sh-p', String(max > 0 ? Math.min(1, y / max) : 0));
+    var open = h.classList.contains('is-open'), scrolled = y > 30;
+    h.classList.toggle('is-scrolled', scrolled);
+    if (Math.abs(y - last) > 6) { hidden = y > last && y > 320; last = y; }
+    h.classList.toggle('is-hidden', hidden && !open);
+    h.classList.toggle('is-inverse', !!(PAGES[current] && PAGES[current].inv) && !scrolled && !open);
+    if (hidden || open) hideMega(true);
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; onScroll(); }); } }, { passive: true });
+
+  var megaTimer, megaIdx = -1;
+  function hideMega(now) {
+    clearTimeout(megaTimer);
+    var run = function () { var m = document.querySelector('.sh-mega'); if (m) m.remove(); megaIdx = -1; };
+    if (now) run(); else megaTimer = setTimeout(run, 180);
+  }
+  function showMega(i) {
+    clearTimeout(megaTimer);
+    if (megaIdx === i) return;
+    var old = document.querySelector('.sh-mega'); if (old) old.remove();
+    megaIdx = i;
+    if (!MEGA[i] || window.innerWidth < 1081) return;
+    var bar = document.querySelector('.sh-bar'), nav = document.querySelector('.sh-nav');
+    if (!bar || !nav) return;
+    nav.insertAdjacentHTML('afterend', MEGA[i]);
+    var m = document.querySelector('.sh-mega');
+    m.addEventListener('mouseenter', function () { clearTimeout(megaTimer); });
+    m.addEventListener('mouseleave', function () { hideMega(); });
+  }
+
+  function initHeader() {
+    var h = header(); if (!h) return;
+    var nav = h.querySelector('.sh-nav');
+    if (nav) {
+      var links = nav.querySelectorAll('.sh-nav__link');
+      var blob = function (el) {
+        if (!el) { nav.style.setProperty('--sh-o', '0'); return; }
+        nav.style.setProperty('--sh-x', el.offsetLeft + 'px');
+        nav.style.setProperty('--sh-w', el.offsetWidth + 'px');
+        nav.style.setProperty('--sh-o', '1');
+      };
+      Array.prototype.forEach.call(links, function (a, i) {
+        a.addEventListener('mouseenter', function () { blob(a); showMega(i); });
+        a.addEventListener('focus', function () { blob(a); });
+        a.addEventListener('blur', function () { blob(null); });
+      });
+      nav.addEventListener('mouseleave', function () { blob(null); hideMega(); });
+    }
+    var burger = h.querySelector('.sh-burger');
+    if (burger) burger.addEventListener('click', function () {
+      var r = burger.getBoundingClientRect();
+      h.style.setProperty('--sh-cx', (r.left + r.width / 2) + 'px');
+      h.style.setProperty('--sh-cy', (r.top + r.height / 2) + 'px');
+      var open = !h.classList.contains('is-open');
+      h.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      html.classList.toggle('sh-locked', open);
+      var menu = h.querySelector('.sh-menu'); if (menu) menu.setAttribute('aria-hidden', String(!open));
+      h.querySelectorAll('.sh-menu__link').forEach(function (l) { l.tabIndex = open ? 0 : -1; });
+      onScroll();
+    });
+    var imgs = h.querySelectorAll('.sh-menu__img');
+    h.querySelectorAll('.sh-menu__link').forEach(function (l, i) {
+      var show = function () { imgs.forEach(function (im, k) { im.classList.toggle('is-shown', k === i); }); };
+      l.addEventListener('mouseenter', show); l.addEventListener('focus', show);
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var h = header();
+    if (h && h.classList.contains('is-open')) h.querySelector('.sh-burger').click();
+    closeModal();
+    var g = document.querySelector('.ct__gis.is-open'); if (g) toggleGis(g, false);
+  });
+
+  // ---------- карусель туров на главной ----------
+  function initScrollRows() {
+    document.querySelectorAll('.hp-scroll').forEach(function (row) {
+      var track = row.querySelector('.hp-scroll__track');
+      var prev = row.querySelector('.hp-scroll__btn--prev');
+      var btns = row.querySelectorAll('.hp-scroll__btn');
+      var next = btns[btns.length - 1];
+      if (!track) return;
+      var update = function () {
+        if (prev) prev.disabled = track.scrollLeft < 8;
+        if (next) next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+      };
+      var step = function (dir) {
+        var card = track.firstElementChild;
+        track.scrollBy({ left: dir * (card ? card.offsetWidth + 20 : track.clientWidth * .8), behavior: 'smooth' });
+      };
+      if (prev) prev.addEventListener('click', function () { step(-1); });
+      if (next && next !== prev) next.addEventListener('click', function () { step(1); });
+      track.addEventListener('scroll', update, { passive: true });
+      update();
+    });
+  }
+
+  // ---------- форма поиска (макет Tourvisor) ----------
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>';
+  function initSearch() {
+    document.querySelectorAll('[data-demo-tv]').forEach(function (el) {
+      var f = function (l, v) { return '<div class="demo-tv__f" role="button" tabindex="0"><span>' + l + '</span><b>' + v + '</b></div>'; };
+      el.innerHTML = f('Откуда', 'Бишкек') + f('Куда', 'Турция') + f('Вылет', '15 янв · ±3 дня') + f('Ночей', '7–10') + f('Туристы', '2 взрослых') +
+        '<a href="/tours/" class="demo-tv__go">Найти туры' + ARROW + '</a>';
+      el.querySelectorAll('.demo-tv__f').forEach(function (x) {
+        x.addEventListener('click', function () { toast('На сайте здесь поиск <b>Tourvisor</b> по всем туроператорам. В демо — пример формы'); });
+      });
+    });
+  }
+
+  // ---------- фото тура / отеля ----------
+  var lb = null, lbList = [], lbIdx = 0;
+  var ICON = {
+    prev: 'M15.75 19.5 8.25 12l7.5-7.5', next: 'm8.25 4.5 7.5 7.5-7.5 7.5', close: 'M6 18 18 6M6 6l12 12'
+  };
+  var svg = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  function drawLightbox() {
+    var img = document.createElement('div');
+    img.className = 'cg-lightbox__img';
+    img.style.backgroundImage = lbList[lbIdx];
+    lb.querySelector('.cg-lightbox__img').replaceWith(img);
+    lb.querySelector('.cg-lightbox__count').textContent = (lbIdx + 1) + ' / ' + lbList.length;
+  }
+  function openLightbox(list, i) {
+    lbList = list; lbIdx = i;
+    lb = document.createElement('div');
+    lb.className = 'cg-lightbox';
+    lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Просмотр фото');
+    lb.innerHTML = '<div class="cg-lightbox__img"></div><span class="cg-lightbox__count"></span>' +
+      '<button type="button" class="cg-lightbox__btn cg-lightbox__close" aria-label="Закрыть">' + svg(ICON.close) + '</button>' +
+      (list.length > 1 ? '<button type="button" class="cg-lightbox__btn cg-lightbox__prev" aria-label="Предыдущее фото">' + svg(ICON.prev) + '</button>' +
+        '<button type="button" class="cg-lightbox__btn cg-lightbox__next" aria-label="Следующее фото">' + svg(ICON.next) + '</button>' : '');
+    document.body.appendChild(lb);
+    html.classList.add('cg-locked');
+    lb.addEventListener('click', function (e) {
+      if (e.target === lb || e.target.closest('.cg-lightbox__close')) closeLightbox();
+      else if (e.target.closest('.cg-lightbox__prev')) step(-1);
+      else if (e.target.closest('.cg-lightbox__next')) step(1);
+    });
+    drawLightbox();
+  }
+  function step(d) { if (!lb) return; lbIdx = (lbIdx + d + lbList.length) % lbList.length; drawLightbox(); }
+  function closeLightbox() { if (lb) { lb.remove(); lb = null; } html.classList.remove('cg-locked'); }
+  document.addEventListener('keydown', function (e) {
+    if (!lb) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+  function initGallery() {
+    document.querySelectorAll('.cg-gallery').forEach(function (g) {
+      var items = g.querySelectorAll('.cg-gallery__item');
+      var list = Array.prototype.map.call(items, function (x) { return x.style.backgroundImage; });
+      items.forEach(function (x, i) { x.addEventListener('click', function () { openLightbox(list, i); }); });
+      var all = g.querySelector('.cg-gallery__all');
+      if (all) all.addEventListener('click', function () { openLightbox(list, 0); });
+    });
+  }
+
+  // ---------- «Открыть в 2GIS» и карта Яндекса ----------
+  function toggleGis(g, open) {
+    g.classList.toggle('is-open', open);
+    var b = g.querySelector('.ct__gis-btn'); if (b) b.setAttribute('aria-expanded', String(open));
+    var m = g.querySelector('.ct__gis-menu'); if (m) m.setAttribute('aria-hidden', String(!open));
+    g.querySelectorAll('.ct__gis-item').forEach(function (a) { a.tabIndex = open ? 0 : -1; });
+  }
+  document.addEventListener('pointerdown', function (e) {
+    var g = document.querySelector('.ct__gis.is-open');
+    if (g && !g.contains(e.target)) toggleGis(g, false);
+  });
+  function shortLabel(address) {
+    var part = address.replace(/^\s*г\.?\s*Бишкек\s*,?\s*/i, '').split(',')[0].trim();
+    return part.replace(/^(ул\.|улица)\s*/i, '') || address;
+  }
+  var ymapsLoading = null;
+  function loadYmaps() {
+    if (window.ymaps) return Promise.resolve(window.ymaps);
+    if (!ymapsLoading) ymapsLoading = new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = 'https://api-maps.yandex.ru/2.1/?lang=ru_RU';
+      s.async = true;
+      s.onload = function () { window.ymaps ? window.ymaps.ready(function () { res(window.ymaps); }) : rej(); };
+      s.onerror = rej;
+      document.head.appendChild(s);
+    });
+    return ymapsLoading;
+  }
+  function initContacts() {
+    document.querySelectorAll('.ct__gis').forEach(function (g) {
+      var b = g.querySelector('.ct__gis-btn');
+      if (b) b.addEventListener('click', function () { toggleGis(g, !g.classList.contains('is-open')); });
+      g.querySelectorAll('.ct__gis-item').forEach(function (a) {
+        a.target = '_blank'; a.rel = 'noopener';
+        a.addEventListener('click', function () { toggleGis(g, false); });
+      });
+    });
+    var canvas = document.querySelector('.ct__map-canvas');
+    if (!canvas) return;
+    var points = Array.prototype.map.call(document.querySelectorAll('.ct__gis-item'), function (a) {
+      var m = (a.getAttribute('href') || '').match(/geo\/([\d.]+)%2C([\d.]+)/);
+      var addr = a.querySelector('.ct__gis-addr');
+      return m ? { lng: +m[1], lat: +m[2], address: addr ? addr.textContent : '' } : null;
+    }).filter(Boolean);
+    if (!points.length) return;
+    var page = current;
+    loadYmaps().then(function (ymaps) {
+      if (current !== page || !canvas.isConnected) return;
+      var lat = points.reduce(function (s, p) { return s + p.lat; }, 0) / points.length;
+      var lng = points.reduce(function (s, p) { return s + p.lng; }, 0) / points.length;
+      var map = new ymaps.Map(canvas, { center: [lat, lng], zoom: 17, controls: ['fullscreenControl'] });
+      map.controls.add('zoomControl', { size: 'small', position: { right: 10, top: 54 } });
+      map.behaviors.disable('scrollZoom');
+      var layout = ymaps.templateLayoutFactory.createClass('<div class="ymk"><div class="ymk__card"><b class="ymk__num">{{ properties.num }}</b><span class="ymk__name">{{ properties.label }}</span></div><i class="ymk__stem"></i><i class="ymk__dot"></i></div>');
+      points.forEach(function (p, i) {
+        map.geoObjects.add(new ymaps.Placemark([p.lat, p.lng], { num: String(i + 1), label: shortLabel(p.address), balloonContent: p.address, hintContent: p.address }, {
+          iconLayout: layout, iconShape: { type: 'Rectangle', coordinates: [[-90, -66], [90, 8]] }
+        }));
+      });
+    }).catch(function () {});
+  }
+
+  function init(p) {
+    initHeader();
+    initScrollRows();
+    initSearch();
+    initGallery();
+    initContacts();
+  }
+
+  var start = fromHash();
+  history.replaceState(null, '', '#' + start.path + (start.anchor ? '@' + start.anchor : ''));
+  render(start.path, start.anchor);
+})();
+</script>
+</body>
+</html>
