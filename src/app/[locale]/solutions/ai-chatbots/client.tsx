@@ -180,7 +180,7 @@ function Price({ d, dark = false }: { d: ChatbotDirection; dark?: boolean }) {
     return (
         <dl>
             <dt className={`font-mono text-[10px] font-semibold uppercase tracking-widest ${dark ? "text-neutral-500" : "text-neutral-400"}`}>{tr("Цена")}</dt>
-            {/* Разработка: старая цена зачёркнута → «−50% до 31 декабря» → новая цена; тариф в месяц — без скидки */}
+            {/* Разработка: старая цена зачёркнута → «−50% до 31 января» → новая цена; тариф в месяц — без скидки */}
             <dd className="mt-1">
                 <PromoOldPrice price={tr(price.development)} />
             </dd>

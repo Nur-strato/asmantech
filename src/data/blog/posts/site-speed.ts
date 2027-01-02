@@ -10,7 +10,7 @@ export const siteSpeed: BlogPost = {
         ru: {
             title: "Как мы ускорили собственный сайт: LCP с 4,3 до 1,6 секунды",
             description:
-                "Замерили 48 страниц asmantech.com на слабом телефоне и нашли 4 причины медленной загрузки. Что исправили, какие цифры получили и что проверить у себя.",
+                "Замерили 48 страниц своего сайта на слабом телефоне и нашли 4 причины медленной загрузки. Что исправили, какие цифры получили и что проверить у себя.",
             tldr: [
                 "Мы проверили все **48 страниц** нашего сайта так, как их видит слабый телефон на медленном 4G.",
                 "На 9 страницах главный текст появлялся через **4+ секунды** — для Google это «плохо».",
@@ -65,7 +65,7 @@ export const siteSpeed: BlogPost = {
         en: {
             title: "How We Sped Up Our Own Website: LCP from 4.3 to 1.6 Seconds",
             description:
-                "We measured 48 pages of asmantech.com on a slow phone and found 4 causes of slow loading. What we fixed, the numbers we got, and what to check on your site.",
+                "We measured 48 pages of our own site on a slow phone and found 4 causes of slow loading. What we fixed, the numbers we got, and what to check on your site.",
             tldr: [
                 "We tested all **48 pages** of our site the way a budget phone on slow 4G sees them.",
                 "On 9 pages the main text appeared after **4+ seconds** — Google rates that as poor.",
@@ -120,7 +120,7 @@ export const siteSpeed: BlogPost = {
         kg: {
             title: "Өз сайтыбызды кантип тездеттик: LCP 4,3 → 1,6 секунд",
             description:
-                "asmantech.com сайтынын 48 баракчасын алсыз телефондо өлчөп, жай жүктөлүүнүн 4 себебин таптык. Эмнени оңдодук жана өзүңүздө эмнени текшерүү керек.",
+                "Өз сайтыбыздын 48 баракчасын алсыз телефондо өлчөп, жай жүктөлүүнүн 4 себебин таптык. Эмнени оңдодук жана өзүңүздө эмнени текшерүү керек.",
             tldr: [
                 "Сайтыбыздын бардык **48 баракчасын** жай 4G'деги арзан телефон көргөндөй текшердик.",
                 "9 баракчада негизги текст **4+ секунддан** кийин көрүнчү — Google муну «начар» деп эсептейт.",

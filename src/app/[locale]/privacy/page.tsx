@@ -13,7 +13,7 @@ const COPY = {
     ru: {
         title: "Политика конфиденциальности",
         updated: "Актуально с 2026 года · Asman Tech (г. Бишкек, Кыргызская Республика)",
-        intro: "Настоящая Политика конфиденциальности описывает, как IT-студия Asman Tech (asmantech.com) собирает, использует и защищает персональные данные пользователей при обращении через формы сайта, телефон, WhatsApp, Telegram или электронную почту.",
+        intro: "Настоящая Политика конфиденциальности описывает, как IT-студия Asman Tech (asmantech.kg) собирает, использует и защищает персональные данные пользователей при обращении через формы сайта, телефон, WhatsApp, Telegram или электронную почту.",
         sections: [
             {
                 h: "1. Какие данные мы собираем",
@@ -36,7 +36,7 @@ const COPY = {
     en: {
         title: "Privacy Policy",
         updated: "Effective 2026 · Asman Tech (Bishkek, Kyrgyz Republic)",
-        intro: "This Privacy Policy explains how Asman Tech (asmantech.com) collects, uses, and protects personal data submitted through website contact forms, callback requests, phone, WhatsApp, Telegram, or email.",
+        intro: "This Privacy Policy explains how Asman Tech (asmantech.kg) collects, uses, and protects personal data submitted through website contact forms, callback requests, phone, WhatsApp, Telegram, or email.",
         sections: [
             {
                 h: "1. Data We Collect",
@@ -59,7 +59,7 @@ const COPY = {
     kg: {
         title: "Купуялуулук саясаты",
         updated: "2026-жылдан тартып күчүндө · Asman Tech (Бишкек ш., Кыргыз Республикасы)",
-        intro: "Бул Купуялуулук саясаты Asman Tech (asmantech.com) IT-студиясы сайттын байланыш формалары, телефон, WhatsApp, Telegram же электрондук почта аркылуу берилген жеке маалыматтарды кантип чогултарын жана коргоорун түшүндүрөт.",
+        intro: "Бул Купуялуулук саясаты Asman Tech (asmantech.kg) IT-студиясы сайттын байланыш формалары, телефон, WhatsApp, Telegram же электрондук почта аркылуу берилген жеке маалыматтарды кантип чогултарын жана коргоорун түшүндүрөт.",
         sections: [
             {
                 h: "1. Кандай маалыматтар чогултулат",

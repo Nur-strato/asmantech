@@ -32,14 +32,14 @@ const gridLines = (maskAt: string): React.CSSProperties => ({
 const prefersReducedMotion = () =>
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* Конец акции ребрендинга: 31 декабря 2026, 23:59 по местному времени посетителя */
-const DEADLINE = new Date(2026, 11, 31, 23, 59, 59);
+/* Конец акции ребрендинга: 31 января 2027, 23:59 по местному времени посетителя */
+const DEADLINE = new Date(2027, 0, 31, 23, 59, 59);
 
 /* ═════════════════════ ДАННЫЕ ═════════════════════ */
 
 /* Три вида скидок — они же вкладки */
 const TABS = [
-    { id: "rebranding", num: "01", name: "Акция ребрендинга", sub: "До 31 декабря 2026 года", stub: "Для новых заказов", prefix: "", figure: "−50%" },
+    { id: "rebranding", num: "01", name: "Акция ребрендинга", sub: "До 31 января 2027 года", stub: "Для новых заказов", prefix: "", figure: "−50%" },
     { id: "returning", num: "02", name: "Постоянный клиент", sub: "На все услуги", stub: "Для постоянных клиентов", prefix: "", figure: "−25%" },
     { id: "programs", num: "03", name: "Специальные программы", sub: "Стартапы, социальные проекты, госсектор", stub: "Условия под ваш проект", prefix: "до", figure: "−70%" },
 ] as const;
@@ -352,7 +352,7 @@ function Countdown({ tr }: { tr: Tr }) {
                         </span>
                     )
                 }
-                footer={tr("Последний день — 31 декабря 2026, 23:59")}
+                footer={tr("Последний день — 31 января 2027, 23:59")}
             />
         </div>
     );

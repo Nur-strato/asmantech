@@ -75,7 +75,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
 
                 <div style={{ display: "flex", fontSize: title.length > 40 ? 66 : 80, lineHeight: 1.06, letterSpacing: -2.5, maxWidth: 1040 }}>{title}</div>
 
-                <div style={{ display: "flex", borderTop: "2px solid #0a0a0a", paddingTop: 26, fontSize: 26 }}>asmantech.com</div>
+                <div style={{ display: "flex", borderTop: "2px solid #0a0a0a", paddingTop: 26, fontSize: 26 }}>asmantech.kg</div>
             </div>
         ),
         {

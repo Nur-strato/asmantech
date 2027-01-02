@@ -13,7 +13,7 @@ const COPY = {
     ru: {
         title: "Пользовательское соглашение",
         updated: "Актуально с 2026 года · Asman Tech (г. Бишкек, Кыргызская Республика)",
-        intro: "Настоящее соглашение регулирует порядок использования веб-сайта asmantech.com и информационных материалов, размещённых IT-студией Asman Tech.",
+        intro: "Настоящее соглашение регулирует порядок использования веб-сайта asmantech.kg и информационных материалов, размещённых IT-студией Asman Tech.",
         sections: [
             {
                 h: "1. Информационный характер материалов",
@@ -21,7 +21,7 @@ const COPY = {
             },
             {
                 h: "2. Интеллектуальная собственность",
-                p: "Тексты, дизайн, исходный код, логотипы и интерактивные демонстрации на сайте asmantech.com защищены законодательством об интеллектуальной собственности. Исключительные права на разрабатываемые для клиентов проекты передаются заказчику в объёме, установленном договором.",
+                p: "Тексты, дизайн, исходный код, логотипы и интерактивные демонстрации на сайте asmantech.kg защищены законодательством об интеллектуальной собственности. Исключительные права на разрабатываемые для клиентов проекты передаются заказчику в объёме, установленном договором.",
             },
             {
                 h: "3. Гарантии и ответственность",
@@ -36,7 +36,7 @@ const COPY = {
     en: {
         title: "Terms of Service",
         updated: "Effective 2026 · Asman Tech (Bishkek, Kyrgyz Republic)",
-        intro: "These Terms of Service govern your use of asmantech.com and all informational materials published by Asman Tech.",
+        intro: "These Terms of Service govern your use of asmantech.kg and all informational materials published by Asman Tech.",
         sections: [
             {
                 h: "1. Informational Estimates",
@@ -44,7 +44,7 @@ const COPY = {
             },
             {
                 h: "2. Intellectual Property",
-                p: "Website copy, design, code, trademarks, and interactive demos on asmantech.com are protected intellectual property. Full source code and IP ownership for custom client deliverables are transferred under the signed project agreement.",
+                p: "Website copy, design, code, trademarks, and interactive demos on asmantech.kg are protected intellectual property. Full source code and IP ownership for custom client deliverables are transferred under the signed project agreement.",
             },
             {
                 h: "3. Warranties & Confidentiality",
@@ -59,7 +59,7 @@ const COPY = {
     kg: {
         title: "Колдонуучу келишими",
         updated: "2026-жылдан тартып күчүндө · Asman Tech (Бишкек ш., Кыргыз Республикасы)",
-        intro: "Бул келишим asmantech.com веб-сайтын жана Asman Tech IT-студиясы жарыялаган маалыматтык материалдарды колдонуу тартибин жөнгө салат.",
+        intro: "Бул келишим asmantech.kg веб-сайтын жана Asman Tech IT-студиясы жарыялаган маалыматтык материалдарды колдонуу тартибин жөнгө салат.",
         sections: [
             {
                 h: "1. Маалыматтык мүнөз",

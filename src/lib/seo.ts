@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { routing, type Locale } from "@/i18n/routing";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.asmantech.com").replace(/\/+$/, "");
+// Основной домен — asmantech.kg (с 01.01.2027). asmantech.com и www — только редиректы в настройках Vercel → Domains.
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://asmantech.kg").replace(/\/+$/, "");
 
 export const BRAND = {
     name: "Asman Tech",
@@ -1579,21 +1580,21 @@ export const SEO_ROUTES = {
             ru: {
                 title: "Пользовательское соглашение",
                 description:
-                    "Условия использования сайта asmantech.com (г. Бишкек, Кыргызстан), права на код, гарантии, конфиденциальность (NDA) и порядок заключения договоров.",
+                    "Условия использования сайта asmantech.kg (г. Бишкек, Кыргызстан), права на код, гарантии, конфиденциальность (NDA) и порядок заключения договоров.",
                 keywords: ["пользовательское соглашение", "условия использования Asman Tech Бишкек"],
                 crumb: "Пользовательское соглашение",
             },
             en: {
                 title: "Terms of Service & Legal Notice",
                 description:
-                    "Terms governing use of asmantech.com (Bishkek, Kyrgyzstan), intellectual property rights, contracts, NDA confidentiality, and Kyrgyz Republic law.",
+                    "Terms governing use of asmantech.kg (Bishkek, Kyrgyzstan), intellectual property rights, contracts, NDA confidentiality, and Kyrgyz Republic law.",
                 keywords: ["terms of service", "Asman Tech Kyrgyzstan legal notice"],
                 crumb: "Terms of Service",
             },
             kg: {
                 title: "Колдонуучу келишими",
                 description:
-                    "asmantech.com (Бишкек, Кыргызстан) сайтын колдонуу шарттары, интеллектуалдык менчик укуктары, келишимдик кепилдиктер, NDA жана укуктук негиздер.",
+                    "asmantech.kg (Бишкек, Кыргызстан) сайтын колдонуу шарттары, интеллектуалдык менчик укуктары, келишимдик кепилдиктер, NDA жана укуктук негиздер.",
                 keywords: ["колдонуучу келишими", "Asman Tech Кыргызстан шарттары"],
                 crumb: "Колдонуучу келишими",
             },

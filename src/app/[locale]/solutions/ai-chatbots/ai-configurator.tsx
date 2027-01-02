@@ -40,7 +40,7 @@ const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 
 const num = (s: string) => Number(s.replace(/\D/g, "")) || 0;
 const money = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-/** Акция −50% до 31 декабря — только на разработку; ежемесячный тариф без скидки. Когда акция закончится — верните promo = (n) => n */
+/** Акция −50% до 31 января — только на разработку; ежемесячный тариф без скидки. Когда акция закончится — верните promo = (n) => n */
 const promo = (n: number) => Math.round(n / 2);
 
 function serviceOf(id: ChannelId) {

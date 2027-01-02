@@ -1,8 +1,8 @@
 "use client";
 
 /* ============================================================
-   АКЦИЯ −50% ДО 31 ДЕКАБРЯ — общий вид цены в разделах «Решения» (кроме Domains).
-   Сверху старая цена зачёркнута, ниже — «−50% до 31 декабря» и крупно новая цена.
+   АКЦИЯ −50% ДО 31 ЯНВАРЯ — общий вид цены в разделах «Решения» (кроме Domains).
+   Сверху старая цена зачёркнута, ниже — «−50% до 31 января» и крупно новая цена.
 
    Новая цена считается сама: halfPrice() делит пополам каждое число в строке цены,
    уже переведённой на язык страницы («от 59 000 сом» → «от 29 500 сом», «15–45K» → «7.5–22.5K»).
@@ -14,7 +14,7 @@ import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useTr } from "@/i18n/tr";
 
-const PROMO_UNTIL = "до 31 декабря";
+const PROMO_UNTIL = "до 31 января";
 const PROMO_FIGURE = "−50%";
 
 /** Половина каждого числа в строке цены. null — если в строке нет чисел (например, «по запросу») */
@@ -34,7 +34,7 @@ export function halfPrice(text: string, locale: string): string | null {
     return found ? out : null;
 }
 
-/** «−50% до 31 декабря». link — ссылка на «Акции» (нельзя внутри другой ссылки, тогда link={false}) */
+/** «−50% до 31 января». link — ссылка на «Акции» (нельзя внутри другой ссылки, тогда link={false}) */
 export function PromoTag({ link = true, dark = false, className = "" }: { link?: boolean; dark?: boolean; className?: string }) {
     const tr = useTr();
     const inner = (
@@ -88,7 +88,7 @@ export function PromoNewPrice({ price, dark = false, className = "" }: { price: 
     );
 }
 
-/** Блок под строкой «Цена / Срок»: «−50% до 31 декабря» и крупно новая цена */
+/** Блок под строкой «Цена / Срок»: «−50% до 31 января» и крупно новая цена */
 export function PromoPrice({ price, link = true, className = "" }: { price: string; link?: boolean; className?: string }) {
     return (
         <div className={className}>
@@ -98,7 +98,7 @@ export function PromoPrice({ price, link = true, className = "" }: { price: stri
     );
 }
 
-/** Крупная цена целиком (hero, тарифы): старая зачёркнута → «−50% до 31 декабря» → новая цена.
+/** Крупная цена целиком (hero, тарифы): старая зачёркнута → «−50% до 31 января» → новая цена.
     newClassName — размер новой цены, как была у обычной */
 export function PromoStack({
     price,

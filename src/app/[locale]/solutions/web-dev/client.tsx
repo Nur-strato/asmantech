@@ -962,7 +962,7 @@ function DirectionsCards() {
                                         </div>
                                     </div>
 
-                                    {/* Ниже, отдельно от срока: «−50% до 31 декабря» (→ /offers) и новая цена */}
+                                    {/* Ниже, отдельно от срока: «−50% до 31 января» (→ /offers) и новая цена */}
                                     <PromoPrice price={tr(d.price)} className="mt-4" />
                                 </div>
                             </div>

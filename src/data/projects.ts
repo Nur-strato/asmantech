@@ -244,5 +244,5 @@ export function nextProject(slug: string) {
 /** Что показать в строке адреса демо: домен живого сайта или адрес страницы у нас */
 export function projectDomain(p: Project) {
     if (p.link) return p.link.replace(/^https?:\/\//, "").replace(/\/$/, "").toLowerCase();
-    return `asmantech.com${PROJECTS_BASE}/${p.slug}`;
+    return `asmantech.kg${PROJECTS_BASE}/${p.slug}`;
 }

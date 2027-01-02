@@ -166,7 +166,7 @@ export default function Solutions() {
                             {tr("−50%")}
                         </div>
                         <p className="mt-4 max-w-[300px] text-[15px] sm:text-[16px] leading-snug text-neutral-500">
-                            {tr("Акции до 31 Декабря в честь ребрендинга")}
+                            {tr("Акции до 31 января в честь ребрендинга")}
                         </p>
                     </div>
                 </div>

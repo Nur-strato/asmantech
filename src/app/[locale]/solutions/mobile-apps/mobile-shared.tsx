@@ -659,7 +659,7 @@ export function PricingCards({ tiers, accent = IOS_ACCENT, logo }: { tiers: Tier
 
                         <div className={`relative mt-8 border-t pt-6 ${t.dark ? "border-white/10" : "border-neutral-200"}`}>
                             <div className={`font-mono text-[10px] font-semibold uppercase tracking-widest ${t.dark ? "text-neutral-500" : "text-neutral-400"}`}>{tr("Стоимость")}</div>
-                            {/* Акция −50% до 31 декабря: старая цена зачёркнута, ниже новая */}
+                            {/* Акция −50% до 31 января: старая цена зачёркнута, ниже новая */}
                             <PromoStack
                                 price={`${t.from ? `${tr("от")} ` : ""}${t.price} ${tr("сом")}`}
                                 dark={t.dark}

@@ -85,7 +85,7 @@ function DirectionCard({ d }: { d: AuditService }) {
                             </span>
                         </span>
                     </div>
-                    {/* Акция −50% до 31 декабря: новая цена — отдельно, ниже срока */}
+                    {/* Акция −50% до 31 января: новая цена — отдельно, ниже срока */}
                     <PromoPrice price={tr(d.price)} link={false} className="mt-4" />
                 </div>
             </div>

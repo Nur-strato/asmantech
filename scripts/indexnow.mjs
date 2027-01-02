@@ -14,11 +14,11 @@
  *   npm run indexnow                  — изменённые страницы (по состоянию в .indexnow-state.json)
  *   npm run indexnow -- --all         — все страницы из sitemap
  *   npm run indexnow -- --dry-run     — только показать, что было бы отправлено (состояние не меняется)
- *   npm run indexnow -- https://www.asmantech.com/career/blog   — конкретные адреса
- * Опции: --site <url> (по умолчанию https://www.asmantech.com), --state <файл>.
+ *   npm run indexnow -- https://asmantech.kg/career/blog   — конкретные адреса
+ * Опции: --site <url> (по умолчанию https://asmantech.kg), --state <файл>.
  *
  * Автоматически запускается из .github/workflows/indexnow.yml после каждой успешной выкладки на Vercel.
- * Ключ — файл public/<32 hex>.txt; он должен быть доступен по адресу https://www.asmantech.com/<ключ>.txt.
+ * Ключ — файл public/<32 hex>.txt; он должен быть доступен по адресу https://asmantech.kg/<ключ>.txt.
  */
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -30,7 +30,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 const BATCH = 10_000; // лимит протокола на один запрос
 const CONCURRENCY = 8;
-const UA = "AsmanTech-IndexNow/1.0 (+https://www.asmantech.com)";
+const UA = "AsmanTech-IndexNow/1.0 (+https://asmantech.kg)";
 
 // ---------- аргументы ----------
 const args = process.argv.slice(2);
@@ -39,7 +39,7 @@ const option = (name, fallback) => {
     const i = args.indexOf(name);
     return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
-const SITE = option("--site", process.env.SITE_URL || "https://www.asmantech.com").replace(/\/+$/, "");
+const SITE = option("--site", process.env.SITE_URL || "https://asmantech.kg").replace(/\/+$/, "");
 const STATE_FILE = path.resolve(ROOT, option("--state", ".indexnow-state.json"));
 const DRY_RUN = flag("--dry-run");
 const SUBMIT_ALL = flag("--all");
@@ -171,7 +171,8 @@ async function main() {
     const firstRun = Object.keys(prev.pages).length === 0;
     const added = urls.filter((u) => pages[u] && !prev.pages[u]);
     const changed = urls.filter((u) => pages[u] && prev.pages[u] && prev.pages[u] !== pages[u]);
-    const removed = Object.keys(prev.pages).filter((u) => !urls.includes(u));
+    // Только адреса текущего домена: после переезда в состоянии остаются старые, и IndexNow отклонил бы весь запрос (422)
+    const removed = Object.keys(prev.pages).filter((u) => !urls.includes(u) && new URL(u).host === HOST);
     const toSubmit = SUBMIT_ALL || firstRun ? urls.filter((u) => pages[u]).concat(removed) : [...added, ...changed, ...removed];
 
     console.log(`sitemap: ${urls.length} адресов · новых ${firstRun ? "— (первый запуск)" : added.length} · изменённых ${changed.length} · удалённых ${removed.length}`);

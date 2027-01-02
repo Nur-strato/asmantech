@@ -131,7 +131,7 @@ export function SiteJsonLd({ locale: rawLocale }: { locale: string }) {
                 url: SITE_URL,
                 name: BRAND.name,
                 // Google использует name/alternateName для «названия сайта» в выдаче
-                alternateName: ["AsmanTech", "asmantech.com"],
+                alternateName: ["AsmanTech", "asmantech.kg", "asmantech.com"],
                 description: homeCopy.description,
                 inLanguage: ["ru", "en", "ky"],
                 publisher: { "@id": ORG_ID },
@@ -160,7 +160,7 @@ export function BreadcrumbJsonLd({ items }: { items: BreadcrumbItem[] }) {
 /** Текущая акция −50% (синхронизирована с src/components/ui/promo-price.tsx) */
 const PROMO_ACTIVE = true;
 const PROMO_MULTIPLIER = 0.5;
-const PROMO_VALID_UNTIL = "2026-12-31";
+const PROMO_VALID_UNTIL = "2027-01-31";
 
 function buildServiceOffer(
     url: string,
